@@ -7,7 +7,9 @@
 ![Lisensi](https://img.shields.io/badge/lisensi-GPL--3.0--or--later-blue)
 
 Halo Semuanya!
-Project ini berawal dari saya mencoba Ai AntiGravity untuk membuat beberapa add-on dan yang lulus seleksi ini hanya satu ini yaitu project awal yang bernawma Pro Weld,dan sekarang project ini saya lanjutkan tanpa antigravity BIG W FOR AG
+Project ini berawal dari saya mencoba Ai AntiGravity untuk membuat beberapa add-on dan yang lulus seleksi ini hanya satu ini yaitu project awal yang bernama Pro Weld,dan sekarang project ini saya lanjutkan tanpa antigravity BIG W FOR AG * Big Thanks For AG!
+
+
 **PadeeL-WeldForge** membantu kamu membuat detail las di Blender tanpa menyusun tonjolannya satu per satu. Gambar jalurnya langsung di permukaan model, ikuti curve atau edge yang sudah ada, atau ambil sambungan dari dua mesh. Setelah itu, atur bentuk, ukuran, dan materialnya sampai cocok dengan asetmu.
 
 Dikembangkan dan dikelola oleh **PadeeL**. Cocok untuk rangka besi, pipa, mesin, prop industrial, dan detail hard-surface.
