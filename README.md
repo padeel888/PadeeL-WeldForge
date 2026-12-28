@@ -21,6 +21,21 @@ Dibuat untuk membantu workflow hard-surface artist, 3D modeler, environment arti
 **Less manual modeling. More creative freedom.**
 
 ---
+## 💬 Contact & Community
+
+Punya pertanyaan, menemukan bug, atau punya ide fitur baru
+untuk PadeeL Weld? Jangan ragu untuk menghubungi saya
+atau bergabung dengan komunitas Discord.
+
+[![Discord Profile](https://img.shields.io/badge/Contact-PadeeL-5865F2?style=for-the-badge&logo=discord&logoColor=white)](https://discord.com/users/1153742490659205220)
+[![Discord Server](https://img.shields.io/badge/Join-Discord%20Server-5865F2?style=for-the-badge&logo=discord&logoColor=white)](https://discord.gg/FUQxM5mER6)
+
+Terbuka untuk feedback, saran fitur, diskusi,
+dan berbagai peluang kolaborasi.
+
+Let's build something awesome together!
+
+---
 
 ## ✨ Key Features
 
