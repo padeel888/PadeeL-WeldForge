@@ -11,7 +11,10 @@ from mathutils import Vector
 from . import runtime
 from .pathing import WeldPath, path_length
 from .surface import SurfaceCache, make_draw_path, store_draw_reference
-from .interaction import AdjustSession, SelectionSnapshot, find_view_region, event_in_region
+from .interaction import (
+    AdjustSession, SelectionSnapshot, find_view_region, event_in_region,
+    is_navigation_button, is_navigation_event, navigation_has_finished,
+)
 from .overlays import ViewportOverlay
 
 
@@ -119,6 +122,12 @@ class DrawSession:
     def _hit_at(self, screen):
         # Screen coordinates are relative to the WINDOW region even when the
         # operator was invoked by a button in the N sidebar.
+        # Re-read the view reference after native orbit/pan/view changes. Its
+        # matrix usually updates in place, but camera/quad-view transitions
+        # can replace the region's data while this drawing session stays open.
+        self.rv3d = (getattr(self.region, "data", None)
+                     or getattr(self.context.space_data, "region_3d", None)
+                     or self.rv3d)
         direction = view3d_utils.region_2d_to_vector_3d(self.region, self.rv3d, screen)
         origin = view3d_utils.region_2d_to_origin_3d(self.region, self.rv3d, screen)
         return self.cache.ray_cast(origin, direction)
@@ -130,12 +139,12 @@ class DrawSession:
         closed_path = self.current[1].closed if self.current else (self.strokes[-1][1].closed if self.strokes else self.props.draw_close)
         mode = "LOOP" if closed_path else "OPEN"
         title = "DRAW WELD  |  {} stroke{}  |  {}".format(count, "s" if count != 1 else "", mode)
-        help_text = "LMB drag: Draw   Enter: Create   Backspace: Undo stroke   C: Loop   Esc: Cancel"
+        help_text = "LMB: Draw   MMB: Orbit   Shift+MMB: Pan   Wheel / Ctrl+MMB: Zoom   Enter: Create   Esc: Cancel"
         if self.area:
             self.area.header_text_set("PadeeL-WeldForge | " + help_text)
             self.area.tag_redraw()
         if self.workspace:
-            self.workspace.status_text_set(help_text + "   MMB / wheel: Navigate")
+            self.workspace.status_text_set(help_text + "   Backspace: Undo stroke   C: Loop")
         if self.overlay:
             self.overlay.update(
                 paths=[path for _source, path in self.strokes],
@@ -143,7 +152,9 @@ class DrawSession:
                 hover=self.hover,
                 radius=10.0,
                 title=title,
-                lines=[self.message, "LMB drag: draw  |  Enter: create  |  Esc: cancel", "Backspace: undo stroke  |  C: loop  |  MMB / wheel: navigate"],
+                lines=[self.message, "LMB drag: draw  |  Enter: create  |  Esc: cancel",
+                       "MMB: orbit  |  Shift+MMB: pan  |  Wheel / Ctrl+MMB: zoom",
+                       "Numpad: view  |  Backspace: undo stroke  |  C: loop"],
             )
 
     def _start_stroke(self, screen):
@@ -280,6 +291,16 @@ class DrawSession:
                 self.close(context)
             return result
         kind, value = event.type, event.value
+        if navigation_has_finished(event, self._navigation_button):
+            self._navigating, self._navigation_button = False, None
+        if kind == "WINDOW_DEACTIVATE":
+            self._finish_stroke()
+            self._dragging = self._await_release = self._navigating = False
+            self._navigation_button = None
+            self.hover = None
+            self.message = "Strokes kept. Click and drag to continue drawing."
+            self._display()
+            return {"PASS_THROUGH"}
         if kind in {"ESC", "RIGHTMOUSE"} and value == "PRESS":
             self.cancel(context)
             return {"CANCELLED"}
@@ -307,19 +328,20 @@ class DrawSession:
                 self.message = "New strokes: closed loops" if self.props.draw_close else "New strokes: open paths"
             self._display()
             return {"RUNNING_MODAL"}
-        navigation = {"WHEELUPMOUSE", "WHEELDOWNMOUSE", "WHEELINMOUSE", "WHEELOUTMOUSE", "TRACKPADPAN", "TRACKPADZOOM", "MOUSEROTATE", "MOUSESMARTZOOM", "NDOF_MOTION"}
-        navigation_button = kind == "MIDDLEMOUSE" or (kind == "LEFTMOUSE" and (getattr(event, "alt", False) or self._navigation_button == "LEFTMOUSE"))
-        if navigation_button or kind in navigation:
+        navigation_button = is_navigation_button(event, self._navigation_button)
+        if navigation_button or is_navigation_event(context, event):
             if self.current:
                 self._finish_stroke()
             # LMB can be released while Blender's navigation modal owns the
             # event stream. Finish the paint gesture before passing control.
             self._dragging = False
             self._await_release = False
-            if navigation_button:
-                self._navigating = value != "RELEASE"
-                self._navigation_button = kind if self._navigating else None
+            if navigation_button and value == "PRESS":
+                self._navigating, self._navigation_button = True, kind
+            elif navigation_button and value == "RELEASE":
+                self._navigating, self._navigation_button = False, None
             self.hover = None
+            self.message = "Navigate the view; click and drag again to draw another stroke."
             self._display()
             return {"PASS_THROUGH"}
         if self._navigating:

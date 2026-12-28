@@ -1,4 +1,4 @@
-# PadeeL-WeldForge 1.1.0
+# PadeeL-WeldForge 1.2.0
 
 Add-on pembuat detail las prosedural oleh **PadeeL**, dengan target **Blender 2.82–5.3.1**. Gambar jalur langsung di permukaan mesh memakai **Draw Weld**, atau gunakan dua mesh, Curve, dan Selected Edges. **Auto Adjust** membantu mengatur ukuran serta roll setelah membuat hasil.
 
@@ -6,8 +6,8 @@ Add-on pembuat detail las prosedural oleh **PadeeL**, dengan target **Blender 2.
 
 | Versi Blender | File yang digunakan |
 |---|---|
-| 2.82–4.1 | `PadeeL-WeldForge_v1.1.0.zip` |
-| 4.2–5.3.1 | `PadeeL-WeldForge_v1.1.0_Extension.zip` |
+| 2.82–4.1 | `PadeeL-WeldForge_v1.2.0.zip` |
+| 4.2–5.3.1 | `PadeeL-WeldForge_v1.2.0_Extension.zip` |
 
 **Blender 2.82–4.1:** buka **Edit → Preferences → Add-ons → Install…**, pilih ZIP klasik, lalu aktifkan **PadeeL-WeldForge**.
 
@@ -15,7 +15,7 @@ Add-on pembuat detail las prosedural oleh **PadeeL**, dengan target **Blender 2.
 
 ZIP instalasi tidak perlu diekstrak. ZIP **GitHub Source** digunakan untuk pengembangan dan upload source repository.
 
-Kembali ke 3D Viewport, tekan **N**, lalu buka tab **PadeeL-WeldForge**. Versi add-on yang ditampilkan adalah **1.1.0**, dengan pengembang/maintainer **PadeeL**.
+Kembali ke 3D Viewport, tekan **N**, lalu buka tab **PadeeL-WeldForge**. Versi add-on yang ditampilkan adalah **1.2.0**, dengan pengembang/maintainer **PadeeL**.
 
 Jika mengganti instalasi sebelumnya, nonaktifkan versi lama dahulu, termasuk PRO WELD STUDIO jika masih aktif. Setelah memasang paket baru, restart Blender agar modul dimuat ulang. Aktifkan satu instalasi saja: format klasik dan Extension menggunakan operator serta properti yang sama.
 
@@ -44,7 +44,9 @@ Jika satu stroke tidak dapat diproyeksikan dengan aman saat Enter ditekan, sesi 
 | Enter | Membuat hasil dan masuk Size/Roll jika Auto Adjust aktif. |
 | Backspace | Menghapus stroke aktif atau stroke terakhir. |
 | C | Mengubah stroke aktif/terakhir menjadi loop tertutup atau jalur terbuka. Sebelum ada stroke, mengubah default untuk stroke berikutnya. |
-| MMB / roda mouse | Navigasi viewport. Navigasi mengakhiri stroke aktif; drag berikutnya memulai stroke baru. Emulasi MMB dengan Alt+klik kiri juga didukung. |
+| MMB | Memutar tampilan. Stroke aktif diakhiri sebelum navigasi; drag klik kiri berikutnya membuat stroke baru. |
+| Shift + MMB | Menggeser tampilan selama sesi Draw. |
+| Roda mouse / Ctrl + MMB | Zoom selama sesi Draw. |
 | Esc / klik kanan | Membatalkan sesi. Pada tahap Size/Roll dari hasil baru, semua hasil batch baru ikut dihapus. |
 
 Untuk membuat loop, gambar mendekati titik awal sebelum menekan **C** agar bagian penutup mengikuti bentuk yang diinginkan.
@@ -91,7 +93,7 @@ Pada Source, pilih **All Seams** untuk membuat setiap jalur yang terdeteksi, ata
 | Draw Settings | Target mesh, kerapatan sampel pointer, smoothing stroke, dan loop. |
 | 02 Shape | Lebar, tinggi, panjang, pola, posisi, dan orientasi. |
 | Pattern & Ends | Variasi, seed, dan taper ujung. |
-| 03 Material | Enam preset logam, warna, roughness, heat tint, detail mikro, serta glow. |
+| 03 Material | Tujuh preset logam, warna, roughness, heat tint, detail mikro, serta glow. |
 | 04 Quality & Finish | Draft/Balanced/High, jumlah segmen, subdivision, dan bevel. |
 | Advanced | Sampling, smoothing sumber, parenting hasil baru, dan auto-load. |
 | 05 Manage Weld | Load Settings, Path to Curve, Apply, Remove, dan reset default. |
@@ -144,7 +146,7 @@ Pindahkan pointer dari sidebar ke area model sebelum mulai mengubah ukuran. MMB 
 
 Taper berlaku untuk ujung jalur terbuka. Quality Balanced adalah titik awal. Draft cocok untuk penyesuaian yang ringan; High untuk close-up. Jumlah vertex mesh dasar dibatasi 180.000, tetapi modifier Subdivision tetap dapat meningkatkan jumlah geometri di atas itu.
 
-### Dua model baru di 1.1.0
+### Dua model dari versi 1.1.0
 
 **Smooth Bead** dimulai dengan 32 Ripples, Profile 0.30, dan Variation 0.15. **Stacked Dimes** dimulai dengan 144 Ripples, Profile 0.75, dan Variation 0.03. Keduanya memakai Spacing 1.0. Jumlah ripple dihitung sepanjang jalur penuh; untuk potongan las pendek, turunkan Ripples agar polanya tidak terlalu padat.
 
@@ -154,9 +156,13 @@ Kedua model dibuat dari acuan gambar. Bentuk yang tidak tampak pada gambar serta
 
 ## Material
 
-Tersedia Raw Metal, Stainless Steel, Dark Steel, Burnt Metal, Industrial Weld, dan Polished Steel. Heat Tint memberi perbedaan warna lateral pada las; Micro Detail mengatur bump halus. Lihat hasil melalui **Material Preview** atau **Rendered**.
+Tersedia Raw Metal, Stainless Steel, Dark Steel, Burnt Metal, Industrial Weld, Polished Steel, dan Titanium Heat Tint. Heat Tint memberi perbedaan warna lateral pada las; Micro Detail mengatur bump halus. Lihat hasil melalui **Material Preview** atau **Rendered**.
 
 Hot Metal Glow mengaktifkan emission. Bentuk node disesuaikan dengan versi Blender; ketika Glow dimatikan, intensitas emission kembali nol. Halo di sekitar permukaan bergantung pada renderer dan pengaturan scene. Pada Eevee Blender 3.6, aktifkan Bloom untuk melihat halo. Hasil warna dan pencahayaan dapat berbeda antar versi Blender.
+
+### Titanium Heat Tint
+
+Pilih **Finish → Titanium Heat Tint** untuk pita warna emas, ungu, biru, dan cyan pada mesh las. **Band Width** mengatur sebaran pita; **Color Variation** mengatur ketidakteraturan batas warnanya. Heat Tint 0 memakai Base Color. Pilih Material Preview atau Rendered untuk melihatnya. Panduan lebih lengkap tersedia di **docs/TITANIUM_DAN_NAVIGASI_ID.md**.
 
 ## Tampilan preset
 
@@ -182,7 +188,7 @@ Jika jalur versi lama sudah terpotong saat dibuat, bagian yang tidak tersimpan t
 
 ## Validasi rilis
 
-Pengujian fungsi utama dan adapter grafis/material lulus pada **2.82a, 2.93.18, 3.6.23, 4.2.23 LTS, 4.3.2, 4.5.18 LTS, dan 5.3.1**. Geometri dua model baru, preset, dan penyimpanan pengaturan diuji khusus pada **2.82a, 3.6.23, dan 5.3.1**. Workflow Draw serta Size/Roll diuji ulang pada **3.6.23** untuk rilis ini.
+Pengujian fungsi utama, adapter grafis/material, dan finish Titanium Heat Tint lulus pada **2.82a, 2.93.18, 3.6.23, 4.2.23 LTS, 4.3.2, 4.5.18 LTS, dan 5.3.1**. Navigasi Draw, workflow Draw, serta Size/Roll diuji pada **2.82a, 3.6.23, dan 5.3.1** untuk rilis ini.
 
 Tes dijalankan pada Blender asli dalam mode background di Linux. Geometri, material, BVH, serta penyimpanan `.blend` memakai Blender asli; event mouse, konteks layar, dan state GPU tertentu disimulasikan. Tampilan desktop dan seluruh kombinasi GPU/sistem operasi belum diuji langsung. Versi di antara titik pengujian tersebut adalah rentang target kompatibilitas, bukan klaim bahwa setiap patch telah dijalankan.
 

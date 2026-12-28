@@ -1,5 +1,15 @@
 # Changelog
 
+## PadeeL-WeldForge 1.2.0 — 2026-12-29
+
+- Finish Titanium Heat Tint, dengan warna emas/ungu/biru/cyan dan detail brush prosedural.
+- Kontrol Band Width dan Color Variation khusus titanium, tersimpan per objek las.
+- Finish lama dan identifier material dipertahankan; Titanium ditambahkan sebagai pilihan ketujuh.
+- Navigasi Draw Weld meneruskan orbit, pan, zoom, tombol tampilan, dan gesture yang didukung Blender.
+- Pemulihan sesi jika pelepasan tombol ditangani oleh operator navigasi Blender.
+- Stroke aktif diselesaikan sebelum navigasi; stroke berikutnya membaca tampilan terbaru.
+- Petunjuk kontrol navigasi, demo titanium, dokumentasi, dan pengujian tambahan.
+
 ## PadeeL-WeldForge 1.1.0 — 2026-12-29
 
 - Dua model baru: Smooth Bead dan Stacked Dimes, dengan generator terpisah dari delapan gaya lama.

@@ -1,86 +1,85 @@
-# Kompatibilitas PadeeL-WeldForge 1.1.0
+# Kompatibilitas PadeeL-WeldForge 1.2.0
 
-Tanggal pemeriksaan: **29 Desember 2026**. Target: **Blender 2.82–5.3.1**. Metadata pengembang dan maintainer Extension: **PadeeL**.
+Tanggal pemeriksaan: **29 Desember 2026**. Target: **Blender 2.82–5.3.1**. Pengembang dan maintainer: **PadeeL**.
 
-## Hasil fungsi utama
+## Pengujian pada Blender asli
 
-Pemeriksaan rilis ini dijalankan pada executable Blender asli dalam mode background di Linux x86-64. Angka di tabel menghitung kelompok pemeriksaan, bukan seluruh assertion.
+Rilis ini diuji menggunakan executable Blender dalam mode background di **Linux x86-64**. Angka berikut menghitung kelompok pemeriksaan, bukan setiap assertion di dalamnya.
 
-| Blender yang dijalankan | Fungsi utama, 10 gaya | Grafis/material | Preset & penyimpanan | Geometri dua model baru |
-|---|---:|---:|---:|---|
-| 2.82a, terlapor `2.82 (sub 7)` | 7/7 lulus | 5/5 lulus | 4/4 lulus | Lulus |
-| 2.93.18 | 7/7 lulus | 5/5 lulus | — | Melalui suite utama |
-| 3.6.23 | 7/7 lulus | 5/5 lulus | 4/4 lulus | Lulus |
-| 4.2.23 LTS | 7/7 lulus | 5/5 lulus | — | Melalui suite utama |
-| 4.3.2 | 7/7 lulus | 5/5 lulus | — | Melalui suite utama |
-| 4.5.18 LTS | 7/7 lulus | 5/5 lulus | — | Melalui suite utama |
-| 5.3.1 | 7/7 lulus | 5/5 lulus | 4/4 lulus | Lulus |
+| Runtime | Fungsi utama | Grafis/material | Titanium Heat Tint |
+|---|---:|---:|---:|
+| 2.82a, terlapor `2.82 (sub 7)` | 7/7 lulus | 5/5 lulus | 5/5 lulus |
+| 2.93.18 | 7/7 lulus | 5/5 lulus | 5/5 lulus |
+| 3.6.23 | 7/7 lulus | 5/5 lulus | 5/5 lulus |
+| 4.2.23 LTS | 7/7 lulus | 5/5 lulus | 5/5 lulus |
+| 4.3.2 | 7/7 lulus | 5/5 lulus | 5/5 lulus |
+| 4.5.18 LTS | 7/7 lulus | 5/5 lulus | 5/5 lulus |
+| 5.3.1 | 7/7 lulus | 5/5 lulus | 5/5 lulus |
 
-Seluruh proses di tabel berakhir dengan exit code 0. Tanda **—** berarti suite tambahan itu tidak dijalankan pada runtime tersebut. Suite utama tetap membuat kedua model baru pada seluruh tujuh runtime.
+Seluruh proses di tabel berakhir dengan **exit code 0**. Ketujuh runtime menjalankan material titanium baru, bukan hanya enam finish sebelumnya.
 
-### Fungsi utama: 7 kelompok per runtime
+### Fungsi utama
 
-Suite `tests/test_cross_version.py` memeriksa:
+`tests/test_cross_version.py` memeriksa registrasi/RNA; sepuluh gaya pada jalur terbuka dan tertutup; manifold, orientasi, UV, dan material; Curve → Generate → Update → Refresh → Export → Apply → Remove; Selected Edges; sambungan dua mesh; referensi permukaan/Draw dengan modifier dan transform; save/reopen `.blend`; serta teardown dan registrasi ulang.
 
-1. Registrasi, metadata, properti RNA, default TIG, serta 10 identifier gaya yang stabil.
-2. Sepuluh gaya pada jalur terbuka dan tertutup: geometri manifold, orientasi, UV, dan node material.
-3. Curve → Generate → Update → Refresh Source → Path to Curve → Apply → Remove.
-4. Selected Edges → Generate dan Refresh Source.
-5. Deteksi sambungan dua mesh → Generate dan Refresh Source.
-6. Ray cast pada permukaan dengan modifier/transform, referensi Draw, Refresh, serta save/reopen `.blend`.
-7. Pelepasan handler/properti dan registrasi kembali.
+`tests/test_graphics_compat.py` memeriksa node material, Glow, isolasi material pada data bersama, pemulihan state GPU, shader/polyline, signature BLF, lifecycle overlay, dan keberadaan API grafis. Material memakai datablock Blender asli. Sebagian state GPU serta pemanggilan overlay memakai adapter terkontrol agar bisa diuji dalam background.
 
-Suite utama memakai kepadatan ringan untuk memeriksa banyak alur. Kepadatan preset baru yang sebenarnya diperiksa dalam suite khusus berikut.
+### Material titanium
 
-### Geometri Smooth Bead dan Stacked Dimes
+`tests/test_titanium_material.py` meluluskan lima kelompok pada tiap runtime:
 
-Suite `tests/test_reference_geometry.py` dijalankan pada **2.82a, 3.6.23, dan 5.3.1**, setelah bentuk akhir disetujui melalui pemeriksaan render. Setiap runtime meluluskan:
+1. Preset Titanium ditambahkan pada ID6; enam ID sebelumnya tetap stabil, nilai default/callback sesuai, serta perubahan ukuran tidak terjadi saat memilih finish.
+2. Node titanium, lebar pita, variasi, roughness, micro detail, dan Glow bekerja sesuai kontrol; Heat Tint 0 kembali ke Base Color.
+3. Node graph keenam finish sebelumnya dibandingkan dengan source v1.1.0 dan tetap identik.
+4. Material milik pengguna dan material yang dipakai bersama tetap terisolasi saat diperbarui.
+5. Update material mempertahankan mesh, dan pengaturan/material titanium tetap terbaca sesudah save/reopen `.blend`.
 
-- **10 kasus mesh:** kedua gaya pada jalur terbuka/loop, preset final 32/144 pada Balanced dalam dua jenis jalur, dan stress test High dengan 400 pengulangan.
-- **2 kelompok kontrol:** ukuran, kerapatan, spacing, profile, variasi/seed, normal offset, roll, flip, dan taper.
-- **1 kelompok periodisitas:** profil dan loop tidak memerlukan potongan sambungan tambahan.
-- **16 perbandingan legacy:** delapan gaya v1.0.1 pada jalur terbuka dan loop dibandingkan dengan source v1.0.1.
+Terdapat **42 pembandingan node graph finish lama** pada tujuh runtime. Semuanya identik pada kasus uji tersebut. Cabang pembentukan material lama dipertahankan; Titanium memakai cabang tersendiri.
 
-Pemeriksaan mesh mencakup manifold, satu komponen yang tersambung, orientasi volume keluar, bidang yang tidak degenerat, UV yang valid, serta batas vertex. Perbandingan legacy menghasilkan vertex, urutan/topologi face, UV, dan smoothing flag yang identik pada kasus yang diuji. Fungsi generator lama tetap dipertahankan.
+Warna titanium mengikuti UV `PWS_Heat` dari mesh las. Koordinat variasi memakai pemetaan periodik sehingga ujung U=0 dan U=1 bertemu pada loop. Material ini adalah pengaturan visual, bukan simulasi temperatur atau ketebalan oksida. Material badan pipa tidak diganti oleh pemilihan finish las.
 
-| Preset Balanced | Jalur terbuka | Loop |
-|---|---:|---:|
-| Smooth Bead, 32 ripple | 18.458 vertex | 18.432 vertex |
-| Stacked Dimes, 144 ripple | 138.266 vertex | 138.240 vertex |
+## Navigasi Draw Weld dan Size/Roll
 
-Angka tersebut berasal dari fixture jalur pengujian; jumlah sampel sumber dapat memengaruhi geometri. Stress test menghasilkan 172.800 vertex, masih di bawah batas mesh dasar 180.000. Modifier Subdivision dapat menambah geometri di atas batas mesh dasar.
+| Runtime | Navigasi baru | Draw workflow | Interaction / Size–Roll |
+|---|---:|---:|---:|
+| 2.82a | 9/9 lulus | 10/10 lulus | 7/7 lulus |
+| 3.6.23 | 9/9 lulus | 10/10 lulus | 7/7 lulus |
+| 5.3.1 | 9/9 lulus | 10/10 lulus | 7/7 lulus |
 
-### Preset dan data tersimpan
+Total kelompok pada bagian ini: **78/78**, seluruh exit code 0.
 
-Suite `tests/test_reference_presets.py` meluluskan empat kelompok per runtime pada **2.82a, 3.6.23, dan 5.3.1**:
+`tests/test_draw_navigation.py` mencakup orbit/pan/zoom; stroke yang selesai tetap tersimpan; pemulihan ketika release navigasi dikonsumsi Blender; previous-event metadata bila tersedia; gesture/tombol tampilan; emulasi numpad sesuai preferensi; ray memakai keadaan view terbaru; loop/sidebar; kehilangan fokus; serta pemulihan Size/Roll setelah navigasi.
 
-- Pemilihan model baru memakai default 32/144 sambil mempertahankan ukuran, panjang, orientasi, seed, quality, taper, dan material.
-- Polished Steel dipilih secara eksplisit; perilaku lima finish lama tetap dipertahankan.
-- Identifier numerik gaya/material lama serta pengaturan khusus dua model baru tetap terbaca sesudah save/reopen `.blend`.
-- Registrasi ulang mempertahankan data; scene baru tetap memakai TIG sebagai default.
+`tests/test_drawing_workflow.py` dan `tests/test_interaction.py` memeriksa multi-stroke, celah permukaan, Backspace/C, navigasi, stroke invalid, commit/cancel, data bersama, pending live update, pemulihan seleksi/Edit Mode, Refresh, ekspor Curve, save/reopen, serta cleanup.
 
-Delapan style ID lama tetap 0–7; Smooth Bead dan Stacked Dimes ditambahkan sebagai 8 dan 9. Lima finish lama tetap pada urutannya; Polished Steel ditambahkan di akhir. Identifier data `pws_*` dipertahankan.
+BVH, ray permukaan, mesh, material, dan file `.blend` memakai Blender asli. Event dan konteks viewport dikendalikan oleh harness. Hasil ini **bukan pengujian mouse fisik atau seluruh tampilan GUI desktop**.
 
-### Grafis, Draw, dan penyesuaian
+### Alasan perbaikan handoff
 
-Suite `tests/test_graphics_compat.py` meluluskan **5 kelompok pada masing-masing tujuh runtime**: node material dan Glow, isolasi material, pemulihan state GPU, pilihan shader/polyline, signature BLF, serta lifecycle overlay. Node material memakai datablock Blender asli; sebagian pemanggilan grafis memakai adapter terkontrol agar dapat diperiksa dalam background.
+Operator navigasi native dapat menangani pelepasan tombol sebelum sesi Draw menerimanya. Versi sebelumnya menunggu release itu untuk mengakhiri status navigasi. Versi 1.2.0 dapat pulih dari metadata event sebelumnya bila tersedia, atau dari klik menggambar baru pada Blender lama. Stroke aktif diselesaikan sebelum navigasi agar gerakan view tidak menjadi goresan.
 
-Pada rilis ini, `tests/test_drawing_workflow.py` juga diulang di **3.6.23** dengan **10/10 kasus lulus**, dan `tests/test_interaction.py` dengan **7/7 kasus lulus**. Kasus mencakup multi-stroke, celah permukaan, navigasi, pembatalan, Size/Roll, data bersama, pending live update, save/reopen, dan cleanup. Event mouse serta konteks layar disimulasikan; ini bukan rekaman penggunaan mouse fisik.
+Flag `BLOCKING` tetap dipertahankan. Source resmi Blender menunjukkan bahwa flag tersebut mengatur cursor grab ketika operator dimulai, sedangkan hasil modal `PASS_THROUGH` tetap meneruskan pemrosesan event. Pemeriksaan source dilakukan pada implementasi window manager resmi, termasuk [Blender 3.6.23](https://github.com/blender/blender/blob/v3.6.23/source/blender/windowmanager/intern/wm_event_system.cc).
 
-Pengujian v1.0.1 sebelumnya tersedia pada tag rilis tersebut. Angka di halaman ini hanya menyatakan suite yang dijalankan ulang untuk source v1.1.0; suite integration lengkap tidak diulang.
+## Geometri dan data lama
 
-## Instalasi paket
+`geometry.py` dan kesepuluh PNG gaya las sama byte-for-byte dengan source v1.1.0. Tidak ada perubahan bentuk pada generator rilis ini. Suite utama tetap membangun sepuluh gaya pada seluruh tujuh runtime.
+
+Pengujian khusus geometri serta preset dua model dari 1.1.0 masih disertakan untuk dijalankan ulang, tetapi tidak dihitung sebagai suite yang diulang dalam laporan 1.2.0 ini. Bukti lengkap pengujian 1.1.0 tersedia pada tag rilis tersebut.
+
+Dua kontrol titanium ditambahkan ke daftar pengaturan material tersimpan. Identifier gaya, enam identifier finish sebelumnya, skema data, serta `pws_*` dipertahankan. Kontrol baru memakai nilai default ketika tidak ditemukan pada data lama.
+
+## Paket instalasi
 
 | Blender | Paket yang disarankan |
 |---|---|
-| 2.82–4.1, termasuk 3.6 | `PadeeL-WeldForge_v1.1.0.zip` |
-| 4.2–5.3.1 | `PadeeL-WeldForge_v1.1.0_Extension.zip` |
+| 2.82–4.1, termasuk 3.6 | `PadeeL-WeldForge_v1.2.0.zip` |
+| 4.2–5.3.1 | `PadeeL-WeldForge_v1.2.0_Extension.zip` |
 
-Paket klasik memiliki folder `padeel_weldforge/` dan metadata `bl_info`. Paket Extension menempatkan `__init__.py` serta `blender_manifest.toml` pada root ZIP. Kode fungsional berasal dari source yang sama; `bl_info` dihapus hanya pada salinan Extension.
+Kedua paket berasal dari source fungsional yang sama. ZIP klasik memiliki folder `padeel_weldforge/` dan metadata `bl_info`. ZIP Extension menempatkan modul serta manifest pada root; `bl_info` dihapus hanya dari salinan Extension.
 
-ZIP dipasang melalui installer native Blender dengan konfigurasi dan folder scripts terisolasi. Pengujian mengimpor salinan yang benar-benar terpasang, memeriksa metadata 1.1.0 serta dua thumbnail 320 × 320, membuat TIG dan kedua model baru, lalu menonaktifkan dan menghapus instalasinya.
+Paket dipasang menggunakan installer native Blender dengan konfigurasi serta scripts terisolasi. Test memuat salinan yang benar-benar terpasang, memeriksa metadata 1.2.0, sepuluh gaya dan tujuh finish, memuat thumbnail, lalu membuat las termasuk Titanium Heat Tint. Instalasi kemudian dinonaktifkan dan dihapus.
 
-| Format | Blender | Hasil |
+| Format | Runtime | Hasil |
 |---|---|---:|
 | Klasik | 2.82a | 6/6 lulus |
 | Klasik | 3.6.23 | 6/6 lulus |
@@ -88,50 +87,39 @@ ZIP dipasang melalui installer native Blender dengan konfigurasi dan folder scri
 | Extension | 4.2.23 LTS | 6/6 lulus |
 | Extension | 5.3.1 | 6/6 lulus |
 
-Keenam kelompok meliputi instalasi, aktivasi, metadata/thumbnail, pembuatan las, penonaktifan, dan penghapusan. Validator Extension native pada Blender 4.3.2 juga lulus. Format klasik masih bekerja pada uji 5.3.1; Extension tetap pilihan yang disarankan untuk Blender 4.2 ke atas.
+Validator Extension native pada Blender 4.3.2 juga lulus. Format klasik masih bekerja pada uji 5.3.1; Extension tetap menjadi format yang disarankan mulai 4.2.
 
-Laporan disinkronkan setelah tes, lalu paket dibangun ulang. Byte kode, ikon, gambar showcase, dan manifest dibandingkan dengan paket yang diuji untuk memastikan pembaruan dokumen tidak mengubah isi fungsional. Integritas ZIP, tautan Markdown lokal, dan kemampuan membangun ulang paket dari source hasil ekstraksi juga diperiksa.
+Sesudah laporan disinkronkan, paket dibangun ulang dan setiap .py/.png/manifest dibandingkan dengan ZIP yang diuji. Isi fungsional tetap identik. Integritas ZIP, tautan Markdown lokal, serta kemampuan source hasil ekstraksi membangun ulang ketiga paket juga diperiksa.
 
-## Render dan file contoh
+## Render dan demo
 
-Preview dan dua thumbnail baru dirender dari mesh add-on melalui Cycles pada Blender 3.6.23. Scene menggunakan material serta lampu yang tersimpan dalam file, tanpa mengambil HDRI atau mesh referensi dari luar. Pemeriksaan clay dipakai untuk melihat bentuk tanpa bergantung pada kilap logam.
+Preview dan close-up dibuat melalui Cycles CPU pada Blender 3.6.23, menggunakan geometri WeldForge dan finish Titanium yang tersedia di panel. Scene memakai metal netral pada badan pipa; warna titanium berada pada mesh las. Foto referensi tidak dimasukkan sebagai tekstur.
 
-Acuan hanya dua gambar; hasilnya merupakan rekonstruksi visual dan tidak diklaim identik 100% dengan mesh asli yang tidak tersedia. Script pembuat scene ada di `tools/render_reference_models.py`. Pemeriksaan file demo tersedia di `tools/verify_reference_demo.py`.
+Demo dibuat dan disimpan langsung dari **Blender 2.82**, lalu berhasil dibuka serta diedit pada **3.6.23 dan 5.3.1**. Empat las mempertahankan sumber Curve/pipa, normal jalur, dan finish Titanium. Masing-masing runtime meluluskan 6 kelompok pemeriksaan: pemulihan empat objek serta pengubahan dan pemulihan parameter pada dua objek. Kontrol warna mengubah shader tanpa mengubah mesh; Width dan jumlah ripple mengubah geometri. Mengembalikan parameter menghasilkan geometri serta material yang deterministik. File demo tidak ditulis ulang selama pengujian.
 
-File contoh dibuat langsung pada **Blender 2.82** dan berhasil dibuka serta diedit pada **3.6.23 dan 5.3.1**. Delapan objek las contoh mempertahankan sumber Curve, normal jalur, serta pengaturan. Pada kedua model referensi, pengubahan Width dan jumlah ripple mengubah mesh; pengembalian nilai semula menghasilkan geometri yang deterministik. Uji tidak menyimpan perubahan kembali ke file demo.
+Script pembuat scene: `tools/render_titanium_demo.py`. Pemeriksaan file demo: `tools/verify_titanium_demo.py`.
 
 ## Menjalankan ulang
 
-Dari root source repository, ganti `blender` dengan executable versi yang ingin diuji:
+Gunakan path absolut untuk executable dan script pengujian. Jalankan setiap suite dalam sesi Blender terpisah:
 
 ```bash
-blender --background --factory-startup --threads 3 --python-exit-code 1 --python tests/test_cross_version.py
-blender --background --factory-startup --threads 3 --python-exit-code 1 --python tests/test_reference_geometry.py
-blender --background --factory-startup --threads 3 --python-exit-code 1 --python tests/test_reference_presets.py
-blender --background --factory-startup --threads 3 --python-exit-code 1 --python tests/test_graphics_compat.py
-blender --background --factory-startup --threads 3 --python-exit-code 1 --python tests/test_drawing_workflow.py
-blender --background --factory-startup --threads 3 --python-exit-code 1 --python tests/test_interaction.py
+blender --background --factory-startup --threads 2 --python-exit-code 1 --python /path/ke/repo/tests/test_titanium_material.py
+blender --background --factory-startup --threads 2 --python-exit-code 1 --python /path/ke/repo/tests/test_draw_navigation.py
+blender --background --factory-startup --threads 2 --python-exit-code 1 --python /path/ke/repo/tests/test_cross_version.py
 ```
 
-Jalankan masing-masing suite dalam sesi Blender terpisah. Perbandingan exact terhadap versi lama membutuhkan source v1.0.1 melalui argumen `-- --legacy /path/ke/v1.0.1/padeel_weldforge/geometry.py`. Baca argumen `tests/test_install_zip.py` sebelum menjalankan uji instalasi; gunakan direktori konfigurasi dan script yang terisolasi.
+Pembandingan finish lama membutuhkan argumen tambahan `-- --legacy-materials /path/ke/v1.1.0/padeel_weldforge/materials.py`. Suite tambahan: `test_graphics_compat.py`, `test_drawing_workflow.py`, dan `test_interaction.py`. Uji ZIP harus memakai direktori konfigurasi/scripts terisolasi; baca petunjuk pada `tests/test_install_zip.py`.
 
-Ringkasan yang dapat dibaca mesin ada di `docs/validation_results.json`. Paket dibangun dengan `python tools/build_release.py --output-dir dist`.
+Bangun paket menggunakan `python tools/build_release.py --output-dir dist`. Hasil terstruktur tersedia pada `docs/validation_results.json`.
 
-## Batas pengujian
+## Batas hasil
 
-- Rentang **2.82–5.3.1** adalah target kompatibilitas. Tidak setiap minor/patch dalam rentang tersebut dijalankan satu per satu.
-- Runtime pengujian adalah **Linux x86-64**. Windows, macOS, serta seluruh kombinasi GPU/driver belum diuji langsung.
-- Render contoh berasal dari Cycles pada 3.6.23. Hasil warna, highlight, dan overlay desktop tidak dijamin identik di semua renderer atau versi Blender.
-- Build alpha/beta/eksperimental setelah 5.3.1 belum menjadi target rilis ini.
-- Jalur yang sangat tajam atau las yang terlalu lebar dapat membuat mesh saling menembus. Kurangi ukuran atau rapikan sumber.
+- Rentang 2.82–5.3.1 adalah target kompatibilitas; tidak setiap minor/patch dijalankan satu per satu.
+- Windows, macOS, dan seluruh GPU/driver belum diuji langsung. Runtime pengujian adalah Linux x86-64.
+- Pengujian navigasi memakai event terkontrol, bukan rekaman interaksi desktop pengguna.
+- Preview dirender pada Cycles 3.6.23. Tampilan material dapat berbeda karena renderer, pencahayaan, dan color management.
+- Build alpha/beta setelah 5.3.1 belum menjadi target rilis ini.
+- Jalur yang sangat tajam atau las terlalu lebar tetap dapat saling menembus; kurangi ukuran atau rapikan sumber.
 
-## Referensi Blender
-
-Batas atas rilis stabil pada tanggal pemeriksaan adalah **5.3.1**. Format Extension tersedia mulai lini **4.2**.
-
-- [Daftar rilis Blender](https://www.blender.org/download/releases/)
-- [Direktori resmi Blender 5.3](https://download.blender.org/release/Blender5.3/)
-- [Blender Builds](https://builder.blender.org/download/daily/)
-- [Blender Manual — membuat Extension](https://docs.blender.org/manual/en/4.2/advanced/extensions/getting_started.html)
-
-Atribusi sumber awal ada di CREDITS.md. Teks lisensi ada di LICENSE. Panduan pemakaian ada di PANDUAN_ID.md dan docs/MODEL_BARU_ID.md dalam paket instalasi.
+Rujukan format dan versi: [rilis Blender](https://www.blender.org/download/releases/), [direktori 5.3](https://download.blender.org/release/Blender5.3/), dan [manual Extension 4.2](https://docs.blender.org/manual/en/4.2/advanced/extensions/getting_started.html).

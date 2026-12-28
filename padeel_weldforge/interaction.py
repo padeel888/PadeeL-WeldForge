@@ -23,8 +23,54 @@ _NAVIGATION = {
     "TRACKPADPAN", "TRACKPADZOOM", "MOUSEROTATE", "MOUSESMARTZOOM",
     "NDOF_MOTION", "NUMPAD_0", "NUMPAD_1", "NUMPAD_2", "NUMPAD_3",
     "NUMPAD_4", "NUMPAD_5", "NUMPAD_6", "NUMPAD_7", "NUMPAD_8",
-    "NUMPAD_9", "NUMPAD_PERIOD", "HOME",
+    "NUMPAD_9", "NUMPAD_PERIOD", "NUMPAD_PLUS", "NUMPAD_MINUS", "HOME",
+    "NDOF_BUTTON_FIT", "NDOF_BUTTON_TOP", "NDOF_BUTTON_BOTTOM",
+    "NDOF_BUTTON_LEFT", "NDOF_BUTTON_RIGHT", "NDOF_BUTTON_FRONT",
+    "NDOF_BUTTON_BACK", "NDOF_BUTTON_ISO1", "NDOF_BUTTON_ISO2",
 }
+_EMULATED_NUMPAD = {"ZERO", "ONE", "TWO", "THREE", "FOUR", "FIVE", "SIX", "SEVEN", "EIGHT", "NINE"}
+
+
+def is_navigation_button(event, active_button=None):
+    """Keep native MMB and Alt-LMB navigation events out of the paint tool.
+
+    Alt-LMB follows Blender's emulated-three-button/custom keymap behavior.
+    Only its matching release is inherited from an earlier gesture: a fresh
+    plain LMB press must be able to resume painting if Blender consumed release.
+    """
+    kind, value = event.type, event.value
+    return kind == "MIDDLEMOUSE" or (
+        kind == "LEFTMOUSE" and (
+            getattr(event, "alt", False)
+            or (active_button == "LEFTMOUSE" and value == "RELEASE")
+        )
+    )
+
+
+def is_navigation_event(context, event):
+    """Default viewport gestures and view keys, without changing their modifiers."""
+    if event.type in _NAVIGATION:
+        return True
+    preferences = getattr(context, "preferences", None)
+    inputs = getattr(preferences, "inputs", None)
+    return event.type in _EMULATED_NUMPAD and bool(getattr(inputs, "use_emulate_numpad", False))
+
+
+def navigation_has_finished(event, active_button):
+    """Recover when a nested native navigation operator consumed its release.
+
+    Newer Blender events expose the previous physical event. Blender 2.82 does
+    not, so a fresh plain paint/confirm press is also an explicit handoff back
+    to this tool. Mouse motion alone never resumes a paint gesture.
+    """
+    if active_button is None:
+        return False
+    if getattr(event, "type_prev", None) == active_button and getattr(event, "value_prev", None) == "RELEASE":
+        return True
+    return event.value == "PRESS" and (
+        (event.type == "LEFTMOUSE" and not getattr(event, "alt", False))
+        or event.type in {"RET", "NUMPAD_ENTER", "SPACE"}
+    )
 
 
 def _region_key(region):
@@ -333,9 +379,9 @@ class AdjustSession:
     def _header(self):
         primary = self._records[0]["current"]
         if self.stage == "SIZE":
-            text = "PadeeL-WeldForge • UKURAN {:.4f} | Gerakkan mouse | Klik/Enter: Rotasi | MMB: Navigasi | Esc: Batal".format(primary["width"])
+            text = "PadeeL-WeldForge • UKURAN {:.4f} | Gerakkan mouse | Klik/Enter: Rotasi | MMB: Orbit | Shift+MMB: Geser | Roda: Zoom | Esc: Batal".format(primary["width"])
         else:
-            text = "PadeeL-WeldForge • ROTASI {:.1f}° | Gerakkan mouse | Klik/Enter: Selesai | MMB: Navigasi | Esc: Batal".format(math.degrees(primary.get("roll", 0.0)))
+            text = "PadeeL-WeldForge • ROTASI {:.1f}° | Gerakkan mouse | Klik/Enter: Selesai | MMB: Orbit | Shift+MMB: Geser | Roda: Zoom | Esc: Batal".format(math.degrees(primary.get("roll", 0.0)))
         try:
             if self.area is not None:
                 self.area.header_text_set(text)
@@ -402,14 +448,21 @@ class AdjustSession:
             kind, value = event.type, getattr(event, "value", "PRESS")
             if kind in {"ESC", "RIGHTMOUSE"} and value == "PRESS":
                 return self.cancel(context)
-            if kind == "MIDDLEMOUSE" or (kind == "LEFTMOUSE" and (getattr(event, "alt", False) or self._navigation_button == "LEFTMOUSE")):
+            if navigation_has_finished(event, self._navigation_button):
+                self._navigating, self._navigation_button = False, None
+                self._reset_anchor()
+            if kind == "WINDOW_DEACTIVATE":
+                self._navigating, self._navigation_button = False, None
+                self._reset_anchor()
+                return {"PASS_THROUGH"}
+            if is_navigation_button(event, self._navigation_button):
                 if value == "PRESS":
                     self._navigating, self._navigation_button = True, kind
                 elif value == "RELEASE":
                     self._navigating, self._navigation_button = False, None
                 self._reset_anchor()
                 return {"PASS_THROUGH"}
-            if kind in _NAVIGATION:
+            if is_navigation_event(context, event):
                 self._reset_anchor()
                 return {"PASS_THROUGH"}
             if self._navigating:

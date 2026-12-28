@@ -4,7 +4,7 @@
 
 - **Nama:** PadeeL-WeldForge.
 - **Pengembang dan pengelola:** PadeeL.
-- **Versi publik:** 1.1.0.
+- **Versi publik:** 1.2.0.
 - **Lisensi:** GPL-3.0-or-later; lihat LICENSE.
 
 Nama pengembang yang ditampilkan pada metadata add-on dan manifest Extension adalah **PadeeL**.
@@ -24,3 +24,7 @@ Welder dipakai sebagai referensi alur penggunaan. Kode dan aset komersial Welder
 ## Dua model tambahan pada 1.1.0
 
 Smooth Bead dan Stacked Dimes dikembangkan sebagai geometri prosedural berdasarkan dua referensi gambar yang diberikan pengguna. Nama preset menggambarkan tampilan bentuknya. File mesh asli dan ukuran sumber tidak tersedia, sehingga rekonstruksi ini tidak menyatakan kesamaan geometri 100%.
+
+## Pembaruan 1.2.0
+
+PadeeL-WeldForge 1.2.0 menambahkan finish Titanium Heat Tint berdasarkan foto referensi pengguna, serta memperbaiki penerusan dan pemulihan navigasi saat Draw Weld. Foto dipakai sebagai acuan visual; tidak disertakan sebagai tekstur atau aset dalam paket. Source, kredit awal, dan lisensi tetap dipertahankan.

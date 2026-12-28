@@ -1,10 +1,10 @@
 {
   "product": "PadeeL-WeldForge",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "date": "2026-12-29",
   "target_blender": "2.82–5.3.1",
   "platform": "Linux x86-64",
-  "scope": "Native Blender executables; GUI events and graphics state partly controlled by test harnesses. No physical desktop interaction claim.",
+  "scope": "Native Blender with controlled modal events and some controlled graphics-state adapters; no physical mouse/desktop GUI assertion.",
   "cross_version_suites": [
     {
       "blender": "2.82 (sub 7)",
@@ -245,7 +245,452 @@
       ]
     }
   ],
-  "supporting_suites": [
+  "titanium_material_suites": [
+    {
+      "blender": "2.82 (sub 7)",
+      "tests": [
+        {
+          "name": "test_enum_preset_and_existing_defaults",
+          "status": "passed"
+        },
+        {
+          "name": "test_shader_controls_and_nonemissive_heat",
+          "status": "passed"
+        },
+        {
+          "name": "test_six_legacy_finish_graphs",
+          "status": "passed"
+        },
+        {
+          "name": "test_owned_and_shared_material_isolation",
+          "status": "passed"
+        },
+        {
+          "name": "test_material_updates_and_file_roundtrip",
+          "status": "passed"
+        }
+      ],
+      "legacy_graphs_compared": [
+        "RAW_METAL",
+        "STAINLESS_STEEL",
+        "DARK_STEEL",
+        "BURNT_METAL",
+        "INDUSTRIAL_WELD",
+        "POLISHED_STEEL"
+      ]
+    },
+    {
+      "blender": "2.93.18",
+      "tests": [
+        {
+          "name": "test_enum_preset_and_existing_defaults",
+          "status": "passed"
+        },
+        {
+          "name": "test_shader_controls_and_nonemissive_heat",
+          "status": "passed"
+        },
+        {
+          "name": "test_six_legacy_finish_graphs",
+          "status": "passed"
+        },
+        {
+          "name": "test_owned_and_shared_material_isolation",
+          "status": "passed"
+        },
+        {
+          "name": "test_material_updates_and_file_roundtrip",
+          "status": "passed"
+        }
+      ],
+      "legacy_graphs_compared": [
+        "RAW_METAL",
+        "STAINLESS_STEEL",
+        "DARK_STEEL",
+        "BURNT_METAL",
+        "INDUSTRIAL_WELD",
+        "POLISHED_STEEL"
+      ]
+    },
+    {
+      "blender": "3.6.23",
+      "tests": [
+        {
+          "name": "test_enum_preset_and_existing_defaults",
+          "status": "passed"
+        },
+        {
+          "name": "test_shader_controls_and_nonemissive_heat",
+          "status": "passed"
+        },
+        {
+          "name": "test_six_legacy_finish_graphs",
+          "status": "passed"
+        },
+        {
+          "name": "test_owned_and_shared_material_isolation",
+          "status": "passed"
+        },
+        {
+          "name": "test_material_updates_and_file_roundtrip",
+          "status": "passed"
+        }
+      ],
+      "legacy_graphs_compared": [
+        "RAW_METAL",
+        "STAINLESS_STEEL",
+        "DARK_STEEL",
+        "BURNT_METAL",
+        "INDUSTRIAL_WELD",
+        "POLISHED_STEEL"
+      ]
+    },
+    {
+      "blender": "4.2.23 LTS",
+      "tests": [
+        {
+          "name": "test_enum_preset_and_existing_defaults",
+          "status": "passed"
+        },
+        {
+          "name": "test_shader_controls_and_nonemissive_heat",
+          "status": "passed"
+        },
+        {
+          "name": "test_six_legacy_finish_graphs",
+          "status": "passed"
+        },
+        {
+          "name": "test_owned_and_shared_material_isolation",
+          "status": "passed"
+        },
+        {
+          "name": "test_material_updates_and_file_roundtrip",
+          "status": "passed"
+        }
+      ],
+      "legacy_graphs_compared": [
+        "RAW_METAL",
+        "STAINLESS_STEEL",
+        "DARK_STEEL",
+        "BURNT_METAL",
+        "INDUSTRIAL_WELD",
+        "POLISHED_STEEL"
+      ]
+    },
+    {
+      "blender": "4.3.2",
+      "tests": [
+        {
+          "name": "test_enum_preset_and_existing_defaults",
+          "status": "passed"
+        },
+        {
+          "name": "test_shader_controls_and_nonemissive_heat",
+          "status": "passed"
+        },
+        {
+          "name": "test_six_legacy_finish_graphs",
+          "status": "passed"
+        },
+        {
+          "name": "test_owned_and_shared_material_isolation",
+          "status": "passed"
+        },
+        {
+          "name": "test_material_updates_and_file_roundtrip",
+          "status": "passed"
+        }
+      ],
+      "legacy_graphs_compared": [
+        "RAW_METAL",
+        "STAINLESS_STEEL",
+        "DARK_STEEL",
+        "BURNT_METAL",
+        "INDUSTRIAL_WELD",
+        "POLISHED_STEEL"
+      ]
+    },
+    {
+      "blender": "4.5.18 LTS",
+      "tests": [
+        {
+          "name": "test_enum_preset_and_existing_defaults",
+          "status": "passed"
+        },
+        {
+          "name": "test_shader_controls_and_nonemissive_heat",
+          "status": "passed"
+        },
+        {
+          "name": "test_six_legacy_finish_graphs",
+          "status": "passed"
+        },
+        {
+          "name": "test_owned_and_shared_material_isolation",
+          "status": "passed"
+        },
+        {
+          "name": "test_material_updates_and_file_roundtrip",
+          "status": "passed"
+        }
+      ],
+      "legacy_graphs_compared": [
+        "RAW_METAL",
+        "STAINLESS_STEEL",
+        "DARK_STEEL",
+        "BURNT_METAL",
+        "INDUSTRIAL_WELD",
+        "POLISHED_STEEL"
+      ]
+    },
+    {
+      "blender": "5.3.1",
+      "tests": [
+        {
+          "name": "test_enum_preset_and_existing_defaults",
+          "status": "passed"
+        },
+        {
+          "name": "test_shader_controls_and_nonemissive_heat",
+          "status": "passed"
+        },
+        {
+          "name": "test_six_legacy_finish_graphs",
+          "status": "passed"
+        },
+        {
+          "name": "test_owned_and_shared_material_isolation",
+          "status": "passed"
+        },
+        {
+          "name": "test_material_updates_and_file_roundtrip",
+          "status": "passed"
+        }
+      ],
+      "legacy_graphs_compared": [
+        "RAW_METAL",
+        "STAINLESS_STEEL",
+        "DARK_STEEL",
+        "BURNT_METAL",
+        "INDUSTRIAL_WELD",
+        "POLISHED_STEEL"
+      ]
+    }
+  ],
+  "graphics_suites": [
+    {
+      "suite": "graphics_compat",
+      "runtime_label": "2.82a",
+      "exit_code": 0,
+      "passed_checks": 5,
+      "expected_checks": 5,
+      "success": true,
+      "result": "GRAPHICS COMPAT RESULT: 5 checks passed on Blender 2.82 (sub 7)",
+      "duration_seconds": 0.322
+    },
+    {
+      "suite": "graphics_compat",
+      "runtime_label": "2.93.18",
+      "exit_code": 0,
+      "passed_checks": 5,
+      "expected_checks": 5,
+      "success": true,
+      "result": "GRAPHICS COMPAT RESULT: 5 checks passed on Blender 2.93.18",
+      "duration_seconds": 0.49
+    },
+    {
+      "suite": "graphics_compat",
+      "runtime_label": "3.6.23",
+      "exit_code": 0,
+      "passed_checks": 5,
+      "expected_checks": 5,
+      "success": true,
+      "result": "GRAPHICS COMPAT RESULT: 5 checks passed on Blender 3.6.23",
+      "duration_seconds": 0.708
+    },
+    {
+      "suite": "graphics_compat",
+      "runtime_label": "4.2.23",
+      "exit_code": 0,
+      "passed_checks": 5,
+      "expected_checks": 5,
+      "success": true,
+      "result": "GRAPHICS COMPAT RESULT: 5 checks passed on Blender 4.2.23 LTS",
+      "duration_seconds": 0.716
+    },
+    {
+      "suite": "graphics_compat",
+      "runtime_label": "4.3.2",
+      "exit_code": 0,
+      "passed_checks": 5,
+      "expected_checks": 5,
+      "success": true,
+      "result": "GRAPHICS COMPAT RESULT: 5 checks passed on Blender 4.3.2",
+      "duration_seconds": 3.619
+    },
+    {
+      "suite": "graphics_compat",
+      "runtime_label": "4.5.18",
+      "exit_code": 0,
+      "passed_checks": 5,
+      "expected_checks": 5,
+      "success": true,
+      "result": "GRAPHICS COMPAT RESULT: 5 checks passed on Blender 4.5.18 LTS",
+      "duration_seconds": 0.779
+    },
+    {
+      "suite": "graphics_compat",
+      "runtime_label": "5.3.1",
+      "exit_code": 0,
+      "passed_checks": 5,
+      "expected_checks": 5,
+      "success": true,
+      "result": "GRAPHICS COMPAT RESULT: 5 checks passed on Blender 5.3.1",
+      "duration_seconds": 0.672
+    }
+  ],
+  "navigation_suites": [
+    {
+      "blender": "2.82 (sub 7)",
+      "tests": [
+        {
+          "name": "test_mouse_navigation_preserves_completed_strokes",
+          "status": "passed"
+        },
+        {
+          "name": "test_consumed_release_recovers_on_fresh_paint",
+          "status": "passed"
+        },
+        {
+          "name": "test_previous_release_resumes_hover_without_paint",
+          "status": "passed"
+        },
+        {
+          "name": "test_gestures_and_view_keys_do_not_bridge_paths",
+          "status": "passed"
+        },
+        {
+          "name": "test_emulated_numpad_follows_blender_preference",
+          "status": "passed"
+        },
+        {
+          "name": "test_updated_region_view_drives_real_surface_rays",
+          "status": "passed"
+        },
+        {
+          "name": "test_loop_and_sidebar_remain_safe_after_navigation",
+          "status": "passed"
+        },
+        {
+          "name": "test_focus_loss_preserves_strokes_and_clears_gesture",
+          "status": "passed"
+        },
+        {
+          "name": "test_post_draw_adjustment_recovers_from_native_navigation",
+          "status": "passed"
+        }
+      ],
+      "physical_mouse_test": false,
+      "scope": "Controlled native-event handoffs with real Blender surface rays, mesh creation, and adjustment; no desktop/GPU input assertion."
+    },
+    {
+      "blender": "3.6.23",
+      "tests": [
+        {
+          "name": "test_mouse_navigation_preserves_completed_strokes",
+          "status": "passed"
+        },
+        {
+          "name": "test_consumed_release_recovers_on_fresh_paint",
+          "status": "passed"
+        },
+        {
+          "name": "test_previous_release_resumes_hover_without_paint",
+          "status": "passed"
+        },
+        {
+          "name": "test_gestures_and_view_keys_do_not_bridge_paths",
+          "status": "passed"
+        },
+        {
+          "name": "test_emulated_numpad_follows_blender_preference",
+          "status": "passed"
+        },
+        {
+          "name": "test_updated_region_view_drives_real_surface_rays",
+          "status": "passed"
+        },
+        {
+          "name": "test_loop_and_sidebar_remain_safe_after_navigation",
+          "status": "passed"
+        },
+        {
+          "name": "test_focus_loss_preserves_strokes_and_clears_gesture",
+          "status": "passed"
+        },
+        {
+          "name": "test_post_draw_adjustment_recovers_from_native_navigation",
+          "status": "passed"
+        }
+      ],
+      "physical_mouse_test": false,
+      "scope": "Controlled native-event handoffs with real Blender surface rays, mesh creation, and adjustment; no desktop/GPU input assertion."
+    },
+    {
+      "blender": "5.3.1",
+      "tests": [
+        {
+          "name": "test_mouse_navigation_preserves_completed_strokes",
+          "status": "passed"
+        },
+        {
+          "name": "test_consumed_release_recovers_on_fresh_paint",
+          "status": "passed"
+        },
+        {
+          "name": "test_previous_release_resumes_hover_without_paint",
+          "status": "passed"
+        },
+        {
+          "name": "test_gestures_and_view_keys_do_not_bridge_paths",
+          "status": "passed"
+        },
+        {
+          "name": "test_emulated_numpad_follows_blender_preference",
+          "status": "passed"
+        },
+        {
+          "name": "test_updated_region_view_drives_real_surface_rays",
+          "status": "passed"
+        },
+        {
+          "name": "test_loop_and_sidebar_remain_safe_after_navigation",
+          "status": "passed"
+        },
+        {
+          "name": "test_focus_loss_preserves_strokes_and_clears_gesture",
+          "status": "passed"
+        },
+        {
+          "name": "test_post_draw_adjustment_recovers_from_native_navigation",
+          "status": "passed"
+        }
+      ],
+      "physical_mouse_test": false,
+      "scope": "Controlled native-event handoffs with real Blender surface rays, mesh creation, and adjustment; no desktop/GPU input assertion."
+    }
+  ],
+  "drawing_and_interaction_suites": [
+    {
+      "suite": "drawing_workflow",
+      "blender": "2.82 (sub 7)",
+      "exit_code": 0,
+      "passed_checks": 10,
+      "expected_checks": 10,
+      "success": true,
+      "duration_seconds": 1.702
+    },
     {
       "suite": "drawing_workflow",
       "blender": "3.6.23",
@@ -253,70 +698,25 @@
       "passed_checks": 10,
       "expected_checks": 10,
       "success": true,
-      "duration_seconds": 0.969
+      "duration_seconds": 2.259
     },
     {
-      "suite": "graphics_compat",
-      "blender": "2.82 (sub 7)",
-      "exit_code": 0,
-      "passed_checks": 5,
-      "expected_checks": 5,
-      "success": true,
-      "duration_seconds": 0.467
-    },
-    {
-      "suite": "graphics_compat",
-      "blender": "2.93.18",
-      "exit_code": 0,
-      "passed_checks": 5,
-      "expected_checks": 5,
-      "success": true,
-      "duration_seconds": 0.818
-    },
-    {
-      "suite": "graphics_compat",
-      "blender": "3.6.23",
-      "exit_code": 0,
-      "passed_checks": 5,
-      "expected_checks": 5,
-      "success": true,
-      "duration_seconds": 0.719
-    },
-    {
-      "suite": "graphics_compat",
-      "blender": "4.2.23 LTS",
-      "exit_code": 0,
-      "passed_checks": 5,
-      "expected_checks": 5,
-      "success": true,
-      "duration_seconds": 1.771
-    },
-    {
-      "suite": "graphics_compat",
-      "blender": "4.3.2",
-      "exit_code": 0,
-      "passed_checks": 5,
-      "expected_checks": 5,
-      "success": true,
-      "duration_seconds": 3.073
-    },
-    {
-      "suite": "graphics_compat",
-      "blender": "4.5.18 LTS",
-      "exit_code": 0,
-      "passed_checks": 5,
-      "expected_checks": 5,
-      "success": true,
-      "duration_seconds": 1.018
-    },
-    {
-      "suite": "graphics_compat",
+      "suite": "drawing_workflow",
       "blender": "5.3.1",
       "exit_code": 0,
-      "passed_checks": 5,
-      "expected_checks": 5,
+      "passed_checks": 10,
+      "expected_checks": 10,
       "success": true,
-      "duration_seconds": 1.268
+      "duration_seconds": 2.709
+    },
+    {
+      "suite": "interaction",
+      "blender": "2.82 (sub 7)",
+      "exit_code": 0,
+      "passed_checks": 7,
+      "expected_checks": 7,
+      "success": true,
+      "duration_seconds": 1.494
     },
     {
       "suite": "interaction",
@@ -325,491 +725,18 @@
       "passed_checks": 7,
       "expected_checks": 7,
       "success": true,
-      "duration_seconds": 0.819
-    }
-  ],
-  "reference_preset_suites": [
-    {
-      "blender": "2.82 (sub 7)",
-      "python": "3.7.4 (default, Oct  8 2019, 15:23:02) \n[GCC 6.3.1 20170216 (Red Hat 6.3.1-3)]",
-      "tests": [
-        {
-          "name": "test_style_choice_preserves_scale_and_material",
-          "status": "passed"
-        },
-        {
-          "name": "test_polished_finish_is_explicit_and_legacy_finishes_are_unchanged",
-          "status": "passed"
-        },
-        {
-          "name": "test_blend_roundtrip_preserves_numeric_ids_and_custom_new_styles",
-          "status": "passed"
-        },
-        {
-          "name": "test_unregister_reregister_retains_values_and_new_scene_default",
-          "status": "passed"
-        }
-      ]
+      "duration_seconds": 1.86
     },
     {
-      "blender": "3.6.23",
-      "python": "3.10.13 (main, Oct 14 2023, 02:46:59) [GCC 11.2.1 20220127 (Red Hat 11.2.1-9)]",
-      "tests": [
-        {
-          "name": "test_style_choice_preserves_scale_and_material",
-          "status": "passed"
-        },
-        {
-          "name": "test_polished_finish_is_explicit_and_legacy_finishes_are_unchanged",
-          "status": "passed"
-        },
-        {
-          "name": "test_blend_roundtrip_preserves_numeric_ids_and_custom_new_styles",
-          "status": "passed"
-        },
-        {
-          "name": "test_unregister_reregister_retains_values_and_new_scene_default",
-          "status": "passed"
-        }
-      ]
-    },
-    {
+      "suite": "interaction",
       "blender": "5.3.1",
-      "python": "3.13.13 (main, Apr 25 2025, 12:39:20) [GCC 14.2.1 20250110 (Red Hat 14.2.1-11)]",
-      "tests": [
-        {
-          "name": "test_style_choice_preserves_scale_and_material",
-          "status": "passed"
-        },
-        {
-          "name": "test_polished_finish_is_explicit_and_legacy_finishes_are_unchanged",
-          "status": "passed"
-        },
-        {
-          "name": "test_blend_roundtrip_preserves_numeric_ids_and_custom_new_styles",
-          "status": "passed"
-        },
-        {
-          "name": "test_unregister_reregister_retains_values_and_new_scene_default",
-          "status": "passed"
-        }
-      ]
+      "exit_code": 0,
+      "passed_checks": 7,
+      "expected_checks": 7,
+      "success": true,
+      "duration_seconds": 3.025
     }
   ],
-  "reference_geometry_suites": [
-    {
-      "blender": "2.82 (sub 7)",
-      "controls": [
-        "SMOOTH_BEAD",
-        "STACKED_DIMES"
-      ],
-      "counts": {
-        "controls_groups": 2,
-        "legacy_exact_cases": 16,
-        "mesh_cases": 10,
-        "periodic_profile_groups": 1
-      },
-      "default_presets_balanced": [
-        {
-          "case": "reference preset open",
-          "faces": 18480,
-          "pattern_count": 32,
-          "quality": "BALANCED",
-          "style": "SMOOTH_BEAD",
-          "vertices": 18458
-        },
-        {
-          "case": "reference preset closed",
-          "faces": 18432,
-          "pattern_count": 32,
-          "quality": "BALANCED",
-          "style": "SMOOTH_BEAD",
-          "vertices": 18432
-        },
-        {
-          "case": "reference preset open",
-          "faces": 138288,
-          "pattern_count": 144,
-          "quality": "BALANCED",
-          "style": "STACKED_DIMES",
-          "vertices": 138266
-        },
-        {
-          "case": "reference preset closed",
-          "faces": 138240,
-          "pattern_count": 144,
-          "quality": "BALANCED",
-          "style": "STACKED_DIMES",
-          "vertices": 138240
-        }
-      ],
-      "legacy_exact": [
-        "MIG:open",
-        "MIG:closed",
-        "TIG:open",
-        "TIG:closed",
-        "STICK:open",
-        "STICK:closed",
-        "SPOT:open",
-        "SPOT:closed",
-        "SEAM:open",
-        "SEAM:closed",
-        "ROPE:open",
-        "ROPE:closed",
-        "ZIGZAG:open",
-        "ZIGZAG:closed",
-        "BEAD:open",
-        "BEAD:closed"
-      ],
-      "new_geometry": [
-        {
-          "case": "open",
-          "faces": 1568,
-          "style": "SMOOTH_BEAD",
-          "vertices": 1554
-        },
-        {
-          "case": "closed",
-          "faces": 4096,
-          "style": "SMOOTH_BEAD",
-          "vertices": 4096
-        },
-        {
-          "case": "reference preset open",
-          "faces": 18480,
-          "pattern_count": 32,
-          "quality": "BALANCED",
-          "style": "SMOOTH_BEAD",
-          "vertices": 18458
-        },
-        {
-          "case": "reference preset closed",
-          "faces": 18432,
-          "pattern_count": 32,
-          "quality": "BALANCED",
-          "style": "SMOOTH_BEAD",
-          "vertices": 18432
-        },
-        {
-          "case": "budget stress",
-          "faces": 172800,
-          "style": "SMOOTH_BEAD",
-          "vertices": 172800
-        },
-        {
-          "case": "open",
-          "faces": 3104,
-          "style": "STACKED_DIMES",
-          "vertices": 3090
-        },
-        {
-          "case": "closed",
-          "faces": 4096,
-          "style": "STACKED_DIMES",
-          "vertices": 4096
-        },
-        {
-          "case": "reference preset open",
-          "faces": 138288,
-          "pattern_count": 144,
-          "quality": "BALANCED",
-          "style": "STACKED_DIMES",
-          "vertices": 138266
-        },
-        {
-          "case": "reference preset closed",
-          "faces": 138240,
-          "pattern_count": 144,
-          "quality": "BALANCED",
-          "style": "STACKED_DIMES",
-          "vertices": 138240
-        },
-        {
-          "case": "budget stress",
-          "faces": 172800,
-          "style": "STACKED_DIMES",
-          "vertices": 172800
-        }
-      ],
-      "periodic_profile": true,
-      "status": "passed"
-    },
-    {
-      "blender": "3.6.23",
-      "controls": [
-        "SMOOTH_BEAD",
-        "STACKED_DIMES"
-      ],
-      "counts": {
-        "controls_groups": 2,
-        "legacy_exact_cases": 16,
-        "mesh_cases": 10,
-        "periodic_profile_groups": 1
-      },
-      "default_presets_balanced": [
-        {
-          "case": "reference preset open",
-          "faces": 18480,
-          "pattern_count": 32,
-          "quality": "BALANCED",
-          "style": "SMOOTH_BEAD",
-          "vertices": 18458
-        },
-        {
-          "case": "reference preset closed",
-          "faces": 18432,
-          "pattern_count": 32,
-          "quality": "BALANCED",
-          "style": "SMOOTH_BEAD",
-          "vertices": 18432
-        },
-        {
-          "case": "reference preset open",
-          "faces": 138288,
-          "pattern_count": 144,
-          "quality": "BALANCED",
-          "style": "STACKED_DIMES",
-          "vertices": 138266
-        },
-        {
-          "case": "reference preset closed",
-          "faces": 138240,
-          "pattern_count": 144,
-          "quality": "BALANCED",
-          "style": "STACKED_DIMES",
-          "vertices": 138240
-        }
-      ],
-      "legacy_exact": [
-        "MIG:open",
-        "MIG:closed",
-        "TIG:open",
-        "TIG:closed",
-        "STICK:open",
-        "STICK:closed",
-        "SPOT:open",
-        "SPOT:closed",
-        "SEAM:open",
-        "SEAM:closed",
-        "ROPE:open",
-        "ROPE:closed",
-        "ZIGZAG:open",
-        "ZIGZAG:closed",
-        "BEAD:open",
-        "BEAD:closed"
-      ],
-      "new_geometry": [
-        {
-          "case": "open",
-          "faces": 1568,
-          "style": "SMOOTH_BEAD",
-          "vertices": 1554
-        },
-        {
-          "case": "closed",
-          "faces": 4096,
-          "style": "SMOOTH_BEAD",
-          "vertices": 4096
-        },
-        {
-          "case": "reference preset open",
-          "faces": 18480,
-          "pattern_count": 32,
-          "quality": "BALANCED",
-          "style": "SMOOTH_BEAD",
-          "vertices": 18458
-        },
-        {
-          "case": "reference preset closed",
-          "faces": 18432,
-          "pattern_count": 32,
-          "quality": "BALANCED",
-          "style": "SMOOTH_BEAD",
-          "vertices": 18432
-        },
-        {
-          "case": "budget stress",
-          "faces": 172800,
-          "style": "SMOOTH_BEAD",
-          "vertices": 172800
-        },
-        {
-          "case": "open",
-          "faces": 3104,
-          "style": "STACKED_DIMES",
-          "vertices": 3090
-        },
-        {
-          "case": "closed",
-          "faces": 4096,
-          "style": "STACKED_DIMES",
-          "vertices": 4096
-        },
-        {
-          "case": "reference preset open",
-          "faces": 138288,
-          "pattern_count": 144,
-          "quality": "BALANCED",
-          "style": "STACKED_DIMES",
-          "vertices": 138266
-        },
-        {
-          "case": "reference preset closed",
-          "faces": 138240,
-          "pattern_count": 144,
-          "quality": "BALANCED",
-          "style": "STACKED_DIMES",
-          "vertices": 138240
-        },
-        {
-          "case": "budget stress",
-          "faces": 172800,
-          "style": "STACKED_DIMES",
-          "vertices": 172800
-        }
-      ],
-      "periodic_profile": true,
-      "status": "passed"
-    },
-    {
-      "blender": "5.3.1",
-      "controls": [
-        "SMOOTH_BEAD",
-        "STACKED_DIMES"
-      ],
-      "counts": {
-        "controls_groups": 2,
-        "legacy_exact_cases": 16,
-        "mesh_cases": 10,
-        "periodic_profile_groups": 1
-      },
-      "default_presets_balanced": [
-        {
-          "case": "reference preset open",
-          "faces": 18480,
-          "pattern_count": 32,
-          "quality": "BALANCED",
-          "style": "SMOOTH_BEAD",
-          "vertices": 18458
-        },
-        {
-          "case": "reference preset closed",
-          "faces": 18432,
-          "pattern_count": 32,
-          "quality": "BALANCED",
-          "style": "SMOOTH_BEAD",
-          "vertices": 18432
-        },
-        {
-          "case": "reference preset open",
-          "faces": 138288,
-          "pattern_count": 144,
-          "quality": "BALANCED",
-          "style": "STACKED_DIMES",
-          "vertices": 138266
-        },
-        {
-          "case": "reference preset closed",
-          "faces": 138240,
-          "pattern_count": 144,
-          "quality": "BALANCED",
-          "style": "STACKED_DIMES",
-          "vertices": 138240
-        }
-      ],
-      "legacy_exact": [
-        "MIG:open",
-        "MIG:closed",
-        "TIG:open",
-        "TIG:closed",
-        "STICK:open",
-        "STICK:closed",
-        "SPOT:open",
-        "SPOT:closed",
-        "SEAM:open",
-        "SEAM:closed",
-        "ROPE:open",
-        "ROPE:closed",
-        "ZIGZAG:open",
-        "ZIGZAG:closed",
-        "BEAD:open",
-        "BEAD:closed"
-      ],
-      "new_geometry": [
-        {
-          "case": "open",
-          "faces": 1568,
-          "style": "SMOOTH_BEAD",
-          "vertices": 1554
-        },
-        {
-          "case": "closed",
-          "faces": 4096,
-          "style": "SMOOTH_BEAD",
-          "vertices": 4096
-        },
-        {
-          "case": "reference preset open",
-          "faces": 18480,
-          "pattern_count": 32,
-          "quality": "BALANCED",
-          "style": "SMOOTH_BEAD",
-          "vertices": 18458
-        },
-        {
-          "case": "reference preset closed",
-          "faces": 18432,
-          "pattern_count": 32,
-          "quality": "BALANCED",
-          "style": "SMOOTH_BEAD",
-          "vertices": 18432
-        },
-        {
-          "case": "budget stress",
-          "faces": 172800,
-          "style": "SMOOTH_BEAD",
-          "vertices": 172800
-        },
-        {
-          "case": "open",
-          "faces": 3104,
-          "style": "STACKED_DIMES",
-          "vertices": 3090
-        },
-        {
-          "case": "closed",
-          "faces": 4096,
-          "style": "STACKED_DIMES",
-          "vertices": 4096
-        },
-        {
-          "case": "reference preset open",
-          "faces": 138288,
-          "pattern_count": 144,
-          "quality": "BALANCED",
-          "style": "STACKED_DIMES",
-          "vertices": 138266
-        },
-        {
-          "case": "reference preset closed",
-          "faces": 138240,
-          "pattern_count": 144,
-          "quality": "BALANCED",
-          "style": "STACKED_DIMES",
-          "vertices": 138240
-        },
-        {
-          "case": "budget stress",
-          "faces": 172800,
-          "style": "STACKED_DIMES",
-          "vertices": 172800
-        }
-      ],
-      "periodic_profile": true,
-      "status": "passed"
-    }
-  ],
-  "legacy_geometry_baseline": "PadeeL-WeldForge v1.0.1: eight styles on open and closed paths; coordinates, faces, UVs, smooth flags compared exactly on three runtimes.",
   "installation_suites": [
     {
       "blender": "4.2.23 LTS",
@@ -817,14 +744,14 @@
       "platform": "linux",
       "machine": "x86_64",
       "python": "3.11.7 (main, Jun 11 2024, 12:31:01) [GCC 11.2.1 20220127 (Red Hat 11.2.1-9)]",
-      "archive": "PadeeL-WeldForge_v1.1.0_Extension.zip",
-      "installed_module": "/tmp/weldforge_install_extension_4.2.23_vwvh11ij/extensions/padeel_weldforge/__init__.py",
+      "archive": "PadeeL-WeldForge_v1.2.0_Extension.zip",
+      "installed_module": "/tmp/weldforge-v120-install-wvmy0koa/extensions/padeel_weldforge/__init__.py",
       "package_type": "extension",
       "tests": [
         "native_zip_install",
         "enable",
         "metadata_and_new_thumbnails",
-        "generate_legacy_and_both_new_styles",
+        "generate_legacy_styles_and_titanium",
         "disable",
         "remove"
       ],
@@ -836,14 +763,14 @@
       "platform": "linux",
       "machine": "x86_64",
       "python": "3.13.13 (main, Apr 25 2025, 12:39:20) [GCC 14.2.1 20250110 (Red Hat 14.2.1-11)]",
-      "archive": "PadeeL-WeldForge_v1.1.0_Extension.zip",
-      "installed_module": "/tmp/weldforge_install_extension_5.3.1_psvnwbuo/extensions/padeel_weldforge/__init__.py",
+      "archive": "PadeeL-WeldForge_v1.2.0_Extension.zip",
+      "installed_module": "/tmp/weldforge-v120-install-yn_z6obp/extensions/padeel_weldforge/__init__.py",
       "package_type": "extension",
       "tests": [
         "native_zip_install",
         "enable",
         "metadata_and_new_thumbnails",
-        "generate_legacy_and_both_new_styles",
+        "generate_legacy_styles_and_titanium",
         "disable",
         "remove"
       ],
@@ -855,14 +782,14 @@
       "platform": "linux",
       "machine": "x86_64",
       "python": "3.7.4 (default, Oct  8 2019, 15:23:02) \n[GCC 6.3.1 20170216 (Red Hat 6.3.1-3)]",
-      "archive": "PadeeL-WeldForge_v1.1.0.zip",
-      "installed_module": "/tmp/weldforge_install_legacy_2.82a_4edistan/scripts/addons/padeel_weldforge/__init__.py",
+      "archive": "PadeeL-WeldForge_v1.2.0.zip",
+      "installed_module": "/tmp/weldforge-v120-install-0e2nc89z/scripts/addons/padeel_weldforge/__init__.py",
       "package_type": "legacy",
       "tests": [
         "native_zip_install",
         "enable",
         "metadata_and_new_thumbnails",
-        "generate_legacy_and_both_new_styles",
+        "generate_legacy_styles_and_titanium",
         "disable",
         "remove"
       ],
@@ -874,14 +801,14 @@
       "platform": "linux",
       "machine": "x86_64",
       "python": "3.10.13 (main, Oct 14 2023, 02:46:59) [GCC 11.2.1 20220127 (Red Hat 11.2.1-9)]",
-      "archive": "PadeeL-WeldForge_v1.1.0.zip",
-      "installed_module": "/tmp/weldforge_install_legacy_3.6.23_tkrj44c2/scripts/addons/padeel_weldforge/__init__.py",
+      "archive": "PadeeL-WeldForge_v1.2.0.zip",
+      "installed_module": "/tmp/weldforge-v120-install-ps7xvsiv/scripts/addons/padeel_weldforge/__init__.py",
       "package_type": "legacy",
       "tests": [
         "native_zip_install",
         "enable",
         "metadata_and_new_thumbnails",
-        "generate_legacy_and_both_new_styles",
+        "generate_legacy_styles_and_titanium",
         "disable",
         "remove"
       ],
@@ -893,14 +820,14 @@
       "platform": "linux",
       "machine": "x86_64",
       "python": "3.13.13 (main, Apr 25 2025, 12:39:20) [GCC 14.2.1 20250110 (Red Hat 14.2.1-11)]",
-      "archive": "PadeeL-WeldForge_v1.1.0.zip",
-      "installed_module": "/tmp/weldforge_install_legacy_5.3.1_q5ju3tol/scripts/addons/padeel_weldforge/__init__.py",
+      "archive": "PadeeL-WeldForge_v1.2.0.zip",
+      "installed_module": "/tmp/weldforge-v120-install-b22y4y_j/scripts/addons/padeel_weldforge/__init__.py",
       "package_type": "legacy",
       "tests": [
         "native_zip_install",
         "enable",
         "metadata_and_new_thumbnails",
-        "generate_legacy_and_both_new_styles",
+        "generate_legacy_styles_and_titanium",
         "disable",
         "remove"
       ],
@@ -916,285 +843,189 @@
       "expected_checks": 1,
       "success": true,
       "isolated_config_and_scripts": true,
-      "duration_seconds": 1.771
+      "duration_seconds": 2.605
     }
   ],
+  "geometry_regression": {
+    "baseline": "v1.1.0",
+    "geometry_source_byte_identical": true,
+    "ten_style_icons_byte_identical": true,
+    "focused_reference_geometry_suite_rerun": false
+  },
+  "legacy_material_graph_comparisons": 42,
   "demo": {
-    "distributed_filename": "PadeeL-WeldForge_v1.1.0_Demo.blend",
+    "distributed_filename": "PadeeL-WeldForge_v1.2.0_Titanium_Demo.blend",
     "created_by_blender": "2.82 (sub 7)",
     "edit_verification": [
       {
         "blender": "3.6.23",
-        "source": "PadeeL-WeldForge_New_Styles_Blender_2.82.blend",
+        "source": "PadeeL-WeldForge_Titanium_Blender_2.82.blend",
         "passed": true,
-        "editable_welds": 8,
+        "editable_welds": 4,
         "checks": [
           {
-            "object": "Smooth Bead | clay | editable weld",
-            "settings_loaded": true,
-            "curve_source_restored": true,
-            "normal_count": 512
+            "object": "Titanium ring 01 | editable weld",
+            "stored_material_and_controls": true,
+            "source_curve_and_pipe": true,
+            "closed_path_normals": 384
           },
           {
-            "object": "Smooth Bead | comparison | editable weld",
-            "settings_loaded": true,
-            "curve_source_restored": true,
-            "normal_count": 512
+            "object": "Titanium ring 02 | editable weld",
+            "stored_material_and_controls": true,
+            "source_curve_and_pipe": true,
+            "closed_path_normals": 384
           },
           {
-            "object": "Smooth Bead | editable weld",
-            "settings_loaded": true,
-            "curve_source_restored": true,
-            "normal_count": 512
+            "object": "Titanium ring 03 | editable weld",
+            "stored_material_and_controls": true,
+            "source_curve_and_pipe": true,
+            "closed_path_normals": 384
           },
           {
-            "object": "Smooth Bead | thumbnail | editable weld",
-            "settings_loaded": true,
-            "curve_source_restored": true,
-            "normal_count": 65
+            "object": "Titanium ring 04 | editable weld",
+            "stored_material_and_controls": true,
+            "source_curve_and_pipe": true,
+            "closed_path_normals": 384
           },
           {
-            "object": "Stacked Dimes | clay | editable weld",
-            "settings_loaded": true,
-            "curve_source_restored": true,
-            "normal_count": 512
+            "object": "Titanium ring 01 | editable weld",
+            "regenerate_saved_path": true,
+            "edit_titanium_controls_without_changing_mesh": true,
+            "edit_width_and_density_changes_mesh": true,
+            "restore_deterministic_geometry_and_material": true
           },
           {
-            "object": "Stacked Dimes | comparison | editable weld",
-            "settings_loaded": true,
-            "curve_source_restored": true,
-            "normal_count": 512
-          },
-          {
-            "object": "Stacked Dimes | editable weld",
-            "settings_loaded": true,
-            "curve_source_restored": true,
-            "normal_count": 512
-          },
-          {
-            "object": "Stacked Dimes | thumbnail | editable weld",
-            "settings_loaded": true,
-            "curve_source_restored": true,
-            "normal_count": 65
-          },
-          {
-            "style": "SMOOTH_BEAD",
-            "regenerate_from_saved_path": true,
-            "edit_width_and_repeat_count": true,
-            "restore_deterministic_geometry": true,
-            "vertices": 61440,
-            "polygons": 61440
-          },
-          {
-            "style": "STACKED_DIMES",
-            "regenerate_from_saved_path": true,
-            "edit_width_and_repeat_count": true,
-            "restore_deterministic_geometry": true,
-            "vertices": 179712,
-            "polygons": 179712
+            "object": "Titanium ring 04 | editable weld",
+            "regenerate_saved_path": true,
+            "edit_titanium_controls_without_changing_mesh": true,
+            "edit_width_and_density_changes_mesh": true,
+            "restore_deterministic_geometry_and_material": true
           }
         ],
-        "source_file_modified": false
+        "source_file_modified": false,
+        "source_sha256": "55699eedd52e421ffccbc208114430a174278cba90a831c892bb15a6083dc076"
       },
       {
         "blender": "5.3.1",
-        "source": "PadeeL-WeldForge_New_Styles_Blender_2.82.blend",
+        "source": "PadeeL-WeldForge_Titanium_Blender_2.82.blend",
         "passed": true,
-        "editable_welds": 8,
+        "editable_welds": 4,
         "checks": [
           {
-            "object": "Smooth Bead | clay | editable weld",
-            "settings_loaded": true,
-            "curve_source_restored": true,
-            "normal_count": 512
+            "object": "Titanium ring 01 | editable weld",
+            "stored_material_and_controls": true,
+            "source_curve_and_pipe": true,
+            "closed_path_normals": 384
           },
           {
-            "object": "Smooth Bead | comparison | editable weld",
-            "settings_loaded": true,
-            "curve_source_restored": true,
-            "normal_count": 512
+            "object": "Titanium ring 02 | editable weld",
+            "stored_material_and_controls": true,
+            "source_curve_and_pipe": true,
+            "closed_path_normals": 384
           },
           {
-            "object": "Smooth Bead | editable weld",
-            "settings_loaded": true,
-            "curve_source_restored": true,
-            "normal_count": 512
+            "object": "Titanium ring 03 | editable weld",
+            "stored_material_and_controls": true,
+            "source_curve_and_pipe": true,
+            "closed_path_normals": 384
           },
           {
-            "object": "Smooth Bead | thumbnail | editable weld",
-            "settings_loaded": true,
-            "curve_source_restored": true,
-            "normal_count": 65
+            "object": "Titanium ring 04 | editable weld",
+            "stored_material_and_controls": true,
+            "source_curve_and_pipe": true,
+            "closed_path_normals": 384
           },
           {
-            "object": "Stacked Dimes | clay | editable weld",
-            "settings_loaded": true,
-            "curve_source_restored": true,
-            "normal_count": 512
+            "object": "Titanium ring 01 | editable weld",
+            "regenerate_saved_path": true,
+            "edit_titanium_controls_without_changing_mesh": true,
+            "edit_width_and_density_changes_mesh": true,
+            "restore_deterministic_geometry_and_material": true
           },
           {
-            "object": "Stacked Dimes | comparison | editable weld",
-            "settings_loaded": true,
-            "curve_source_restored": true,
-            "normal_count": 512
-          },
-          {
-            "object": "Stacked Dimes | editable weld",
-            "settings_loaded": true,
-            "curve_source_restored": true,
-            "normal_count": 512
-          },
-          {
-            "object": "Stacked Dimes | thumbnail | editable weld",
-            "settings_loaded": true,
-            "curve_source_restored": true,
-            "normal_count": 65
-          },
-          {
-            "style": "SMOOTH_BEAD",
-            "regenerate_from_saved_path": true,
-            "edit_width_and_repeat_count": true,
-            "restore_deterministic_geometry": true,
-            "vertices": 61440,
-            "polygons": 61440
-          },
-          {
-            "style": "STACKED_DIMES",
-            "regenerate_from_saved_path": true,
-            "edit_width_and_repeat_count": true,
-            "restore_deterministic_geometry": true,
-            "vertices": 179712,
-            "polygons": 179712
+            "object": "Titanium ring 04 | editable weld",
+            "regenerate_saved_path": true,
+            "edit_titanium_controls_without_changing_mesh": true,
+            "edit_width_and_density_changes_mesh": true,
+            "restore_deterministic_geometry_and_material": true
           }
         ],
-        "source_file_modified": false
+        "source_file_modified": false,
+        "source_sha256": "55699eedd52e421ffccbc208114430a174278cba90a831c892bb15a6083dc076"
       }
     ]
   },
   "render": {
     "blender": "3.6.23",
     "samples": 128,
-    "reconstruction": true,
-    "note": "Original geometry reconstructed from screenshots; not guaranteed identical.",
+    "renderer": "Cycles CPU",
+    "size_percent": 100,
+    "external_images_used": false,
     "welds": [
       {
-        "scene": "01 | Smooth Bead | reference",
-        "object": "Smooth Bead | editable weld",
-        "style": "SMOOTH_BEAD",
-        "width": 0.06,
-        "height": 0.018,
-        "pattern_count": 32,
-        "spacing": 1.0,
-        "vertices": 61440,
-        "polygons": 61440,
-        "material_preset": "POLISHED_STEEL",
-        "source": "Smooth Bead | editable path"
-      },
-      {
-        "scene": "02 | Stacked Dimes | reference",
-        "object": "Stacked Dimes | editable weld",
+        "object": "Titanium ring 01 | editable weld",
         "style": "STACKED_DIMES",
-        "width": 0.06,
-        "height": 0.02,
+        "material_preset": "TITANIUM_HEAT",
+        "width": 0.09000000357627869,
+        "height": 0.014999999664723873,
         "pattern_count": 144,
-        "spacing": 1.0,
-        "vertices": 179712,
-        "polygons": 179712,
-        "material_preset": "POLISHED_STEEL",
-        "source": "Stacked Dimes | editable path"
+        "heat_tint": 0.9200000166893005,
+        "titanium_band_width": 1.0,
+        "titanium_variation": 0.11999999731779099,
+        "vertices": 138240,
+        "source_curve": "Titanium ring 01 | editable path",
+        "source_pipe": "Exhaust pipe | reference surface"
       },
       {
-        "scene": "03 | Style comparison | polished steel",
-        "object": "Smooth Bead | comparison | editable weld",
-        "style": "SMOOTH_BEAD",
-        "width": 0.066,
-        "height": 0.02,
-        "pattern_count": 32,
-        "spacing": 1.0,
-        "vertices": 61440,
-        "polygons": 61440,
-        "material_preset": "POLISHED_STEEL",
-        "source": "Smooth Bead | comparison | editable path"
-      },
-      {
-        "scene": "03 | Style comparison | polished steel",
-        "object": "Stacked Dimes | comparison | editable weld",
+        "object": "Titanium ring 02 | editable weld",
         "style": "STACKED_DIMES",
-        "width": 0.066,
-        "height": 0.02,
+        "material_preset": "TITANIUM_HEAT",
+        "width": 0.09000000357627869,
+        "height": 0.014999999664723873,
         "pattern_count": 144,
-        "spacing": 1.0,
-        "vertices": 179712,
-        "polygons": 179712,
-        "material_preset": "POLISHED_STEEL",
-        "source": "Stacked Dimes | comparison | editable path"
+        "heat_tint": 0.9200000166893005,
+        "titanium_band_width": 1.0,
+        "titanium_variation": 0.11999999731779099,
+        "vertices": 138240,
+        "source_curve": "Titanium ring 02 | editable path",
+        "source_pipe": "Exhaust pipe | reference surface"
       },
       {
-        "scene": "04 | Shape comparison | clay",
-        "object": "Smooth Bead | clay | editable weld",
-        "style": "SMOOTH_BEAD",
-        "width": 0.066,
-        "height": 0.02,
-        "pattern_count": 32,
-        "spacing": 1.0,
-        "vertices": 61440,
-        "polygons": 61440,
-        "material_preset": "POLISHED_STEEL",
-        "source": "Smooth Bead | clay | editable path"
-      },
-      {
-        "scene": "04 | Shape comparison | clay",
-        "object": "Stacked Dimes | clay | editable weld",
+        "object": "Titanium ring 03 | editable weld",
         "style": "STACKED_DIMES",
-        "width": 0.066,
-        "height": 0.02,
+        "material_preset": "TITANIUM_HEAT",
+        "width": 0.09000000357627869,
+        "height": 0.014999999664723873,
         "pattern_count": 144,
-        "spacing": 1.0,
-        "vertices": 179712,
-        "polygons": 179712,
-        "material_preset": "POLISHED_STEEL",
-        "source": "Stacked Dimes | clay | editable path"
+        "heat_tint": 0.9200000166893005,
+        "titanium_band_width": 1.0,
+        "titanium_variation": 0.11999999731779099,
+        "vertices": 138240,
+        "source_curve": "Titanium ring 03 | editable path",
+        "source_pipe": "Exhaust pipe | reference surface"
       },
       {
-        "scene": "Icon | Smooth Bead",
-        "object": "Smooth Bead | thumbnail | editable weld",
-        "style": "SMOOTH_BEAD",
-        "width": 0.024,
-        "height": 0.0072,
-        "pattern_count": 5,
-        "spacing": 1.0,
-        "vertices": 24770,
-        "polygons": 24816,
-        "material_preset": "POLISHED_STEEL",
-        "source": "Smooth Bead | thumbnail | editable path"
-      },
-      {
-        "scene": "Icon | Stacked Dimes",
-        "object": "Stacked Dimes | thumbnail | editable weld",
+        "object": "Titanium ring 04 | editable weld",
         "style": "STACKED_DIMES",
-        "width": 0.024,
-        "height": 0.0072,
-        "pattern_count": 14,
-        "spacing": 1.0,
-        "vertices": 43058,
-        "polygons": 43104,
-        "material_preset": "POLISHED_STEEL",
-        "source": "Stacked Dimes | thumbnail | editable path"
+        "material_preset": "TITANIUM_HEAT",
+        "width": 0.09000000357627869,
+        "height": 0.014999999664723873,
+        "pattern_count": 144,
+        "heat_tint": 0.9200000166893005,
+        "titanium_band_width": 1.0,
+        "titanium_variation": 0.11999999731779099,
+        "vertices": 138240,
+        "source_curve": "Titanium ring 04 | editable path",
+        "source_pipe": "Exhaust pipe | reference surface"
       }
     ]
   },
-  "limitations": [
-    "The two reference screenshots do not provide source meshes, dimensions, lighting or unseen geometry; no exact 100% match is claimed.",
-    "Not every Blender minor/patch in the target range was run.",
-    "Windows/macOS and all graphics backends/physical desktop workflows were not directly tested.",
-    "Final comparison/reference renders and thumbnails were rendered with Cycles CPU on Blender 3.6.23; visual identity across renderers is not asserted."
-  ],
   "tested_production_sha256": {
-    "__init__.py": "eab582a3325dcc2efc125ab4934d8a91bbd97961be135d8aa4c6939ac58c1785",
+    "__init__.py": "07ded4dde07e1257e9fa1e169184e22468ec9522a72425ad26fd0f0776eed742",
     "compat.py": "0171eaa73d071e5d5cfd435e3bf4bc64b58c0a5caeaa0a99e4f818b6013d5ce4",
     "compat_graphics.py": "eb6b8cc11d449a5aa01774e46940b8a1e4816202d0afa90c14a1621c4a333674",
-    "constants.py": "01b6cd7d7395947921d8ae40419fbb74dfe9ee79fdc00c408f1aec7b2cd58b5c",
-    "draw_operator.py": "3284fd600c7f30b515a7d8485c821ca74b1d41e76c14123000078f52b8a81e84",
+    "constants.py": "3d2c3e575616463b46527d9c1c5f28711e04ecfe123b9f4b295e183e68e7fe99",
+    "draw_operator.py": "df99e121ce278e3bf0c01b142c222612c833a7a663a2b081d708c20af710461b",
     "geometry.py": "70d00993529ea4e6d549554128a429a0a2a1aec445c7c538eb91529aa254d6e1",
     "icons/BEAD.png": "9ced5e32a28d92c84b71211ee6628c9c980bc6e313a200019b0ce007ea9e5098",
     "icons/MIG.png": "0e69907fb0d557823ad14194fe0abc028d30d5a1489bdfb8c23134491dbe4ee0",
@@ -1206,16 +1037,27 @@
     "icons/STICK.png": "5a86fc7f03fab9d7750c990da52cc96c83cb0134e95e50da6b5cf1401861f703",
     "icons/TIG.png": "b91f4307b284d7465b763f07766643b8f6263a1a9da1d5197e0d55d1b6f6ff86",
     "icons/ZIGZAG.png": "0d678cd250a9c0cd119b639c957b9a2410bc0d5a4b34da9664832787c257a03b",
-    "interaction.py": "8b10dae5fc6dc861f706454e5a1f5f680c3769bd817fbda1451e319316f90c80",
-    "materials.py": "1bf7799b5e3dc77ecba0815d33f699d92e530b481cd4a68f2b93cf70a02f27c6",
+    "interaction.py": "877edc297b221b8ef2c45ee0a49f4a43a10e0fe36bf23d774f9cd1252955208e",
+    "materials.py": "33b3ba521958fc14f9b2ab95b4d5223616801dcb64859685fef93c91e0d37948",
     "operators.py": "e5f8f698082239969ab4136f5e637a5df5664ead8862d1b23d9c20bc6ee83688",
     "overlays.py": "d990fd5f9e83169adc1b42281cc86d36bb80ddec9bfd84e39a590244fdb3b1bc",
     "pathing.py": "b3240f7a411f02591c48b103d8227920048d6607b3e43bf5d7a6842a4cd9a461",
     "previews.py": "50e2837b9bd200953cad52364edb18b4dcf79c8d94dba761875ce8e4b016e60b",
-    "properties.py": "3ab21b52c4ed485ec92a01f73d6ae3318f9ffaba486e540e1deee98d9deb70eb",
-    "runtime.py": "c7ba60aaf10c4afcef3e1cd1a3a256d11a4e8b99e9db19c46376b9a8ea3d9b8c",
+    "properties.py": "ecefc20eafcfb7a08c364f4fd4a41166fc909db4c64e81c8e3662867d01d2285",
+    "runtime.py": "29544d47a99919fda58bb8b4e554c558bfbf9c3422faaf1abf183c1cae200bda",
     "surface.py": "6da804dd03f35ddb40334e6847452ed4f89795949dff3a8ebc633c6add29dcb9",
-    "ui.py": "02b04198348ff712963a72f6e516f8b5151ec2afb061be574987a4918322da81",
-    "blender_manifest.toml": "a4bab3442bc2ef1a1de921edabadf3a4a44d8ad7e631929481a06e05efd07f2f"
-  }
+    "ui.py": "90b5bed8f7b688f617f76af944c03d086238ebbbfc33b71bbaa83a5ef5138ee7",
+    "blender_manifest.toml": "86720e7337f327d252a43b414479deaf7dcf69258cef404bf8ab9f8c30e6472c"
+  },
+  "test_notes": [
+    "Production code stayed unchanged during the core/graphics matrix. UI help text was refined afterwards and included in the native installation-tested packages.",
+    "Six legacy material node graphs compared exactly against v1.1.0 on each of seven runtimes.",
+    "Navigation tests use native Blender data and controlled events; they do not verify every desktop keymap, GPU or input device."
+  ],
+  "limitations": [
+    "Not every Blender patch in the target range was run.",
+    "Windows/macOS and all GPUs were not directly tested.",
+    "Titanium finish colors the weld mesh; it does not replace the pipe/source material.",
+    "The colors are an artistic visual finish, not a physical oxide-temperature simulation."
+  ]
 }

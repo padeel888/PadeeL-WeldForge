@@ -111,7 +111,7 @@ class PWS2_PT_MainPanel(_Sidebar, Panel):
         row.alignment = "CENTER"
         row.prop(props, "weld_style", text="")
         if props.weld_style in {"SMOOTH_BEAD", "STACKED_DIMES"}:
-            _note(browser, "Pilih Polished Steel di Material untuk kilap seperti referensi.", "MATERIAL")
+            _note(browser, "Pilihan finish di Material: Polished Steel atau Titanium Heat Tint.", "MATERIAL")
 
         status, icon, _ready = _source_status(context, props)
         _note(layout, status, icon)
@@ -185,7 +185,8 @@ class PWS2_PT_Draw(_Sidebar, Panel):
         col.prop(props, "draw_smoothing", text="Stroke Smoothing", slider=True)
         col.prop(props, "draw_close", text="Closed Loop")
         _note(self.layout, "Drag klik kiri pada mesh. Enter membuat las; Esc membatalkan.", "GREASEPENCIL")
-        _note(self.layout, "Backspace: hapus stroke terakhir. C: loop. MMB / roda: navigasi.")
+        _note(self.layout, "MMB: putar tampilan. Shift+MMB: geser. Roda / Ctrl+MMB: zoom.")
+        _note(self.layout, "Lepas navigasi, lalu drag klik kiri lagi untuk melanjutkan. Backspace: hapus stroke. C: loop.")
 
 
 class PWS2_PT_Shape(_Sidebar, Panel):
@@ -242,11 +243,14 @@ class PWS2_PT_Material(_Sidebar, Panel):
     def draw(self, context):
         props = _settings(context)
         col = _form(self.layout)
-        col.prop(props, "material_preset", text="Metal")
+        col.prop(props, "material_preset", text="Finish")
         col.prop(props, "weld_color", text="Base Color")
         col.prop(props, "metallic", slider=True)
         col.prop(props, "roughness", slider=True)
         col.prop(props, "heat_tint", text="Heat Tint", slider=True)
+        if props.material_preset == "TITANIUM_HEAT":
+            col.prop(props, "titanium_band_width", text="Band Width", slider=True)
+            col.prop(props, "titanium_variation", text="Color Variation", slider=True)
         col.prop(props, "bump_strength", text="Micro Detail", slider=True)
         col.separator(factor=0.5)
         col.prop(props, "use_emission", text="Hot Metal Glow")

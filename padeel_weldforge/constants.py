@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 """Shared presets and serialized property names; no Blender state."""
 
-VERSION = (1, 1, 0)
+VERSION = (1, 2, 0)
 SCHEMA_VERSION = 2
 COLLECTION_NAME = "PRO_WELD_STUDIO"
 
@@ -26,6 +26,7 @@ MATERIAL_PRESETS = {
     "BURNT_METAL": {"name": "Burnt Metal", "color": (0.29, 0.22, 0.16, 1.0), "metallic": 0.88, "roughness": 0.43, "heat_tint": 0.62},
     "INDUSTRIAL_WELD": {"name": "Industrial Weld", "color": (0.29, 0.30, 0.31, 1.0), "metallic": 0.91, "roughness": 0.48, "heat_tint": 0.32},
     "POLISHED_STEEL": {"name": "Polished Steel", "color": (0.52, 0.52, 0.52, 1.0), "metallic": 1.0, "roughness": 0.17, "heat_tint": 0.0, "bump_strength": 0.02, "use_emission": False},
+    "TITANIUM_HEAT": {"name": "Titanium Heat Tint", "color": (0.52, 0.57, 0.64, 1.0), "metallic": 1.0, "roughness": 0.20, "heat_tint": 0.92, "bump_strength": 0.025, "use_emission": False, "titanium_band_width": 1.0, "titanium_variation": 0.12},
 }
 
 MATERIAL_ITEMS = tuple((key, value["name"], value["name"] + " finish") for key, value in MATERIAL_PRESETS.items())
@@ -45,10 +46,10 @@ SETTING_KEYS = (
     "bead_profile", "material_preset", "weld_color", "metallic", "roughness",
     "heat_tint", "bump_strength", "use_emission", "emission_color",
     "emission_strength", "seam_samples", "joint_threshold", "path_smoothing",
-    "seam_selection", "auto_parent",
+    "seam_selection", "auto_parent", "titanium_band_width", "titanium_variation",
 )
 
-MATERIAL_KEYS = frozenset(("material_preset", "weld_color", "metallic", "roughness", "heat_tint", "bump_strength", "use_emission", "emission_color", "emission_strength"))
+MATERIAL_KEYS = frozenset(("material_preset", "weld_color", "metallic", "roughness", "heat_tint", "bump_strength", "use_emission", "emission_color", "emission_strength", "titanium_band_width", "titanium_variation"))
 SOURCE_KEYS = frozenset(("source_mode", "joint_threshold", "path_smoothing", "seam_selection", "auto_parent"))
 
 STYLE_DEFAULTS = {

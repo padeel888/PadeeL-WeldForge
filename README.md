@@ -2,7 +2,7 @@
 
 **Draw. Weld. Create.**
 
-![Versi](https://img.shields.io/badge/versi-1.1.0-2d9d78)
+![Versi](https://img.shields.io/badge/versi-1.2.0-2d9d78)
 ![Target Blender](https://img.shields.io/badge/Blender-2.82%E2%80%935.3.1-e87d0d?logo=blender&logoColor=white)
 ![Lisensi](https://img.shields.io/badge/lisensi-GPL--3.0--or--later-blue)
 
@@ -18,18 +18,28 @@ Dikembangkan dan dikelola oleh **PadeeL**. Cocok untuk rangka besi, pipa, mesin,
 
 | Fitur | Yang bisa kamu lakukan |
 |---|---|
-| **Draw Weld** | Gambar jalur las di permukaan mesh dengan klik kiri dan drag. |
+| **Draw Weld** | Gambar jalur las di permukaan mesh, lalu orbit, pan, atau zoom sambil sesi tetap terbuka. |
 | **Generate** | Buat las dari dua mesh yang berpotongan atau cukup berdekatan. |
 | **Curve & Selected Edges** | Tentukan jalur sendiri untuk sambungan yang perlu lebih presisi. |
 | **10 gaya las** | MIG, TIG, Stick, Spot, Seam, Rope, Zigzag, Bead, **Smooth Bead**, dan **Stacked Dimes**. |
 | **Auto Adjust** | Sesudah membuat las, langsung atur Size lalu Roll menggunakan mouse. |
 | **Live Update** | Ubah pengaturan di panel dan lihat hasil setelah jeda singkat. |
 | **Pola yang bisa diatur** | Sesuaikan lebar, tinggi, panjang, kerapatan ripple, spacing, variasi, dan taper. |
-| **6 finish material** | Raw Metal, Stainless Steel, Dark Steel, Burnt Metal, Industrial Weld, dan **Polished Steel**, dengan warna, roughness, heat tint, detail mikro, serta glow yang bisa diatur. |
+| **7 finish material** | Enam finish metal sebelumnya ditambah **Titanium Heat Tint** dengan pita emas, ungu, biru, dan cyan. |
 | **Refresh Source** | Baca ulang sumber atau proyeksikan kembali jalur Draw setelah sumber diedit. |
 | **Hasil terpisah** | Edit las secara mandiri, ekspor jalurnya ke Curve, atau Apply menjadi mesh statis. |
 
-## Baru di versi 1.1.0
+## Baru di versi 1.2.0
+
+![Titanium Heat Tint pada detail las pipa](assets/titanium_v1.2.0.png)
+
+**Titanium Heat Tint** memberi detail las warna emas, ungu, biru, dan cyan seperti pada referensi finishing titanium. Pilih **03 Material → Finish → Titanium Heat Tint**, lalu atur **Band Width**, **Color Variation**, **Heat Tint**, dan **Roughness**. Warna mengikuti mesh las; finishing badan pipa diatur lewat material objek pipanya.
+
+Saat **Draw Weld** aktif, gunakan **MMB untuk memutar tampilan**, **Shift + MMB untuk menggeser**, serta **roda mouse atau Ctrl + MMB untuk zoom**. Setelah navigasi, drag klik kiri lagi untuk melanjutkan. Stroke yang sudah selesai tetap tersimpan, dan sesi pulih jika operasi navigasi Blender menangani pelepasan tombol lebih dahulu.
+
+Panduan lengkap ada di [TITANIUM_DAN_NAVIGASI_ID.md](docs/TITANIUM_DAN_NAVIGASI_ID.md).
+
+## Dua model dari versi 1.1.0
 
 ![Smooth Bead dan Stacked Dimes, dirender dari geometri WeldForge](assets/new_styles_v1.1.0.png)
 
@@ -50,8 +60,8 @@ Buka **[Releases](https://github.com/padeel888/PadeeL-WeldForge/releases)** dan 
 
 | Blender | Paket instalasi |
 |---|---|
-| **2.82–4.1** | `PadeeL-WeldForge_v1.1.0.zip` — format add-on klasik. |
-| **4.2–5.3.1** | `PadeeL-WeldForge_v1.1.0_Extension.zip` — format Extension. |
+| **2.82–4.1** | `PadeeL-WeldForge_v1.2.0.zip` — format add-on klasik. |
+| **4.2–5.3.1** | `PadeeL-WeldForge_v1.2.0_Extension.zip` — format Extension. |
 
 ZIP **GitHub Source** ditujukan untuk membaca, mengembangkan, atau membangun ulang proyek. Untuk memasang add-on, gunakan salah satu ZIP instalasi di atas. **ZIP instalasi tidak perlu diekstrak.**
 
@@ -92,7 +102,9 @@ Setiap stroke mengikuti objek tempat goresan dimulai. Kalau pointer keluar dari 
 | Enter | Membuat las dari stroke, atau mengonfirmasi tahap penyesuaian. |
 | Backspace | Menghapus stroke aktif atau stroke terakhir. |
 | C | Mengubah stroke aktif/terakhir menjadi loop tertutup atau jalur terbuka. |
-| MMB / roda mouse | Memutar, menggeser, atau memperbesar tampilan sesuai keymap Blender. |
+| MMB | Memutar tampilan. |
+| Shift + MMB | Menggeser tampilan. |
+| Roda mouse / Ctrl + MMB | Memperbesar atau memperkecil tampilan. |
 | Esc / klik kanan | Membatalkan sesi. Batch baru dihapus; penyesuaian las yang sudah ada dikembalikan ke kondisi awal. |
 
 ## Cara membuat jalur lainnya
@@ -164,5 +176,5 @@ Punya ide fitur, ingin bertanya, atau sekadar berbagi hasil? Hubungi PadeeL atau
 
 Proyek ini melanjutkan kode PRO WELD STUDIO yang diberikan sebagai dasar pengembangan. Catatan atribusi dari sumber tersebut disimpan dalam [CREDITS.md](CREDITS.md), bersama penjelasan perubahan proyek.
 
-Didistribusikan dengan **GPL-3.0-or-later**. Teks lengkap ada di [LICENSE](LICENSE). Versi 1.1.0 menambahkan dua model baru pada basis rilis publik 1.0.1; riwayat awal proyek tetap dicatat dalam CREDITS.md.
+Didistribusikan dengan **GPL-3.0-or-later**. Teks lengkap ada di [LICENSE](LICENSE). Versi 1.2.0 meneruskan dua model baru dari 1.1.0 dengan finish titanium dan perbaikan navigasi. Riwayat awal proyek tetap dicatat dalam CREDITS.md.
 

@@ -53,6 +53,8 @@ class PWS2_Properties(PropertyGroup):
     metallic: FloatProperty(name="Metallic", default=1.0, min=0.0, max=1.0, subtype="FACTOR", update=changed("metallic"))
     roughness: FloatProperty(name="Roughness", default=0.26, min=0.02, max=1.0, subtype="FACTOR", update=changed("roughness"))
     heat_tint: FloatProperty(name="Heat Tint", default=0.22, min=0.0, max=1.0, subtype="FACTOR", update=changed("heat_tint"))
+    titanium_band_width: FloatProperty(name="Heat Band Width", description="Width of the titanium color bands across the weld; does not change the mesh or paint source objects", default=1.0, min=0.35, max=2.0, precision=2, update=changed("titanium_band_width"))
+    titanium_variation: FloatProperty(name="Heat Variation", description="Subtle irregularity in the titanium heat-color bands along the seam", default=0.12, min=0.0, max=1.0, subtype="FACTOR", update=changed("titanium_variation"))
     bump_strength: FloatProperty(name="Micro Texture", default=0.18, min=0.0, max=1.0, subtype="FACTOR", update=changed("bump_strength"))
     use_emission: BoolProperty(name="Hot Metal Glow", default=False, update=changed("use_emission"))
     emission_color: FloatVectorProperty(name="Glow Color", subtype="COLOR", size=4, min=0.0, max=1.0, default=(1.0, 0.16, 0.025, 1.0), update=changed("emission_color"))

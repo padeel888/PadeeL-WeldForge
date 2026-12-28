@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
-"""PadeeL-WeldForge 1.1.0 — procedural welds for Blender 2.82 and newer.
+"""PadeeL-WeldForge 1.2.0 — procedural welds for Blender 2.82 and newer.
 
 Based on the user-provided PRO WELD STUDIO 1.0 by Antigravity / Pro Weld Studio.
 This package is distributed under GPL-3.0-or-later.
@@ -8,7 +8,7 @@ This package is distributed under GPL-3.0-or-later.
 bl_info = {
     "name": "PadeeL-WeldForge",
     "author": "PadeeL",
-    "version": (1, 1, 0),
+    "version": (1, 2, 0),
     "blender": (2, 82, 0),
     "location": "View3D > Sidebar (N) > PadeeL-WeldForge",
     "description": "Draw welds on mesh surfaces, generate joints, and adjust size and roll directly in the viewport",
