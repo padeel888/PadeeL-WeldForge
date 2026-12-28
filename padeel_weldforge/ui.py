@@ -28,7 +28,7 @@ def _effective_source_mode(context, props):
         recorded = weld.get("pws_source_mode", "")
         if recorded in {"CURVE", "TWO_OBJECTS", "SELECTED_EDGES", "DRAW"}:
             return recorded
-    sources = [obj for obj in context.selected_objects if not obj.get("pws_is_weld", False)]
+    sources = [obj for obj in context.selected_objects if not obj.get("pws_is_weld", False) and not obj.get("pws_is_heat_zone", False)]
     if len(sources) == 2 and all(obj.type == "MESH" for obj in sources):
         return "TWO_OBJECTS"
     if len(sources) == 1 and sources[0].type == "CURVE":
@@ -39,7 +39,7 @@ def _effective_source_mode(context, props):
 
 
 def _source_status(context, props):
-    selected = [obj for obj in context.selected_objects if not obj.get("pws_is_weld", False)]
+    selected = [obj for obj in context.selected_objects if not obj.get("pws_is_weld", False) and not obj.get("pws_is_heat_zone", False)]
     weld = _target(context)
     if not selected and weld is not None and weld.get("pws_source_mode", "") == "DRAW":
         return "Drawn weld selected", "GREASEPENCIL", False
@@ -168,6 +168,9 @@ class PWS2_PT_Source(_Sidebar, Panel):
         row.enabled = _target(context) is not None
         row.operator("pws.refresh_source", text="Refresh Source", icon="FILE_REFRESH")
         row.operator("pws.select_sources", text="", icon="RESTRICT_SELECT_OFF")
+        row = self.layout.row()
+        row.enabled = _target(context) is not None
+        row.operator("pws.edit_path", text="Edit Path", icon="EDITMODE_HLT")
 
 
 class PWS2_PT_Draw(_Sidebar, Panel):
@@ -201,8 +204,13 @@ class PWS2_PT_Shape(_Sidebar, Panel):
         col.prop(props, "width", text="Width")
         col.prop(props, "thickness", text="Height")
         col.prop(props, "length_scale", text="Length", slider=True)
-        col.prop(props, "pattern_count", text="Ripples")
-        col.prop(props, "spacing", text="Spacing")
+        col.prop(props, "density_mode", text="Density")
+        if props.density_mode == "DISTANCE":
+            col.prop(props, "ripple_distance", text="Ripple Distance")
+            col.prop(props, "density_fit_loop", text="Fit Closed Loop")
+        else:
+            col.prop(props, "pattern_count", text="Ripples")
+            col.prop(props, "spacing", text="Spacing")
         col.prop(props, "bead_profile", text="Profile", slider=True)
 
         self.layout.separator(factor=0.5)
@@ -277,6 +285,9 @@ class PWS2_PT_Finish(_Sidebar, Panel):
         col.prop(props, "use_bevel", text="Bevel")
         if props.use_bevel:
             col.prop(props, "bevel_width", text="Bevel Width")
+        self.layout.separator()
+        from .adaptive_preview import draw_quality_status
+        draw_quality_status(self.layout, context)
 
 
 class PWS2_PT_Advanced(_Sidebar, Panel):
@@ -315,20 +326,134 @@ class PWS2_PT_Manage(_Sidebar, Panel):
         row = action.row(align=True)
         row.operator("pws.load_settings", text="Load Settings", icon="IMPORT")
         row.operator("pws.export_path", text="Path to Curve", icon="CURVE_DATA")
+        action.operator("pws.edit_path", text="Edit Path", icon="EDITMODE_HLT")
         action.operator("pws.apply_weld", text="Apply as Static Mesh", icon="CHECKMARK")
         action.operator("pws.remove_weld", text="Remove Weld", icon="TRASH")
         layout.separator(factor=0.5)
         layout.operator("pws.reset_settings", text="Reset Settings", icon="LOOP_BACK")
 
 
+class PWS2_PT_UserPresets(_Sidebar, Panel):
+    bl_label = "Preset Library"
+    bl_idname = "PWS2_PT_user_presets"
+    bl_parent_id = "PWS2_PT_main_panel"
+    bl_options = {"DEFAULT_CLOSED"}
+    bl_order = 0
+
+    def draw(self, context):
+        from .user_presets import draw_presets
+        draw_presets(self.layout, context)
+        _note(self.layout, "Simpan kombinasi bentuk dan material. Bagikan preset lewat file JSON.")
+
+
+class PWS2_PT_Stitch(_Sidebar, Panel):
+    bl_label = "Stitch Weld"
+    bl_idname = "PWS2_PT_stitch"
+    bl_parent_id = "PWS2_PT_shape"
+    bl_options = {"DEFAULT_CLOSED"}
+    bl_order = 4
+
+    def draw_header(self, context):
+        self.layout.prop(_settings(context), "stitch_enabled", text="")
+
+    def draw(self, context):
+        props = _settings(context)
+        col = _form(self.layout)
+        col.enabled = props.stitch_enabled
+        col.prop(props, "stitch_length", text="Weld Length")
+        col.prop(props, "stitch_gap", text="Gap Length")
+        col.prop(props, "stitch_offset", text="Start Offset")
+        col.prop(props, "stitch_variation", text="Variation", slider=True)
+        col.prop(props, "stitch_taper", text="End Taper", slider=True)
+        _note(self.layout, "Bagian las dan jeda mengikuti ukuran jalur. Jeda tidak memiliki mesh penghubung.")
+
+
+class PWS2_PT_HeatZone(_Sidebar, Panel):
+    bl_label = "Heat Zone on Source"
+    bl_idname = "PWS2_PT_heat_zone"
+    bl_parent_id = "PWS2_PT_material"
+    bl_options = {"DEFAULT_CLOSED"}
+    bl_order = 1
+
+    def draw_header(self, context):
+        self.layout.prop(_settings(context), "heat_zone_enabled", text="")
+
+    def draw(self, context):
+        props = _settings(context)
+        col = _form(self.layout)
+        col.enabled = props.heat_zone_enabled
+        col.prop(props, "heat_zone_palette", text="Palette")
+        col.prop(props, "heat_zone_width", text="Total Width")
+        col.prop(props, "heat_zone_strength", text="Strength", slider=True)
+        col.prop(props, "heat_zone_softness", text="Soft Edges", slider=True)
+        col.prop(props, "heat_zone_variation", text="Variation", slider=True)
+        weld = _target(context)
+        if weld is not None and props.heat_zone_enabled:
+            _note(self.layout, weld.get("pws_heat_status", "Update the weld to project its heat zone"))
+        _note(self.layout, "Lapisan warna mengikuti mesh sumber. Tampilkan di Material Preview atau Rendered.")
+
+
+class PWS2_PT_Batch(_Sidebar, Panel):
+    bl_label = "Edit Selected Welds"
+    bl_idname = "PWS2_PT_batch"
+    bl_parent_id = "PWS2_PT_manage"
+    bl_options = {"DEFAULT_CLOSED"}
+    bl_order = 1
+
+    def draw(self, context):
+        from .batch_edit import draw_batch
+        draw_batch(self.layout, context)
+        _note(self.layout, "Pilih beberapa las. Copy memakai pengaturan las aktif; Relative Size mengalikan ukuran masing-masing.")
+
+
+class PWS2_PT_GameBake(_Sidebar, Panel):
+    bl_label = "06  Game Assets / Roblox"
+    bl_idname = "PWS2_PT_game_bake"
+    bl_parent_id = "PWS2_PT_main_panel"
+    bl_options = {"DEFAULT_CLOSED"}
+    bl_order = 8
+
+    def draw(self, context):
+        layout = self.layout
+        props = _settings(context)
+        col = _form(layout)
+        col.prop(props, "bake_target", text="Low-detail Target")
+        col.prop(props, "bake_target_ratio", text="Target Geometry", slider=True)
+        layout.operator("pws.prepare_bake_target", text="Prepare Target from Source", icon="DUPLICATE")
+        col = _form(layout)
+        col.prop(props, "bake_resolution", text="Texture Size")
+        col.prop(props, "bake_samples", text="Samples")
+        col.prop(props, "bake_margin", text="UV Margin")
+        col.prop(props, "bake_cage", text="Ray Start Offset")
+        col.prop(props, "bake_auto_uv", text="Generate Missing UV")
+        col.prop(props, "bake_asset_name", text="Asset Name")
+        col.prop(props, "bake_directory", text="Output Folder")
+        action = layout.row()
+        action.scale_y = 1.3
+        action.enabled = props.bake_target is not None
+        action.operator("pws.bake_game_asset", text="Bake + Export OBJ / PNG", icon="RENDER_STILL")
+        _note(layout, "Pilih sumber atau las detail, lalu bake ke target. Setiap ekspor memakai folder baru.")
+        _note(layout, "Normal map menambah detail tampilan; tonjolan pada siluet tetap memerlukan geometri.")
+        if props.bake_last_output:
+            _note(layout, "Tersimpan: " + props.bake_last_output, "FILE_FOLDER")
+            row = layout.row(align=True)
+            row.operator("pws.show_bake_result", text="Show Result", icon="HIDE_OFF")
+            row.operator("pws.show_bake_sources", text="Show Sources", icon="MESH_DATA")
+
+
 CLASSES = (
     PWS2_PT_MainPanel,
+    PWS2_PT_UserPresets,
     PWS2_PT_Source,
     PWS2_PT_Draw,
     PWS2_PT_Shape,
     PWS2_PT_Pattern,
+    PWS2_PT_Stitch,
     PWS2_PT_Material,
+    PWS2_PT_HeatZone,
     PWS2_PT_Finish,
     PWS2_PT_Advanced,
     PWS2_PT_Manage,
+    PWS2_PT_Batch,
+    PWS2_PT_GameBake,
 )

@@ -4,7 +4,7 @@
 
 - **Nama:** PadeeL-WeldForge.
 - **Pengembang dan pengelola:** PadeeL.
-- **Versi publik:** 1.2.0.
+- **Versi publik:** 1.3.0.
 - **Lisensi:** GPL-3.0-or-later; lihat LICENSE.
 
 Nama pengembang yang ditampilkan pada metadata add-on dan manifest Extension adalah **PadeeL**.
@@ -28,3 +28,11 @@ Smooth Bead dan Stacked Dimes dikembangkan sebagai geometri prosedural berdasark
 ## Pembaruan 1.2.0
 
 PadeeL-WeldForge 1.2.0 menambahkan finish Titanium Heat Tint berdasarkan foto referensi pengguna, serta memperbaiki penerusan dan pemulihan navigasi saat Draw Weld. Foto dipakai sebagai acuan visual; tidak disertakan sebagai tekstur atau aset dalam paket. Source, kredit awal, dan lisensi tetap dipertahankan.
+
+## Pembaruan 1.3.0
+
+Pengembangan di bawah nama PadeeL menambahkan Heat Zone yang diproyeksikan ke permukaan sumber, pustaka preset pengguna beserta impor/ekspor JSON, Smart Density, editor titik jalur, pengeditan beberapa las, preview ringan otomatis, Stitch Weld, serta baking dan ekspor aset game.
+
+Preview Heat Zone dibuat dari geometri dan shader add-on melalui render Blender. Foto referensi sebelumnya tetap menjadi acuan visual dan tidak dimasukkan sebagai tekstur, aset, atau bagian source. Preset, geometri, shader, dan alat ekspor baru dikembangkan dalam proyek ini.
+
+Nama dan riwayat PRO WELD STUDIO, atribusi Antigravity / Pro Weld Studio yang tercatat pada sumber awal, dan lisensi GPL-3.0-or-later tetap dipertahankan. Pembaruan ini tidak mengubah pemegang atribusi pada kode sumber sebelumnya.

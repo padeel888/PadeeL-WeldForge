@@ -25,6 +25,7 @@ _sync_depth = 0
 _loaded_token = None
 _pending = {}
 _enabled = False
+_last_cleanup = 0.0
 
 
 @contextmanager
@@ -68,6 +69,23 @@ def settings_from_props(props):
     for key in SETTING_KEYS:
         value = getattr(props, key)
         result[key] = list(value) if key in ("weld_color", "emission_color") else value
+    return result
+
+
+def default_settings():
+    """Read registered RNA defaults without changing a scene or invoking callbacks."""
+    from .properties import PWS2_Properties
+    result = {}
+    for key in SETTING_KEYS:
+        prop = PWS2_Properties.bl_rna.properties[key]
+        result[key] = list(prop.default_array) if getattr(prop, "is_array", False) else prop.default
+    return result
+
+
+def normalize_settings(settings):
+    """Older welds keep their values and receive defaults for newly added controls."""
+    result = default_settings()
+    result.update({key: value for key, value in settings.items() if key in SETTING_KEYS})
     return result
 
 
@@ -175,7 +193,12 @@ def queue_update(obj, props, scene, key=None):
     pending = _pending.get(token)
     keys = set(pending["keys"]) if pending else set()
     keys.add(key or "all")
-    _pending[token] = {"object": obj, "scene": scene, "settings": settings_from_props(props), "when": time.monotonic() + 0.18, "keys": keys}
+    settings = settings_from_props(props)
+    delay = props.preview_delay if props.preview_enabled else 0.18
+    _pending[token] = {"object": obj, "scene": scene, "settings": settings, "when": time.monotonic() + delay, "keys": keys}
+    if props.preview_enabled and key not in MATERIAL_KEYS and key not in SOURCE_KEYS:
+        from . import adaptive_preview
+        adaptive_preview.update(obj, settings, scene=scene)
     set_status(props, "Updating " + obj.name + "…")
 
 
@@ -281,40 +304,74 @@ def _own_material(obj, props):
 
 
 def rebuild_weld(obj, settings, only_material=False):
+    """Commit geometry, material, metadata and heat zone as one reversible update."""
     if not object_exists(obj) or not obj.get("pws_is_weld"):
         raise ValueError("Select an editable weld object.")
     if obj.mode != "OBJECT":
         raise ValueError("Return to Object Mode before updating the weld.")
+    from . import adaptive_preview, heat_zone
+    from .interaction import _copy_value, _modifier_snapshot, _restore_modifiers
+    if adaptive_preview.is_preview(obj):
+        only_material = False
+    adaptive_preview.discard(obj)
+    settings = normalize_settings(settings)
     props = SimpleNamespace(**settings)
-    if only_material:
-        if obj.data.users > 1:
-            obj.data = obj.data.copy()
-        _own_material(obj, props)
-    else:
-        path = effective_path(obj, settings)
-        new_mesh = generate_weld_mesh(path, props, mesh_name="ProWeld_" + props.weld_style)
-        old_mesh = obj.data
-        material = old_mesh.materials[0] if old_mesh.materials else None
-        # A linked duplicate can share a mesh while material.users is still one.
-        if material is not None and old_mesh.users > 1:
-            material = material.copy()
-        try:
-            material = build_weld_material(props, material=material, name=obj.name + " • Metal")
-            new_mesh.materials.append(material)
+    old_mesh = obj.data
+    shared_mesh = old_mesh.users > 1
+    old_fake = old_mesh.use_fake_user
+    old_materials = list(old_mesh.materials)
+    old_metadata = {key: _copy_value(obj[key]) for key in obj.keys() if key.startswith("pws_")}
+    old_modifiers = _modifier_snapshot(obj)
+    old_mesh.use_fake_user = True
+    new_mesh = material = None
+    succeeded = False
+    try:
+        if only_material:
+            if shared_mesh:
+                new_mesh = old_mesh.copy()
+                new_mesh.use_fake_user = False
+                obj.data = new_mesh
+        else:
+            path = effective_path(obj, settings)
+            new_mesh = generate_weld_mesh(path, props, mesh_name="ProWeld_" + props.weld_style,
+                                          metric_matrix=obj.matrix_world)
             obj.data = new_mesh
             apply_modifiers(obj, props)
-        except Exception:
-            if obj.data == new_mesh:
-                obj.data = old_mesh
-            if new_mesh.users == 0:
+        material = build_weld_material(props, material=None, name=obj.name + " • Metal")
+        obj.data.materials.clear()
+        obj.data.materials.append(material)
+        heat_zone.sync_heat_zone(obj, settings)
+        save_settings(obj, settings)
+        obj["pws_style"] = props.weld_style
+        obj["pws_vertex_count"] = len(obj.data.vertices)
+        obj["pws_triangle_count"] = sum(max(0, len(face.vertices) - 2) for face in obj.data.polygons)
+        succeeded = True
+        return obj
+    except Exception:
+        obj.data = old_mesh
+        old_mesh.materials.clear()
+        for original in old_materials:
+            old_mesh.materials.append(original)
+        for key in list(obj.keys()):
+            if key.startswith("pws_") and key not in old_metadata:
+                del obj[key]
+        for key, value in old_metadata.items():
+            obj[key] = value
+        _restore_modifiers(obj, old_modifiers)
+        raise
+    finally:
+        old_mesh.use_fake_user = old_fake
+        if succeeded:
+            if new_mesh is not None and old_mesh.users == 0:
+                bpy.data.meshes.remove(old_mesh)
+            for original in old_materials:
+                if original is not None and original.users == 0 and original.get("pws_material"):
+                    bpy.data.materials.remove(original)
+        else:
+            if new_mesh is not None and new_mesh.users == 0:
                 bpy.data.meshes.remove(new_mesh)
-            raise
-        if old_mesh.users == 0:
-            bpy.data.meshes.remove(old_mesh)
-    save_settings(obj, settings)
-    obj["pws_style"] = props.weld_style
-    obj["pws_vertex_count"] = len(obj.data.vertices)
-    return obj
+            if material is not None and material.users == 0 and material.get("pws_material"):
+                bpy.data.materials.remove(material)
 
 
 def create_weld(context, world_path, props, sources, mode, edge_keys=None, path_index=0):
@@ -324,7 +381,7 @@ def create_weld(context, world_path, props, sources, mode, edge_keys=None, path_
     local_path = transform_path(world_path, world_matrix.inverted())
     sample_count = max(props.seam_samples, min(2048, len(local_path.points))) if mode == "DRAW" else props.seam_samples
     path = resample_path(local_path, sample_count, props.length_scale)
-    mesh = generate_weld_mesh(path, props, mesh_name="ProWeld_" + props.weld_style)
+    mesh = generate_weld_mesh(path, props, mesh_name="ProWeld_" + props.weld_style, metric_matrix=world_matrix)
     obj = bpy.data.objects.new("Weld_" + props.weld_style, mesh)
     try:
         get_collection(context.scene).objects.link(obj)
@@ -346,6 +403,9 @@ def create_weld(context, world_path, props, sources, mode, edge_keys=None, path_
             obj.matrix_parent_inverse = sources[0].matrix_world.inverted_safe()
             obj.matrix_world = world_matrix
         obj["pws_vertex_count"] = len(mesh.vertices)
+        obj["pws_triangle_count"] = sum(max(0, len(face.vertices) - 2) for face in mesh.polygons)
+        from . import heat_zone
+        heat_zone.sync_heat_zone(obj, settings, context=context)
         return obj
     except Exception:
         remove_weld(obj)
@@ -353,7 +413,10 @@ def create_weld(context, world_path, props, sources, mode, edge_keys=None, path_
 
 
 def remove_weld(obj):
+    from . import adaptive_preview, heat_zone
+    adaptive_preview.discard(obj)
     cancel_pending(obj)
+    heat_zone.remove_heat_zone(obj)
     mesh = obj.data
     materials = list(mesh.materials) if mesh else []
     bpy.data.objects.remove(obj, do_unlink=True)
@@ -364,22 +427,36 @@ def remove_weld(obj):
             bpy.data.materials.remove(material)
 
 
+def _apply_pending(job):
+    from . import adaptive_preview
+    obj, keys = job["object"], job["keys"]
+    selection = None
+    if obj.mode != "OBJECT":
+        from .interaction import SelectionSnapshot
+        selection = SelectionSnapshot(bpy.context)
+        if bpy.context.active_object is not None and bpy.context.active_object.mode != "OBJECT":
+            bpy.ops.object.mode_set(mode="OBJECT")
+    try:
+        if keys <= SOURCE_KEYS and not adaptive_preview.is_preview(obj):
+            save_settings(obj, job["settings"])
+            return "Detection settings saved — use Refresh Source"
+        rebuild_weld(obj, job["settings"], only_material=keys <= MATERIAL_KEYS)
+        return "Updated " + obj.name
+    finally:
+        if selection is not None:
+            selection.restore(bpy.context)
+
+
 def flush_updates():
-    """Flush current jobs synchronously for an explicit operator or regression test."""
+    """Finalize queued settings, including before save/render in Edit Mode."""
     for token in list(_pending):
         job = _pending.pop(token)
-        obj = job["object"]
-        if not object_exists(obj):
-            continue
-        keys = job["keys"]
-        if keys <= SOURCE_KEYS:
-            save_settings(obj, job["settings"])
-        else:
-            rebuild_weld(obj, job["settings"], only_material=keys <= MATERIAL_KEYS)
+        if object_exists(job["object"]):
+            _apply_pending(job)
 
 
 def _tick():
-    global _loaded_token
+    global _loaded_token, _last_cleanup
     if not _enabled:
         return None
     context = bpy.context
@@ -396,6 +473,12 @@ def _tick():
             if props.active_weld:
                 props.active_weld = None
         now = time.monotonic()
+        if now - _last_cleanup >= 1.0:
+            from . import heat_zone, adaptive_preview
+            heat_zone.cleanup_orphans()
+            if hasattr(adaptive_preview, "cleanup_dead"):
+                adaptive_preview.cleanup_dead()
+            _last_cleanup = now
         for token in list(_pending):
             job = _pending.get(token)
             if not job or job["when"] > now:
@@ -405,17 +488,11 @@ def _tick():
                 _pending.pop(token, None)
                 continue
             if target.mode != "OBJECT":
-                _pending.pop(token, None)
-                set_status(props, "Return to Object Mode and click Update", True)
+                job["when"] = now + 0.25
+                set_status(props, "Return to Object Mode to finish the queued weld update", True)
                 continue
             _pending.pop(token, None)
-            keys = job["keys"]
-            if keys <= SOURCE_KEYS:
-                save_settings(target, job["settings"])
-                message = "Detection settings saved — use Refresh Source"
-            else:
-                rebuild_weld(target, job["settings"], only_material=keys <= MATERIAL_KEYS)
-                message = "Updated " + target.name
+            message = _apply_pending(job)
             if target == get_target_weld(context):
                 set_status(props, message)
         for window in context.window_manager.windows:
@@ -438,10 +515,32 @@ def _clear_after_history(*_args):
 def _cancel_before_history(*_args):
     # End interactions while their original datablocks still exist. The post
     # handler then resets selection tokens after Blender replaces history data.
-    from . import draw_operator, interaction, overlays
+    from . import draw_operator, interaction, overlays, edit_path, adaptive_preview
+    edit_path.cancel_all()
     draw_operator.cancel_all()
     interaction.cancel_all()
+    adaptive_preview.discard_all()
     overlays.close_all()
+
+
+@persistent
+def _finalize_before_output(*_args):
+    """Saving and rendering always see the user's final-quality mesh."""
+    from . import adaptive_preview, edit_path, interaction, draw_operator
+    errors = edit_path.finalize_all()
+    errors.extend(interaction.finalize_all())
+    for drawing in tuple(draw_operator._ACTIVE_DRAWS):
+        if drawing.adjust is not None and drawing.adjust.closed:
+            drawing._completed_result = drawing.adjust._result or {"CANCELLED"}
+            drawing.close()
+        elif drawing.adjust is None:
+            drawing.cancel()
+    try:
+        flush_updates()
+    finally:
+        adaptive_preview.finish_all()
+    if errors:
+        print("WeldForge path edits rolled back before output:", "; ".join(errors))
 
 
 def register():
@@ -457,11 +556,19 @@ def register():
         handlers = getattr(bpy.app.handlers, name)
         if _cancel_before_history not in handlers:
             handlers.append(_cancel_before_history)
+    for name in ("save_pre", "render_pre"):
+        handlers = getattr(bpy.app.handlers, name)
+        if _finalize_before_output not in handlers:
+            handlers.append(_finalize_before_output)
 
 
 def unregister():
     global _enabled, _loaded_token
     _cancel_before_history()
+    try:
+        flush_updates()
+    except (ValueError, RuntimeError, ReferenceError):
+        pass
     _enabled = False
     _loaded_token = None
     cancel_pending()
@@ -475,3 +582,7 @@ def unregister():
         handlers = getattr(bpy.app.handlers, name)
         if _cancel_before_history in handlers:
             handlers.remove(_cancel_before_history)
+    for name in ("save_pre", "render_pre"):
+        handlers = getattr(bpy.app.handlers, name)
+        if _finalize_before_output in handlers:
+            handlers.remove(_finalize_before_output)

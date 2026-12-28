@@ -32,7 +32,7 @@ def _activate(context, objects):
 
 
 def _resolve_sources(context, props):
-    selected = [obj for obj in context.selected_objects if not obj.get("pws_is_weld", False)]
+    selected = [obj for obj in context.selected_objects if not obj.get("pws_is_weld", False) and not obj.get("pws_is_heat_zone", False)]
     meshes = [obj for obj in selected if obj.type == "MESH"]
     curves = [obj for obj in selected if obj.type == "CURVE"]
     mode = props.source_mode
@@ -128,8 +128,8 @@ class PWS2_OT_GenerateWeld(Operator):
     bl_options = {"REGISTER", "UNDO", "BLOCKING"}
 
     def invoke(self, context, event):
-        from . import interaction, draw_operator
-        if interaction.is_active() or draw_operator.is_active():
+        from . import interaction, draw_operator, edit_path, game_bake
+        if interaction.is_active() or draw_operator.is_active() or edit_path.is_active() or game_bake.is_active():
             self.report({"WARNING"}, "Finish or cancel the current weld operation first")
             return {"CANCELLED"}
         self._selection = interaction.SelectionSnapshot(context)
@@ -232,7 +232,9 @@ class PWS2_OT_RefreshSource(_ActiveWeld, Operator):
                 topology = list(obj.get("pws_source_topology", []))
                 if topology and topology != [len(sources[0].data.vertices), len(sources[0].data.edges)]:
                     raise ValueError("The source topology changed. Select its edges again and Generate a new weld.")
-            if mode == "DRAW":
+            if obj.get("pws_manual_path") and sources[0].type != "MESH":
+                raise ValueError("Use Edit Path for this manually edited curve path.")
+            if mode == "DRAW" or obj.get("pws_manual_path"):
                 from .surface import refresh_draw_path
                 path = refresh_draw_path(obj, sources[0], context.evaluated_depsgraph_get())
                 index = int(obj.get("pws_path_index", 0))
@@ -249,6 +251,8 @@ class PWS2_OT_RefreshSource(_ActiveWeld, Operator):
                 runtime.store_path(obj, old_path)
                 raise
             runtime.store_source_identity(obj, path, sources, index)
+            if "pws_edit_controls" in obj:
+                del obj["pws_edit_controls"]
             runtime.set_status(props, "Source refreshed for " + obj.name)
             self.report({"INFO"}, "Source path refreshed")
             return {"FINISHED"}
@@ -381,6 +385,8 @@ class PWS2_OT_ApplyWeld(_ActiveWeld, Operator):
             job = runtime._pending.pop(runtime.token_for(obj), None)
             if job:
                 runtime.rebuild_weld(obj, job["settings"])
+            from . import adaptive_preview, heat_zone
+            adaptive_preview.finish(obj)
             depsgraph = context.evaluated_depsgraph_get()
             evaluated = obj.evaluated_get(depsgraph)
             mesh = bpy.data.meshes.new_from_object(evaluated, preserve_all_data_layers=True, depsgraph=depsgraph)
@@ -391,6 +397,7 @@ class PWS2_OT_ApplyWeld(_ActiveWeld, Operator):
             old_mesh = obj.data
             obj.data = mesh
             obj.modifiers.clear()
+            heat_zone.freeze_heat_zone(obj)
             for key in list(obj.keys()):
                 if key.startswith("pws_"):
                     del obj[key]
@@ -434,8 +441,8 @@ class PWS2_OT_AdjustWeld(_ActiveWeld, Operator):
         return _ActiveWeld.poll(context) and context.area is not None and context.area.type == "VIEW_3D"
 
     def invoke(self, context, event):
-        from . import interaction, draw_operator
-        if interaction.is_active() or draw_operator.is_active():
+        from . import interaction, draw_operator, edit_path, game_bake
+        if interaction.is_active() or draw_operator.is_active() or edit_path.is_active() or game_bake.is_active():
             self.report({"WARNING"}, "Finish or cancel the current weld operation first")
             return {"CANCELLED"}
         obj = runtime.get_target_weld(context)

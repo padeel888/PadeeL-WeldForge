@@ -35,7 +35,7 @@ def _draw_sources(context, props):
         if obj.get("pws_is_weld"):
             choices = [getattr(obj, "pws_source_a", None), getattr(obj, "pws_source_b", None)] if props.draw_scope == "SELECTED" else []
         for source in choices:
-            if not runtime.object_exists(source) or source.type != "MESH" or source.get("pws_is_weld"):
+            if not runtime.object_exists(source) or source.type != "MESH" or source.get("pws_is_weld") or source.get("pws_is_heat_zone") or source.get("pws_bake_target") or source.get("pws_baked_asset"):
                 continue
             token = runtime.token_for(source)
             if token in seen or token not in visible_ids:
@@ -284,7 +284,7 @@ class DrawSession:
 
     def handle(self, context, event):
         if self.closed:
-            return {"CANCELLED"}
+            return getattr(self, "_completed_result", {"CANCELLED"})
         if self.adjust is not None:
             result = self.adjust.handle(context, event)
             if result in ({"FINISHED"}, {"CANCELLED"}):
@@ -442,7 +442,8 @@ class PWS2_OT_DrawWeld(Operator):
 
     def invoke(self, context, event):
         from . import interaction
-        if is_active() or interaction.is_active():
+        from . import edit_path, game_bake
+        if is_active() or interaction.is_active() or edit_path.is_active() or game_bake.is_active():
             self.report({"WARNING"}, "Finish or cancel the current weld operation first")
             return {"CANCELLED"}
         try:

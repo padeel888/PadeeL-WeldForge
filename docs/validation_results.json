@@ -1,1063 +1,4328 @@
 {
   "product": "PadeeL-WeldForge",
-  "version": "1.2.0",
+  "version": "1.3.0",
   "date": "2026-12-29",
-  "target_blender": "2.82–5.3.1",
-  "platform": "Linux x86-64",
-  "scope": "Native Blender with controlled modal events and some controlled graphics-state adapters; no physical mouse/desktop GUI assertion.",
-  "cross_version_suites": [
-    {
-      "blender": "2.82 (sub 7)",
-      "python": "3.7.4 (default, Oct  8 2019, 15:23:02) \n[GCC 6.3.1 20170216 (Red Hat 6.3.1-3)]",
-      "tests": [
-        {
-          "name": "registration_rna",
-          "status": "passed"
-        },
-        {
-          "name": "ten_styles_open_closed_and_materials",
-          "status": "passed"
-        },
-        {
-          "name": "curve_generate_update_refresh_export_apply_remove",
-          "status": "passed"
-        },
-        {
-          "name": "selected_edges_generate_refresh",
-          "status": "passed"
-        },
-        {
-          "name": "joint_detect_generate_refresh",
-          "status": "passed"
-        },
-        {
-          "name": "surface_draw_reference_refresh_save_reopen",
-          "status": "passed"
-        },
-        {
-          "name": "unregister_reregister",
-          "status": "passed"
-        }
-      ]
-    },
-    {
-      "blender": "2.93.18",
-      "python": "3.9.2 (default, Feb 25 2021, 12:19:39) \n[GCC 9.3.1 20200408 (Red Hat 9.3.1-2)]",
-      "tests": [
-        {
-          "name": "registration_rna",
-          "status": "passed"
-        },
-        {
-          "name": "ten_styles_open_closed_and_materials",
-          "status": "passed"
-        },
-        {
-          "name": "curve_generate_update_refresh_export_apply_remove",
-          "status": "passed"
-        },
-        {
-          "name": "selected_edges_generate_refresh",
-          "status": "passed"
-        },
-        {
-          "name": "joint_detect_generate_refresh",
-          "status": "passed"
-        },
-        {
-          "name": "surface_draw_reference_refresh_save_reopen",
-          "status": "passed"
-        },
-        {
-          "name": "unregister_reregister",
-          "status": "passed"
-        }
-      ]
-    },
-    {
-      "blender": "3.6.23",
-      "python": "3.10.13 (main, Oct 14 2023, 02:46:59) [GCC 11.2.1 20220127 (Red Hat 11.2.1-9)]",
-      "tests": [
-        {
-          "name": "registration_rna",
-          "status": "passed"
-        },
-        {
-          "name": "ten_styles_open_closed_and_materials",
-          "status": "passed"
-        },
-        {
-          "name": "curve_generate_update_refresh_export_apply_remove",
-          "status": "passed"
-        },
-        {
-          "name": "selected_edges_generate_refresh",
-          "status": "passed"
-        },
-        {
-          "name": "joint_detect_generate_refresh",
-          "status": "passed"
-        },
-        {
-          "name": "surface_draw_reference_refresh_save_reopen",
-          "status": "passed"
-        },
-        {
-          "name": "unregister_reregister",
-          "status": "passed"
-        }
-      ]
-    },
-    {
-      "blender": "4.2.23 LTS",
-      "python": "3.11.7 (main, Jun 11 2024, 12:31:01) [GCC 11.2.1 20220127 (Red Hat 11.2.1-9)]",
-      "tests": [
-        {
-          "name": "registration_rna",
-          "status": "passed"
-        },
-        {
-          "name": "ten_styles_open_closed_and_materials",
-          "status": "passed"
-        },
-        {
-          "name": "curve_generate_update_refresh_export_apply_remove",
-          "status": "passed"
-        },
-        {
-          "name": "selected_edges_generate_refresh",
-          "status": "passed"
-        },
-        {
-          "name": "joint_detect_generate_refresh",
-          "status": "passed"
-        },
-        {
-          "name": "surface_draw_reference_refresh_save_reopen",
-          "status": "passed"
-        },
-        {
-          "name": "unregister_reregister",
-          "status": "passed"
-        }
-      ]
-    },
-    {
-      "blender": "4.3.2",
-      "python": "3.13.5 (main, Aug 10 2026, 12:06:59) [GCC 14.2.0]",
-      "tests": [
-        {
-          "name": "registration_rna",
-          "status": "passed"
-        },
-        {
-          "name": "ten_styles_open_closed_and_materials",
-          "status": "passed"
-        },
-        {
-          "name": "curve_generate_update_refresh_export_apply_remove",
-          "status": "passed"
-        },
-        {
-          "name": "selected_edges_generate_refresh",
-          "status": "passed"
-        },
-        {
-          "name": "joint_detect_generate_refresh",
-          "status": "passed"
-        },
-        {
-          "name": "surface_draw_reference_refresh_save_reopen",
-          "status": "passed"
-        },
-        {
-          "name": "unregister_reregister",
-          "status": "passed"
-        }
-      ]
-    },
-    {
-      "blender": "4.5.18 LTS",
-      "python": "3.11.15 (main, Apr 25 2025, 12:39:20) [GCC 11.2.1 20220127 (Red Hat 11.2.1-9)]",
-      "tests": [
-        {
-          "name": "registration_rna",
-          "status": "passed"
-        },
-        {
-          "name": "ten_styles_open_closed_and_materials",
-          "status": "passed"
-        },
-        {
-          "name": "curve_generate_update_refresh_export_apply_remove",
-          "status": "passed"
-        },
-        {
-          "name": "selected_edges_generate_refresh",
-          "status": "passed"
-        },
-        {
-          "name": "joint_detect_generate_refresh",
-          "status": "passed"
-        },
-        {
-          "name": "surface_draw_reference_refresh_save_reopen",
-          "status": "passed"
-        },
-        {
-          "name": "unregister_reregister",
-          "status": "passed"
-        }
-      ]
-    },
-    {
-      "blender": "5.3.1",
-      "python": "3.13.13 (main, Apr 25 2025, 12:39:20) [GCC 14.2.1 20250110 (Red Hat 14.2.1-11)]",
-      "tests": [
-        {
-          "name": "registration_rna",
-          "status": "passed"
-        },
-        {
-          "name": "ten_styles_open_closed_and_materials",
-          "status": "passed"
-        },
-        {
-          "name": "curve_generate_update_refresh_export_apply_remove",
-          "status": "passed"
-        },
-        {
-          "name": "selected_edges_generate_refresh",
-          "status": "passed"
-        },
-        {
-          "name": "joint_detect_generate_refresh",
-          "status": "passed"
-        },
-        {
-          "name": "surface_draw_reference_refresh_save_reopen",
-          "status": "passed"
-        },
-        {
-          "name": "unregister_reregister",
-          "status": "passed"
-        }
-      ]
-    }
-  ],
-  "titanium_material_suites": [
-    {
-      "blender": "2.82 (sub 7)",
-      "tests": [
-        {
-          "name": "test_enum_preset_and_existing_defaults",
-          "status": "passed"
-        },
-        {
-          "name": "test_shader_controls_and_nonemissive_heat",
-          "status": "passed"
-        },
-        {
-          "name": "test_six_legacy_finish_graphs",
-          "status": "passed"
-        },
-        {
-          "name": "test_owned_and_shared_material_isolation",
-          "status": "passed"
-        },
-        {
-          "name": "test_material_updates_and_file_roundtrip",
-          "status": "passed"
-        }
-      ],
-      "legacy_graphs_compared": [
-        "RAW_METAL",
-        "STAINLESS_STEEL",
-        "DARK_STEEL",
-        "BURNT_METAL",
-        "INDUSTRIAL_WELD",
-        "POLISHED_STEEL"
-      ]
-    },
-    {
-      "blender": "2.93.18",
-      "tests": [
-        {
-          "name": "test_enum_preset_and_existing_defaults",
-          "status": "passed"
-        },
-        {
-          "name": "test_shader_controls_and_nonemissive_heat",
-          "status": "passed"
-        },
-        {
-          "name": "test_six_legacy_finish_graphs",
-          "status": "passed"
-        },
-        {
-          "name": "test_owned_and_shared_material_isolation",
-          "status": "passed"
-        },
-        {
-          "name": "test_material_updates_and_file_roundtrip",
-          "status": "passed"
-        }
-      ],
-      "legacy_graphs_compared": [
-        "RAW_METAL",
-        "STAINLESS_STEEL",
-        "DARK_STEEL",
-        "BURNT_METAL",
-        "INDUSTRIAL_WELD",
-        "POLISHED_STEEL"
-      ]
-    },
-    {
-      "blender": "3.6.23",
-      "tests": [
-        {
-          "name": "test_enum_preset_and_existing_defaults",
-          "status": "passed"
-        },
-        {
-          "name": "test_shader_controls_and_nonemissive_heat",
-          "status": "passed"
-        },
-        {
-          "name": "test_six_legacy_finish_graphs",
-          "status": "passed"
-        },
-        {
-          "name": "test_owned_and_shared_material_isolation",
-          "status": "passed"
-        },
-        {
-          "name": "test_material_updates_and_file_roundtrip",
-          "status": "passed"
-        }
-      ],
-      "legacy_graphs_compared": [
-        "RAW_METAL",
-        "STAINLESS_STEEL",
-        "DARK_STEEL",
-        "BURNT_METAL",
-        "INDUSTRIAL_WELD",
-        "POLISHED_STEEL"
-      ]
-    },
-    {
-      "blender": "4.2.23 LTS",
-      "tests": [
-        {
-          "name": "test_enum_preset_and_existing_defaults",
-          "status": "passed"
-        },
-        {
-          "name": "test_shader_controls_and_nonemissive_heat",
-          "status": "passed"
-        },
-        {
-          "name": "test_six_legacy_finish_graphs",
-          "status": "passed"
-        },
-        {
-          "name": "test_owned_and_shared_material_isolation",
-          "status": "passed"
-        },
-        {
-          "name": "test_material_updates_and_file_roundtrip",
-          "status": "passed"
-        }
-      ],
-      "legacy_graphs_compared": [
-        "RAW_METAL",
-        "STAINLESS_STEEL",
-        "DARK_STEEL",
-        "BURNT_METAL",
-        "INDUSTRIAL_WELD",
-        "POLISHED_STEEL"
-      ]
-    },
-    {
-      "blender": "4.3.2",
-      "tests": [
-        {
-          "name": "test_enum_preset_and_existing_defaults",
-          "status": "passed"
-        },
-        {
-          "name": "test_shader_controls_and_nonemissive_heat",
-          "status": "passed"
-        },
-        {
-          "name": "test_six_legacy_finish_graphs",
-          "status": "passed"
-        },
-        {
-          "name": "test_owned_and_shared_material_isolation",
-          "status": "passed"
-        },
-        {
-          "name": "test_material_updates_and_file_roundtrip",
-          "status": "passed"
-        }
-      ],
-      "legacy_graphs_compared": [
-        "RAW_METAL",
-        "STAINLESS_STEEL",
-        "DARK_STEEL",
-        "BURNT_METAL",
-        "INDUSTRIAL_WELD",
-        "POLISHED_STEEL"
-      ]
-    },
-    {
-      "blender": "4.5.18 LTS",
-      "tests": [
-        {
-          "name": "test_enum_preset_and_existing_defaults",
-          "status": "passed"
-        },
-        {
-          "name": "test_shader_controls_and_nonemissive_heat",
-          "status": "passed"
-        },
-        {
-          "name": "test_six_legacy_finish_graphs",
-          "status": "passed"
-        },
-        {
-          "name": "test_owned_and_shared_material_isolation",
-          "status": "passed"
-        },
-        {
-          "name": "test_material_updates_and_file_roundtrip",
-          "status": "passed"
-        }
-      ],
-      "legacy_graphs_compared": [
-        "RAW_METAL",
-        "STAINLESS_STEEL",
-        "DARK_STEEL",
-        "BURNT_METAL",
-        "INDUSTRIAL_WELD",
-        "POLISHED_STEEL"
-      ]
-    },
-    {
-      "blender": "5.3.1",
-      "tests": [
-        {
-          "name": "test_enum_preset_and_existing_defaults",
-          "status": "passed"
-        },
-        {
-          "name": "test_shader_controls_and_nonemissive_heat",
-          "status": "passed"
-        },
-        {
-          "name": "test_six_legacy_finish_graphs",
-          "status": "passed"
-        },
-        {
-          "name": "test_owned_and_shared_material_isolation",
-          "status": "passed"
-        },
-        {
-          "name": "test_material_updates_and_file_roundtrip",
-          "status": "passed"
-        }
-      ],
-      "legacy_graphs_compared": [
-        "RAW_METAL",
-        "STAINLESS_STEEL",
-        "DARK_STEEL",
-        "BURNT_METAL",
-        "INDUSTRIAL_WELD",
-        "POLISHED_STEEL"
-      ]
-    }
-  ],
-  "graphics_suites": [
-    {
-      "suite": "graphics_compat",
-      "runtime_label": "2.82a",
-      "exit_code": 0,
-      "passed_checks": 5,
-      "expected_checks": 5,
-      "success": true,
-      "result": "GRAPHICS COMPAT RESULT: 5 checks passed on Blender 2.82 (sub 7)",
-      "duration_seconds": 0.322
-    },
-    {
-      "suite": "graphics_compat",
-      "runtime_label": "2.93.18",
-      "exit_code": 0,
-      "passed_checks": 5,
-      "expected_checks": 5,
-      "success": true,
-      "result": "GRAPHICS COMPAT RESULT: 5 checks passed on Blender 2.93.18",
-      "duration_seconds": 0.49
-    },
-    {
-      "suite": "graphics_compat",
-      "runtime_label": "3.6.23",
-      "exit_code": 0,
-      "passed_checks": 5,
-      "expected_checks": 5,
-      "success": true,
-      "result": "GRAPHICS COMPAT RESULT: 5 checks passed on Blender 3.6.23",
-      "duration_seconds": 0.708
-    },
-    {
-      "suite": "graphics_compat",
-      "runtime_label": "4.2.23",
-      "exit_code": 0,
-      "passed_checks": 5,
-      "expected_checks": 5,
-      "success": true,
-      "result": "GRAPHICS COMPAT RESULT: 5 checks passed on Blender 4.2.23 LTS",
-      "duration_seconds": 0.716
-    },
-    {
-      "suite": "graphics_compat",
-      "runtime_label": "4.3.2",
-      "exit_code": 0,
-      "passed_checks": 5,
-      "expected_checks": 5,
-      "success": true,
-      "result": "GRAPHICS COMPAT RESULT: 5 checks passed on Blender 4.3.2",
-      "duration_seconds": 3.619
-    },
-    {
-      "suite": "graphics_compat",
-      "runtime_label": "4.5.18",
-      "exit_code": 0,
-      "passed_checks": 5,
-      "expected_checks": 5,
-      "success": true,
-      "result": "GRAPHICS COMPAT RESULT: 5 checks passed on Blender 4.5.18 LTS",
-      "duration_seconds": 0.779
-    },
-    {
-      "suite": "graphics_compat",
-      "runtime_label": "5.3.1",
-      "exit_code": 0,
-      "passed_checks": 5,
-      "expected_checks": 5,
-      "success": true,
-      "result": "GRAPHICS COMPAT RESULT: 5 checks passed on Blender 5.3.1",
-      "duration_seconds": 0.672
-    }
-  ],
-  "navigation_suites": [
-    {
-      "blender": "2.82 (sub 7)",
-      "tests": [
-        {
-          "name": "test_mouse_navigation_preserves_completed_strokes",
-          "status": "passed"
-        },
-        {
-          "name": "test_consumed_release_recovers_on_fresh_paint",
-          "status": "passed"
-        },
-        {
-          "name": "test_previous_release_resumes_hover_without_paint",
-          "status": "passed"
-        },
-        {
-          "name": "test_gestures_and_view_keys_do_not_bridge_paths",
-          "status": "passed"
-        },
-        {
-          "name": "test_emulated_numpad_follows_blender_preference",
-          "status": "passed"
-        },
-        {
-          "name": "test_updated_region_view_drives_real_surface_rays",
-          "status": "passed"
-        },
-        {
-          "name": "test_loop_and_sidebar_remain_safe_after_navigation",
-          "status": "passed"
-        },
-        {
-          "name": "test_focus_loss_preserves_strokes_and_clears_gesture",
-          "status": "passed"
-        },
-        {
-          "name": "test_post_draw_adjustment_recovers_from_native_navigation",
-          "status": "passed"
-        }
-      ],
-      "physical_mouse_test": false,
-      "scope": "Controlled native-event handoffs with real Blender surface rays, mesh creation, and adjustment; no desktop/GPU input assertion."
-    },
-    {
-      "blender": "3.6.23",
-      "tests": [
-        {
-          "name": "test_mouse_navigation_preserves_completed_strokes",
-          "status": "passed"
-        },
-        {
-          "name": "test_consumed_release_recovers_on_fresh_paint",
-          "status": "passed"
-        },
-        {
-          "name": "test_previous_release_resumes_hover_without_paint",
-          "status": "passed"
-        },
-        {
-          "name": "test_gestures_and_view_keys_do_not_bridge_paths",
-          "status": "passed"
-        },
-        {
-          "name": "test_emulated_numpad_follows_blender_preference",
-          "status": "passed"
-        },
-        {
-          "name": "test_updated_region_view_drives_real_surface_rays",
-          "status": "passed"
-        },
-        {
-          "name": "test_loop_and_sidebar_remain_safe_after_navigation",
-          "status": "passed"
-        },
-        {
-          "name": "test_focus_loss_preserves_strokes_and_clears_gesture",
-          "status": "passed"
-        },
-        {
-          "name": "test_post_draw_adjustment_recovers_from_native_navigation",
-          "status": "passed"
-        }
-      ],
-      "physical_mouse_test": false,
-      "scope": "Controlled native-event handoffs with real Blender surface rays, mesh creation, and adjustment; no desktop/GPU input assertion."
-    },
-    {
-      "blender": "5.3.1",
-      "tests": [
-        {
-          "name": "test_mouse_navigation_preserves_completed_strokes",
-          "status": "passed"
-        },
-        {
-          "name": "test_consumed_release_recovers_on_fresh_paint",
-          "status": "passed"
-        },
-        {
-          "name": "test_previous_release_resumes_hover_without_paint",
-          "status": "passed"
-        },
-        {
-          "name": "test_gestures_and_view_keys_do_not_bridge_paths",
-          "status": "passed"
-        },
-        {
-          "name": "test_emulated_numpad_follows_blender_preference",
-          "status": "passed"
-        },
-        {
-          "name": "test_updated_region_view_drives_real_surface_rays",
-          "status": "passed"
-        },
-        {
-          "name": "test_loop_and_sidebar_remain_safe_after_navigation",
-          "status": "passed"
-        },
-        {
-          "name": "test_focus_loss_preserves_strokes_and_clears_gesture",
-          "status": "passed"
-        },
-        {
-          "name": "test_post_draw_adjustment_recovers_from_native_navigation",
-          "status": "passed"
-        }
-      ],
-      "physical_mouse_test": false,
-      "scope": "Controlled native-event handoffs with real Blender surface rays, mesh creation, and adjustment; no desktop/GPU input assertion."
-    }
-  ],
-  "drawing_and_interaction_suites": [
-    {
-      "suite": "drawing_workflow",
-      "blender": "2.82 (sub 7)",
-      "exit_code": 0,
-      "passed_checks": 10,
-      "expected_checks": 10,
-      "success": true,
-      "duration_seconds": 1.702
-    },
-    {
-      "suite": "drawing_workflow",
-      "blender": "3.6.23",
-      "exit_code": 0,
-      "passed_checks": 10,
-      "expected_checks": 10,
-      "success": true,
-      "duration_seconds": 2.259
-    },
-    {
-      "suite": "drawing_workflow",
-      "blender": "5.3.1",
-      "exit_code": 0,
-      "passed_checks": 10,
-      "expected_checks": 10,
-      "success": true,
-      "duration_seconds": 2.709
-    },
-    {
-      "suite": "interaction",
-      "blender": "2.82 (sub 7)",
-      "exit_code": 0,
-      "passed_checks": 7,
-      "expected_checks": 7,
-      "success": true,
-      "duration_seconds": 1.494
-    },
-    {
-      "suite": "interaction",
-      "blender": "3.6.23",
-      "exit_code": 0,
-      "passed_checks": 7,
-      "expected_checks": 7,
-      "success": true,
-      "duration_seconds": 1.86
-    },
-    {
-      "suite": "interaction",
-      "blender": "5.3.1",
-      "exit_code": 0,
-      "passed_checks": 7,
-      "expected_checks": 7,
-      "success": true,
-      "duration_seconds": 3.025
-    }
-  ],
-  "installation_suites": [
-    {
-      "blender": "4.2.23 LTS",
-      "blender_build": "d0cbe84903e8",
-      "platform": "linux",
-      "machine": "x86_64",
-      "python": "3.11.7 (main, Jun 11 2024, 12:31:01) [GCC 11.2.1 20220127 (Red Hat 11.2.1-9)]",
-      "archive": "PadeeL-WeldForge_v1.2.0_Extension.zip",
-      "installed_module": "/tmp/weldforge-v120-install-wvmy0koa/extensions/padeel_weldforge/__init__.py",
-      "package_type": "extension",
-      "tests": [
-        "native_zip_install",
-        "enable",
-        "metadata_and_new_thumbnails",
-        "generate_legacy_styles_and_titanium",
-        "disable",
-        "remove"
-      ],
-      "status": "passed"
-    },
-    {
-      "blender": "5.3.1",
-      "blender_build": "6dba84d904e6",
-      "platform": "linux",
-      "machine": "x86_64",
-      "python": "3.13.13 (main, Apr 25 2025, 12:39:20) [GCC 14.2.1 20250110 (Red Hat 14.2.1-11)]",
-      "archive": "PadeeL-WeldForge_v1.2.0_Extension.zip",
-      "installed_module": "/tmp/weldforge-v120-install-yn_z6obp/extensions/padeel_weldforge/__init__.py",
-      "package_type": "extension",
-      "tests": [
-        "native_zip_install",
-        "enable",
-        "metadata_and_new_thumbnails",
-        "generate_legacy_styles_and_titanium",
-        "disable",
-        "remove"
-      ],
-      "status": "passed"
-    },
-    {
-      "blender": "2.82 (sub 7)",
-      "blender_build": "375c7dc4caf4",
-      "platform": "linux",
-      "machine": "x86_64",
-      "python": "3.7.4 (default, Oct  8 2019, 15:23:02) \n[GCC 6.3.1 20170216 (Red Hat 6.3.1-3)]",
-      "archive": "PadeeL-WeldForge_v1.2.0.zip",
-      "installed_module": "/tmp/weldforge-v120-install-0e2nc89z/scripts/addons/padeel_weldforge/__init__.py",
-      "package_type": "legacy",
-      "tests": [
-        "native_zip_install",
-        "enable",
-        "metadata_and_new_thumbnails",
-        "generate_legacy_styles_and_titanium",
-        "disable",
-        "remove"
-      ],
-      "status": "passed"
-    },
-    {
-      "blender": "3.6.23",
-      "blender_build": "e467db79ca8c",
-      "platform": "linux",
-      "machine": "x86_64",
-      "python": "3.10.13 (main, Oct 14 2023, 02:46:59) [GCC 11.2.1 20220127 (Red Hat 11.2.1-9)]",
-      "archive": "PadeeL-WeldForge_v1.2.0.zip",
-      "installed_module": "/tmp/weldforge-v120-install-ps7xvsiv/scripts/addons/padeel_weldforge/__init__.py",
-      "package_type": "legacy",
-      "tests": [
-        "native_zip_install",
-        "enable",
-        "metadata_and_new_thumbnails",
-        "generate_legacy_styles_and_titanium",
-        "disable",
-        "remove"
-      ],
-      "status": "passed"
-    },
-    {
-      "blender": "5.3.1",
-      "blender_build": "6dba84d904e6",
-      "platform": "linux",
-      "machine": "x86_64",
-      "python": "3.13.13 (main, Apr 25 2025, 12:39:20) [GCC 14.2.1 20250110 (Red Hat 14.2.1-11)]",
-      "archive": "PadeeL-WeldForge_v1.2.0.zip",
-      "installed_module": "/tmp/weldforge-v120-install-b22y4y_j/scripts/addons/padeel_weldforge/__init__.py",
-      "package_type": "legacy",
-      "tests": [
-        "native_zip_install",
-        "enable",
-        "metadata_and_new_thumbnails",
-        "generate_legacy_styles_and_titanium",
-        "disable",
-        "remove"
-      ],
-      "status": "passed"
-    }
-  ],
-  "extension_validator": [
-    {
-      "kind": "extension_validator",
-      "blender": "4.3.2",
-      "exit_code": 0,
-      "passed_checks": 1,
-      "expected_checks": 1,
-      "success": true,
-      "isolated_config_and_scripts": true,
-      "duration_seconds": 2.605
-    }
-  ],
-  "geometry_regression": {
-    "baseline": "v1.1.0",
-    "geometry_source_byte_identical": true,
-    "ten_style_icons_byte_identical": true,
-    "focused_reference_geometry_suite_rerun": false
-  },
-  "legacy_material_graph_comparisons": 42,
-  "demo": {
-    "distributed_filename": "PadeeL-WeldForge_v1.2.0_Titanium_Demo.blend",
-    "created_by_blender": "2.82 (sub 7)",
-    "edit_verification": [
-      {
-        "blender": "3.6.23",
-        "source": "PadeeL-WeldForge_Titanium_Blender_2.82.blend",
-        "passed": true,
-        "editable_welds": 4,
-        "checks": [
-          {
-            "object": "Titanium ring 01 | editable weld",
-            "stored_material_and_controls": true,
-            "source_curve_and_pipe": true,
-            "closed_path_normals": 384
-          },
-          {
-            "object": "Titanium ring 02 | editable weld",
-            "stored_material_and_controls": true,
-            "source_curve_and_pipe": true,
-            "closed_path_normals": 384
-          },
-          {
-            "object": "Titanium ring 03 | editable weld",
-            "stored_material_and_controls": true,
-            "source_curve_and_pipe": true,
-            "closed_path_normals": 384
-          },
-          {
-            "object": "Titanium ring 04 | editable weld",
-            "stored_material_and_controls": true,
-            "source_curve_and_pipe": true,
-            "closed_path_normals": 384
-          },
-          {
-            "object": "Titanium ring 01 | editable weld",
-            "regenerate_saved_path": true,
-            "edit_titanium_controls_without_changing_mesh": true,
-            "edit_width_and_density_changes_mesh": true,
-            "restore_deterministic_geometry_and_material": true
-          },
-          {
-            "object": "Titanium ring 04 | editable weld",
-            "regenerate_saved_path": true,
-            "edit_titanium_controls_without_changing_mesh": true,
-            "edit_width_and_density_changes_mesh": true,
-            "restore_deterministic_geometry_and_material": true
-          }
-        ],
-        "source_file_modified": false,
-        "source_sha256": "55699eedd52e421ffccbc208114430a174278cba90a831c892bb15a6083dc076"
-      },
-      {
-        "blender": "5.3.1",
-        "source": "PadeeL-WeldForge_Titanium_Blender_2.82.blend",
-        "passed": true,
-        "editable_welds": 4,
-        "checks": [
-          {
-            "object": "Titanium ring 01 | editable weld",
-            "stored_material_and_controls": true,
-            "source_curve_and_pipe": true,
-            "closed_path_normals": 384
-          },
-          {
-            "object": "Titanium ring 02 | editable weld",
-            "stored_material_and_controls": true,
-            "source_curve_and_pipe": true,
-            "closed_path_normals": 384
-          },
-          {
-            "object": "Titanium ring 03 | editable weld",
-            "stored_material_and_controls": true,
-            "source_curve_and_pipe": true,
-            "closed_path_normals": 384
-          },
-          {
-            "object": "Titanium ring 04 | editable weld",
-            "stored_material_and_controls": true,
-            "source_curve_and_pipe": true,
-            "closed_path_normals": 384
-          },
-          {
-            "object": "Titanium ring 01 | editable weld",
-            "regenerate_saved_path": true,
-            "edit_titanium_controls_without_changing_mesh": true,
-            "edit_width_and_density_changes_mesh": true,
-            "restore_deterministic_geometry_and_material": true
-          },
-          {
-            "object": "Titanium ring 04 | editable weld",
-            "regenerate_saved_path": true,
-            "edit_titanium_controls_without_changing_mesh": true,
-            "edit_width_and_density_changes_mesh": true,
-            "restore_deterministic_geometry_and_material": true
-          }
-        ],
-        "source_file_modified": false,
-        "source_sha256": "55699eedd52e421ffccbc208114430a174278cba90a831c892bb15a6083dc076"
-      }
-    ]
-  },
-  "render": {
-    "blender": "3.6.23",
-    "samples": 128,
-    "renderer": "Cycles CPU",
-    "size_percent": 100,
-    "external_images_used": false,
-    "welds": [
-      {
-        "object": "Titanium ring 01 | editable weld",
-        "style": "STACKED_DIMES",
-        "material_preset": "TITANIUM_HEAT",
-        "width": 0.09000000357627869,
-        "height": 0.014999999664723873,
-        "pattern_count": 144,
-        "heat_tint": 0.9200000166893005,
-        "titanium_band_width": 1.0,
-        "titanium_variation": 0.11999999731779099,
-        "vertices": 138240,
-        "source_curve": "Titanium ring 01 | editable path",
-        "source_pipe": "Exhaust pipe | reference surface"
-      },
-      {
-        "object": "Titanium ring 02 | editable weld",
-        "style": "STACKED_DIMES",
-        "material_preset": "TITANIUM_HEAT",
-        "width": 0.09000000357627869,
-        "height": 0.014999999664723873,
-        "pattern_count": 144,
-        "heat_tint": 0.9200000166893005,
-        "titanium_band_width": 1.0,
-        "titanium_variation": 0.11999999731779099,
-        "vertices": 138240,
-        "source_curve": "Titanium ring 02 | editable path",
-        "source_pipe": "Exhaust pipe | reference surface"
-      },
-      {
-        "object": "Titanium ring 03 | editable weld",
-        "style": "STACKED_DIMES",
-        "material_preset": "TITANIUM_HEAT",
-        "width": 0.09000000357627869,
-        "height": 0.014999999664723873,
-        "pattern_count": 144,
-        "heat_tint": 0.9200000166893005,
-        "titanium_band_width": 1.0,
-        "titanium_variation": 0.11999999731779099,
-        "vertices": 138240,
-        "source_curve": "Titanium ring 03 | editable path",
-        "source_pipe": "Exhaust pipe | reference surface"
-      },
-      {
-        "object": "Titanium ring 04 | editable weld",
-        "style": "STACKED_DIMES",
-        "material_preset": "TITANIUM_HEAT",
-        "width": 0.09000000357627869,
-        "height": 0.014999999664723873,
-        "pattern_count": 144,
-        "heat_tint": 0.9200000166893005,
-        "titanium_band_width": 1.0,
-        "titanium_variation": 0.11999999731779099,
-        "vertices": 138240,
-        "source_curve": "Titanium ring 04 | editable path",
-        "source_pipe": "Exhaust pipe | reference surface"
-      }
-    ]
-  },
-  "tested_production_sha256": {
-    "__init__.py": "07ded4dde07e1257e9fa1e169184e22468ec9522a72425ad26fd0f0776eed742",
+  "timezone": "Asia/Jakarta",
+  "target_blender_min": "2.82",
+  "target_blender_latest_tested": "5.3.1",
+  "environment": "Linux x86_64, native Blender background processes",
+  "physical_mouse_or_gpu_desktop_verified": false,
+  "production_sha256": {
+    "__init__.py": "d09a9f738cac8c7de5b56b558564f6dd044482f9c5ad167660abe82eca7692ae",
+    "adaptive_preview.py": "93e7112dffb75e7af7647faf183538d50944f9f7f30dbbabaca6a830bbd42d2b",
+    "batch_edit.py": "ce2182db0cff899ca64386060056dd39f4193ea67b20d8615aca9fabefe594f3",
     "compat.py": "0171eaa73d071e5d5cfd435e3bf4bc64b58c0a5caeaa0a99e4f818b6013d5ce4",
     "compat_graphics.py": "eb6b8cc11d449a5aa01774e46940b8a1e4816202d0afa90c14a1621c4a333674",
-    "constants.py": "3d2c3e575616463b46527d9c1c5f28711e04ecfe123b9f4b295e183e68e7fe99",
-    "draw_operator.py": "df99e121ce278e3bf0c01b142c222612c833a7a663a2b081d708c20af710461b",
-    "geometry.py": "70d00993529ea4e6d549554128a429a0a2a1aec445c7c538eb91529aa254d6e1",
-    "icons/BEAD.png": "9ced5e32a28d92c84b71211ee6628c9c980bc6e313a200019b0ce007ea9e5098",
-    "icons/MIG.png": "0e69907fb0d557823ad14194fe0abc028d30d5a1489bdfb8c23134491dbe4ee0",
-    "icons/ROPE.png": "d4d3aa6e58c216bacb583cfd7aca6e0a72f53e73651bd716e55d084247f487df",
-    "icons/SEAM.png": "681081d7d10799ba7b4399474fc7d1445442fc69491437c1795fdb3c734ed8ab",
-    "icons/SMOOTH_BEAD.png": "6ae964a47c6d754e6932ca948226e9bb5523a59f1dd8f72a666258d3fac069fb",
-    "icons/SPOT.png": "0e555b6b21fd4a04edeb5ee260726ea732cf18c2ad41bdb4698b915231f10c50",
-    "icons/STACKED_DIMES.png": "5e8ee4891afc5a44f6c50f01492fd577fbc2b5b81a81299803e2347f62c0e119",
-    "icons/STICK.png": "5a86fc7f03fab9d7750c990da52cc96c83cb0134e95e50da6b5cf1401861f703",
-    "icons/TIG.png": "b91f4307b284d7465b763f07766643b8f6263a1a9da1d5197e0d55d1b6f6ff86",
-    "icons/ZIGZAG.png": "0d678cd250a9c0cd119b639c957b9a2410bc0d5a4b34da9664832787c257a03b",
-    "interaction.py": "877edc297b221b8ef2c45ee0a49f4a43a10e0fe36bf23d774f9cd1252955208e",
+    "constants.py": "2ecc0a83f8de53659d466abb46f1f8ea49b59d6cb66700ea2243b29a31e8a7d9",
+    "draw_operator.py": "332f9edf1652e69cfb5431d094a767d5ff8daaad13bc25524df5312c2a56db74",
+    "edit_path.py": "ada57369fc6331965d7fcbc4e4daae0c0ea7a154c4e4ebf4328573a84e858c09",
+    "game_bake.py": "2352b1bde4e10db4c81506a55556e9e21877f2c418d83b0ee97b961a6ba0eef0",
+    "geometry.py": "aaf51ebedf8723776a113492463fd318453e03c1703c73635d0da3af6a1de299",
+    "heat_zone.py": "c0c06dc0b792490961ba42dfa1ed46617efd746bf9d7170804f28234d07dbba7",
+    "interaction.py": "2a7a2aced7de96887bf14e8d0dbcc64e1341a64db46978d50ce170ab1b43a754",
     "materials.py": "33b3ba521958fc14f9b2ab95b4d5223616801dcb64859685fef93c91e0d37948",
-    "operators.py": "e5f8f698082239969ab4136f5e637a5df5664ead8862d1b23d9c20bc6ee83688",
+    "operators.py": "9fc30db3f9e2aee810497f7769e5ebaec61a823848df7a108f254a14384a28bf",
     "overlays.py": "d990fd5f9e83169adc1b42281cc86d36bb80ddec9bfd84e39a590244fdb3b1bc",
     "pathing.py": "b3240f7a411f02591c48b103d8227920048d6607b3e43bf5d7a6842a4cd9a461",
     "previews.py": "50e2837b9bd200953cad52364edb18b4dcf79c8d94dba761875ce8e4b016e60b",
-    "properties.py": "ecefc20eafcfb7a08c364f4fd4a41166fc909db4c64e81c8e3662867d01d2285",
-    "runtime.py": "29544d47a99919fda58bb8b4e554c558bfbf9c3422faaf1abf183c1cae200bda",
+    "properties.py": "54d9eeded8fbd7f55949634e09b426ad9755ee4f310abca93bccc76d1f90a4c4",
+    "runtime.py": "d0fba3ec59b0bfde6ca74bf5d33a06c804ac289b5751efefd23391f741d56045",
     "surface.py": "6da804dd03f35ddb40334e6847452ed4f89795949dff3a8ebc633c6add29dcb9",
-    "ui.py": "90b5bed8f7b688f617f76af944c03d086238ebbbfc33b71bbaa83a5ef5138ee7",
-    "blender_manifest.toml": "86720e7337f327d252a43b414479deaf7dcf69258cef404bf8ab9f8c30e6472c"
+    "ui.py": "9ac38a0b9ba4a17975779f978993b77001711a4a2727c997c1398d94105e378b",
+    "user_presets.py": "b9560f4516f607ceb4edafb6ddab3cf5cab99a6605cdf84ce439f2cdd8a5192a"
   },
-  "test_notes": [
-    "Production code stayed unchanged during the core/graphics matrix. UI help text was refined afterwards and included in the native installation-tested packages.",
-    "Six legacy material node graphs compared exactly against v1.1.0 on each of seven runtimes.",
-    "Navigation tests use native Blender data and controlled events; they do not verify every desktop keymap, GPU or input device."
+  "matrix_totals": {
+    "completed_runs": 86,
+    "expected_runs": 86,
+    "passed_runs": 86,
+    "valid_for_final_production_runs": 86,
+    "failed_runs": 0,
+    "passed_checks": 659,
+    "expected_checks": 659
+  },
+  "matrix_by_version": {
+    "2.82a": {
+      "runs": 14,
+      "passed_runs": 14,
+      "failed_runs": 0,
+      "passed_checks": 109,
+      "expected_checks": 109,
+      "build_hash": "375c7dc4caf4",
+      "blender": "2.82 (sub 7)"
+    },
+    "2.93.18": {
+      "runs": 11,
+      "passed_runs": 11,
+      "failed_runs": 0,
+      "passed_checks": 83,
+      "expected_checks": 83,
+      "build_hash": "cb886aba06d5",
+      "blender": "2.93.18"
+    },
+    "3.6.23": {
+      "runs": 14,
+      "passed_runs": 14,
+      "failed_runs": 0,
+      "passed_checks": 109,
+      "expected_checks": 109,
+      "build_hash": "e467db79ca8c",
+      "blender": "3.6.23"
+    },
+    "4.2.23": {
+      "runs": 11,
+      "passed_runs": 11,
+      "failed_runs": 0,
+      "passed_checks": 83,
+      "expected_checks": 83,
+      "build_hash": "d0cbe84903e8",
+      "blender": "4.2.23 LTS"
+    },
+    "4.3.2": {
+      "runs": 11,
+      "passed_runs": 11,
+      "failed_runs": 0,
+      "passed_checks": 83,
+      "expected_checks": 83,
+      "build_hash": "Unknown",
+      "blender": "4.3.2"
+    },
+    "4.5.18": {
+      "runs": 11,
+      "passed_runs": 11,
+      "failed_runs": 0,
+      "passed_checks": 83,
+      "expected_checks": 83,
+      "build_hash": "4b433dc91dcc",
+      "blender": "4.5.18 LTS"
+    },
+    "5.3.1": {
+      "runs": 14,
+      "passed_runs": 14,
+      "failed_runs": 0,
+      "passed_checks": 109,
+      "expected_checks": 109,
+      "build_hash": "6dba84d904e6",
+      "blender": "5.3.1"
+    }
+  },
+  "matrix_runs": [
+    {
+      "runtime_label": "2.82a",
+      "blender": "2.82 (sub 7)",
+      "build_hash": "375c7dc4caf4",
+      "suite": "test_cross_version",
+      "status": "passed",
+      "passed_checks": 7,
+      "expected_checks": 7,
+      "checks": [
+        {
+          "name": "registration_rna",
+          "status": "passed",
+          "passed": true
+        },
+        {
+          "name": "ten_styles_open_closed_and_materials",
+          "status": "passed",
+          "passed": true
+        },
+        {
+          "name": "curve_generate_update_refresh_export_apply_remove",
+          "status": "passed",
+          "passed": true
+        },
+        {
+          "name": "selected_edges_generate_refresh",
+          "status": "passed",
+          "passed": true
+        },
+        {
+          "name": "joint_detect_generate_refresh",
+          "status": "passed",
+          "passed": true
+        },
+        {
+          "name": "surface_draw_reference_refresh_save_reopen",
+          "status": "passed",
+          "passed": true
+        },
+        {
+          "name": "unregister_reregister",
+          "status": "passed",
+          "passed": true
+        }
+      ],
+      "fresh_json": true,
+      "valid_for_final_production": true
+    },
+    {
+      "runtime_label": "2.82a",
+      "blender": "2.82 (sub 7)",
+      "build_hash": "375c7dc4caf4",
+      "suite": "test_graphics_compat",
+      "status": "passed",
+      "passed_checks": 5,
+      "expected_checks": 5,
+      "checks": [
+        {
+          "name": "Native owned materials, Glow toggle/intensity and shared-data isolation",
+          "passed": true
+        },
+        {
+          "name": "Modern/legacy GPU state restored after drawing errors",
+          "passed": true
+        },
+        {
+          "name": "Legacy/current shaders, polyline uniforms and BLF signatures",
+          "passed": true
+        },
+        {
+          "name": "Overlay path immutability, visible error reporting and idempotent cleanup",
+          "passed": true
+        },
+        {
+          "name": "Required native GPU/BLF API names exist on this Blender build",
+          "passed": true
+        }
+      ],
+      "fresh_json": true,
+      "valid_for_final_production": true
+    },
+    {
+      "runtime_label": "2.82a",
+      "blender": "2.82 (sub 7)",
+      "build_hash": "375c7dc4caf4",
+      "suite": "test_titanium_material",
+      "status": "passed",
+      "passed_checks": 5,
+      "expected_checks": 5,
+      "checks": [
+        {
+          "name": "test_enum_preset_and_existing_defaults",
+          "status": "passed",
+          "passed": true
+        },
+        {
+          "name": "test_shader_controls_and_nonemissive_heat",
+          "status": "passed",
+          "passed": true
+        },
+        {
+          "name": "test_six_legacy_finish_graphs",
+          "status": "passed",
+          "passed": true
+        },
+        {
+          "name": "test_owned_and_shared_material_isolation",
+          "status": "passed",
+          "passed": true
+        },
+        {
+          "name": "test_material_updates_and_file_roundtrip",
+          "status": "passed",
+          "passed": true
+        }
+      ],
+      "fresh_json": true,
+      "valid_for_final_production": true
+    },
+    {
+      "runtime_label": "2.82a",
+      "blender": "2.82 (sub 7)",
+      "build_hash": "375c7dc4caf4",
+      "suite": "test_smart_stitch",
+      "status": "passed",
+      "passed_checks": 7,
+      "expected_checks": 7,
+      "checks": [
+        {
+          "name": "test_legacy_geometry",
+          "passed": true
+        },
+        {
+          "name": "test_physical_distance_and_scale",
+          "passed": true
+        },
+        {
+          "name": "test_closed_loop_spacing",
+          "passed": true
+        },
+        {
+          "name": "test_stitches_have_real_gaps_caps_and_scale",
+          "passed": true
+        },
+        {
+          "name": "test_scaled_discrete_stitches_keep_requested_gaps",
+          "passed": true
+        },
+        {
+          "name": "test_closed_stitch_join_and_determinism",
+          "passed": true
+        },
+        {
+          "name": "test_budget_and_invalid_values",
+          "passed": true
+        }
+      ],
+      "fresh_json": true,
+      "valid_for_final_production": true
+    },
+    {
+      "runtime_label": "2.82a",
+      "blender": "2.82 (sub 7)",
+      "build_hash": "375c7dc4caf4",
+      "suite": "test_heat_zone",
+      "status": "passed",
+      "passed_checks": 10,
+      "expected_checks": 10,
+      "checks": [
+        {
+          "name": "projection_preserves_source_and_shared_material",
+          "passed": true
+        },
+        {
+          "name": "closed_pipe_geometry_and_periodic_shader",
+          "passed": true
+        },
+        {
+          "name": "palette_controls_transaction_cleanup",
+          "passed": true
+        },
+        {
+          "name": "duplicate_ownership_and_static_freeze",
+          "passed": true
+        },
+        {
+          "name": "world_width_and_parent_motion",
+          "passed": true
+        },
+        {
+          "name": "trim_and_stitch_gap_projection",
+          "passed": true
+        },
+        {
+          "name": "missing_sources_and_orphan_cleanup",
+          "passed": true
+        },
+        {
+          "name": "two_surface_joint_short_segments_and_gaps",
+          "passed": true
+        },
+        {
+          "name": "runtime_create_rebuild_material_remove",
+          "passed": true
+        },
+        {
+          "name": "small_loop_curvature_preserved_in_draft",
+          "passed": true
+        }
+      ],
+      "fresh_json": true,
+      "valid_for_final_production": true
+    },
+    {
+      "runtime_label": "2.82a",
+      "blender": "2.82 (sub 7)",
+      "build_hash": "375c7dc4caf4",
+      "suite": "test_presets_batch",
+      "status": "passed",
+      "passed_checks": 8,
+      "expected_checks": 8,
+      "checks": [
+        {
+          "name": "test_preset_roundtrip_and_conflicts",
+          "passed": true
+        },
+        {
+          "name": "test_invalid_data_is_rejected_atomically",
+          "passed": true
+        },
+        {
+          "name": "test_batch_groups_relative_and_sources",
+          "passed": true
+        },
+        {
+          "name": "test_atomic_rollback_keeps_shared_mesh_and_material",
+          "passed": true
+        },
+        {
+          "name": "test_saved_preset_applies_to_real_geometry",
+          "passed": true
+        },
+        {
+          "name": "test_native_preset_operators_and_enum_favorites",
+          "passed": true
+        },
+        {
+          "name": "test_rollback_restores_heat_zone_companions",
+          "passed": true
+        },
+        {
+          "name": "test_legacy_fields_are_normalized_in_batch",
+          "passed": true
+        }
+      ],
+      "fresh_json": true,
+      "valid_for_final_production": true
+    },
+    {
+      "runtime_label": "2.82a",
+      "blender": "2.82 (sub 7)",
+      "build_hash": "375c7dc4caf4",
+      "suite": "test_adaptive_preview",
+      "status": "passed",
+      "passed_checks": 11,
+      "expected_checks": 11,
+      "checks": [
+        {
+          "name": "test_draft_keeps_authoritative_state_and_restores_final",
+          "passed": true
+        },
+        {
+          "name": "test_cancel_is_exact_and_shared_mesh_holds_are_balanced",
+          "passed": true
+        },
+        {
+          "name": "test_generation_failure_and_deleted_target_cleanup",
+          "passed": true
+        },
+        {
+          "name": "test_world_metric_matches_geometry_generation",
+          "passed": true
+        },
+        {
+          "name": "test_finish_all_finalizes_at_saved_quality",
+          "passed": true
+        },
+        {
+          "name": "test_live_queue_idle_flush_and_real_save_guard",
+          "passed": true
+        },
+        {
+          "name": "test_native_delete_and_duplicate_preview_lifecycle",
+          "passed": true
+        },
+        {
+          "name": "test_edit_mode_finalization_restores_mode_and_selection",
+          "passed": true
+        },
+        {
+          "name": "test_finalize_failure_does_not_leave_other_draft_meshes",
+          "passed": true
+        },
+        {
+          "name": "test_material_only_finalize_preserves_previewed_shape",
+          "passed": true
+        },
+        {
+          "name": "test_source_and_material_jobs_finalize_existing_draft",
+          "passed": true
+        }
+      ],
+      "fresh_json": true,
+      "valid_for_final_production": true
+    },
+    {
+      "runtime_label": "2.82a",
+      "blender": "2.82 (sub 7)",
+      "build_hash": "375c7dc4caf4",
+      "suite": "test_edit_path",
+      "status": "passed",
+      "passed_checks": 7,
+      "expected_checks": 7,
+      "checks": [
+        {
+          "name": "test_model_operations_and_guardrails",
+          "passed": true
+        },
+        {
+          "name": "test_resnap_uses_real_surface",
+          "passed": true
+        },
+        {
+          "name": "test_drag_cancel_restores_exact_mesh_and_metadata",
+          "passed": true
+        },
+        {
+          "name": "test_insert_extend_delete_undo_confirm",
+          "passed": true
+        },
+        {
+          "name": "test_edited_curve_is_reprojected_to_pipe_surface",
+          "passed": true
+        },
+        {
+          "name": "test_navigation_release_handoff_and_sidebar",
+          "passed": true
+        },
+        {
+          "name": "test_history_cancel_and_invalid_point_transaction",
+          "passed": true
+        }
+      ],
+      "fresh_json": true,
+      "valid_for_final_production": true
+    },
+    {
+      "runtime_label": "2.82a",
+      "blender": "2.82 (sub 7)",
+      "build_hash": "375c7dc4caf4",
+      "suite": "test_v130_workflow",
+      "status": "passed",
+      "passed_checks": 6,
+      "expected_checks": 6,
+      "checks": [
+        {
+          "name": "sidebar_properties_icons_operators",
+          "passed": true
+        },
+        {
+          "name": "edit_stitch_heat_presets_batch_bake_sources",
+          "passed": true
+        },
+        {
+          "name": "save_reopen_final_quality_persistence",
+          "passed": true
+        },
+        {
+          "name": "heat_failure_atomic_weld_rollback",
+          "passed": true
+        },
+        {
+          "name": "native_save_active_editor_commit",
+          "passed": true
+        },
+        {
+          "name": "native_save_failed_editor_rollback",
+          "passed": true
+        }
+      ],
+      "fresh_json": true,
+      "valid_for_final_production": true
+    },
+    {
+      "runtime_label": "2.82a",
+      "blender": "2.82 (sub 7)",
+      "build_hash": "375c7dc4caf4",
+      "suite": "test_game_bake",
+      "status": "passed",
+      "passed_checks": 11,
+      "expected_checks": 11,
+      "checks": [
+        {
+          "name": "source_collection_and_safe_paths",
+          "passed": true
+        },
+        {
+          "name": "actual_four_channel_cycles_bake_and_heat_mask",
+          "passed": true
+        },
+        {
+          "name": "original_material_geometry_uv_and_scene_state_preserved",
+          "passed": true
+        },
+        {
+          "name": "heat_feather_returns_to_source_without_black_fringe",
+          "passed": true
+        },
+        {
+          "name": "heat_strength_zero_half_and_weld_occlusion",
+          "passed": true
+        },
+        {
+          "name": "baked_result_and_source_visibility_actions",
+          "passed": true
+        },
+        {
+          "name": "failed_export_rolls_back_files_and_all_temporary_data",
+          "passed": true
+        },
+        {
+          "name": "repeat_export_uses_new_folder_without_overwrite",
+          "passed": true
+        },
+        {
+          "name": "missing_uv_rejection_and_isolated_auto_unwrap",
+          "passed": true
+        },
+        {
+          "name": "prepare_low_detail_target_preserves_source",
+          "passed": true
+        },
+        {
+          "name": "nested_shader_group_isolation_and_cleanup",
+          "passed": true
+        }
+      ],
+      "fresh_json": true,
+      "valid_for_final_production": true
+    },
+    {
+      "runtime_label": "2.82a",
+      "blender": "2.82 (sub 7)",
+      "build_hash": "375c7dc4caf4",
+      "suite": "test_png_export",
+      "status": "passed",
+      "passed_checks": 6,
+      "expected_checks": 6,
+      "checks": [
+        {
+          "name": "test_known_color_and_data_values",
+          "passed": true
+        },
+        {
+          "name": "test_flat_normal",
+          "passed": true
+        },
+        {
+          "name": "test_top_to_bottom_rows_and_rgb_order",
+          "passed": true
+        },
+        {
+          "name": "test_transfer_endpoints_and_clamping",
+          "passed": true
+        },
+        {
+          "name": "test_nonfinite_values_rejected",
+          "passed": true
+        },
+        {
+          "name": "test_existing_file_is_never_overwritten",
+          "passed": true
+        }
+      ],
+      "fresh_json": true,
+      "valid_for_final_production": true
+    },
+    {
+      "runtime_label": "2.82a",
+      "blender": "2.82 (sub 7)",
+      "build_hash": "375c7dc4caf4",
+      "suite": "test_interaction",
+      "status": "passed",
+      "passed_checks": 7,
+      "expected_checks": 7,
+      "checks": [
+        {
+          "name": "manual_cancel_exact_mesh_material_linked_duplicates_unapplied_panel_sidebar",
+          "passed": true
+        },
+        {
+          "name": "navigation_two_stage_commit_release_ignored",
+          "passed": true
+        },
+        {
+          "name": "pending_live_edit_restored_after_cancel",
+          "passed": true
+        },
+        {
+          "name": "created_batch_cancel_restores_edit_mode",
+          "passed": true
+        },
+        {
+          "name": "batch_relative_size_roll_preserves_individual_settings",
+          "passed": true
+        },
+        {
+          "name": "creation_cancel_preserves_previous_weld_unapplied_panel",
+          "passed": true
+        },
+        {
+          "name": "global_cleanup_and_deleted_target",
+          "passed": true
+        }
+      ],
+      "fresh_json": true,
+      "valid_for_final_production": true
+    },
+    {
+      "runtime_label": "2.82a",
+      "blender": "2.82 (sub 7)",
+      "build_hash": "375c7dc4caf4",
+      "suite": "test_draw_navigation",
+      "status": "passed",
+      "passed_checks": 9,
+      "expected_checks": 9,
+      "checks": [
+        {
+          "name": "test_mouse_navigation_preserves_completed_strokes",
+          "status": "passed",
+          "passed": true
+        },
+        {
+          "name": "test_consumed_release_recovers_on_fresh_paint",
+          "status": "passed",
+          "passed": true
+        },
+        {
+          "name": "test_previous_release_resumes_hover_without_paint",
+          "status": "passed",
+          "passed": true
+        },
+        {
+          "name": "test_gestures_and_view_keys_do_not_bridge_paths",
+          "status": "passed",
+          "passed": true
+        },
+        {
+          "name": "test_emulated_numpad_follows_blender_preference",
+          "status": "passed",
+          "passed": true
+        },
+        {
+          "name": "test_updated_region_view_drives_real_surface_rays",
+          "status": "passed",
+          "passed": true
+        },
+        {
+          "name": "test_loop_and_sidebar_remain_safe_after_navigation",
+          "status": "passed",
+          "passed": true
+        },
+        {
+          "name": "test_focus_loss_preserves_strokes_and_clears_gesture",
+          "status": "passed",
+          "passed": true
+        },
+        {
+          "name": "test_post_draw_adjustment_recovers_from_native_navigation",
+          "status": "passed",
+          "passed": true
+        }
+      ],
+      "fresh_json": true,
+      "valid_for_final_production": true
+    },
+    {
+      "runtime_label": "2.82a",
+      "blender": "2.82 (sub 7)",
+      "build_hash": "375c7dc4caf4",
+      "suite": "test_drawing_workflow",
+      "status": "passed",
+      "passed_checks": 10,
+      "expected_checks": 10,
+      "checks": [
+        {
+          "name": "Selected source, WINDOW coordinate offset, sidebar exclusion and pre-create cancel",
+          "passed": true
+        },
+        {
+          "name": "Fast mouse gap split, source lock, multiple strokes, Backspace/C and navigation",
+          "passed": true
+        },
+        {
+          "name": "Invalid stroke keeps the drawing session and other strokes available for correction",
+          "passed": true
+        },
+        {
+          "name": "Draw creates separate mesh welds with surface normals and persistent source references",
+          "passed": true
+        },
+        {
+          "name": "Refresh projects from immutable reference and Path to Curve preserves the drawn baseline",
+          "passed": true
+        },
+        {
+          "name": "Draw -> Enter -> Size -> Roll -> Commit stays in one interaction",
+          "passed": true
+        },
+        {
+          "name": "Cancelling post-draw size adjustment removes only the new batch",
+          "passed": true
+        },
+        {
+          "name": "Generate auto-adjust, sidebar anchoring, new-batch rollback and preference off",
+          "passed": true
+        },
+        {
+          "name": "Draw source reference and Refresh survive a .blend save/reopen",
+          "passed": true
+        },
+        {
+          "name": "Disabling the add-on cleans up an active drawing session",
+          "passed": true
+        }
+      ],
+      "fresh_json": true,
+      "valid_for_final_production": true
+    },
+    {
+      "runtime_label": "2.93.18",
+      "blender": "2.93.18",
+      "build_hash": "cb886aba06d5",
+      "suite": "test_cross_version",
+      "status": "passed",
+      "passed_checks": 7,
+      "expected_checks": 7,
+      "checks": [
+        {
+          "name": "registration_rna",
+          "status": "passed",
+          "passed": true
+        },
+        {
+          "name": "ten_styles_open_closed_and_materials",
+          "status": "passed",
+          "passed": true
+        },
+        {
+          "name": "curve_generate_update_refresh_export_apply_remove",
+          "status": "passed",
+          "passed": true
+        },
+        {
+          "name": "selected_edges_generate_refresh",
+          "status": "passed",
+          "passed": true
+        },
+        {
+          "name": "joint_detect_generate_refresh",
+          "status": "passed",
+          "passed": true
+        },
+        {
+          "name": "surface_draw_reference_refresh_save_reopen",
+          "status": "passed",
+          "passed": true
+        },
+        {
+          "name": "unregister_reregister",
+          "status": "passed",
+          "passed": true
+        }
+      ],
+      "fresh_json": true,
+      "valid_for_final_production": true
+    },
+    {
+      "runtime_label": "2.93.18",
+      "blender": "2.93.18",
+      "build_hash": "cb886aba06d5",
+      "suite": "test_graphics_compat",
+      "status": "passed",
+      "passed_checks": 5,
+      "expected_checks": 5,
+      "checks": [
+        {
+          "name": "Native owned materials, Glow toggle/intensity and shared-data isolation",
+          "passed": true
+        },
+        {
+          "name": "Modern/legacy GPU state restored after drawing errors",
+          "passed": true
+        },
+        {
+          "name": "Legacy/current shaders, polyline uniforms and BLF signatures",
+          "passed": true
+        },
+        {
+          "name": "Overlay path immutability, visible error reporting and idempotent cleanup",
+          "passed": true
+        },
+        {
+          "name": "Required native GPU/BLF API names exist on this Blender build",
+          "passed": true
+        }
+      ],
+      "fresh_json": true,
+      "valid_for_final_production": true
+    },
+    {
+      "runtime_label": "2.93.18",
+      "blender": "2.93.18",
+      "build_hash": "cb886aba06d5",
+      "suite": "test_titanium_material",
+      "status": "passed",
+      "passed_checks": 5,
+      "expected_checks": 5,
+      "checks": [
+        {
+          "name": "test_enum_preset_and_existing_defaults",
+          "status": "passed",
+          "passed": true
+        },
+        {
+          "name": "test_shader_controls_and_nonemissive_heat",
+          "status": "passed",
+          "passed": true
+        },
+        {
+          "name": "test_six_legacy_finish_graphs",
+          "status": "passed",
+          "passed": true
+        },
+        {
+          "name": "test_owned_and_shared_material_isolation",
+          "status": "passed",
+          "passed": true
+        },
+        {
+          "name": "test_material_updates_and_file_roundtrip",
+          "status": "passed",
+          "passed": true
+        }
+      ],
+      "fresh_json": true,
+      "valid_for_final_production": true
+    },
+    {
+      "runtime_label": "2.93.18",
+      "blender": "2.93.18",
+      "build_hash": "cb886aba06d5",
+      "suite": "test_smart_stitch",
+      "status": "passed",
+      "passed_checks": 7,
+      "expected_checks": 7,
+      "checks": [
+        {
+          "name": "test_legacy_geometry",
+          "passed": true
+        },
+        {
+          "name": "test_physical_distance_and_scale",
+          "passed": true
+        },
+        {
+          "name": "test_closed_loop_spacing",
+          "passed": true
+        },
+        {
+          "name": "test_stitches_have_real_gaps_caps_and_scale",
+          "passed": true
+        },
+        {
+          "name": "test_scaled_discrete_stitches_keep_requested_gaps",
+          "passed": true
+        },
+        {
+          "name": "test_closed_stitch_join_and_determinism",
+          "passed": true
+        },
+        {
+          "name": "test_budget_and_invalid_values",
+          "passed": true
+        }
+      ],
+      "fresh_json": true,
+      "valid_for_final_production": true
+    },
+    {
+      "runtime_label": "2.93.18",
+      "blender": "2.93.18",
+      "build_hash": "cb886aba06d5",
+      "suite": "test_heat_zone",
+      "status": "passed",
+      "passed_checks": 10,
+      "expected_checks": 10,
+      "checks": [
+        {
+          "name": "projection_preserves_source_and_shared_material",
+          "passed": true
+        },
+        {
+          "name": "closed_pipe_geometry_and_periodic_shader",
+          "passed": true
+        },
+        {
+          "name": "palette_controls_transaction_cleanup",
+          "passed": true
+        },
+        {
+          "name": "duplicate_ownership_and_static_freeze",
+          "passed": true
+        },
+        {
+          "name": "world_width_and_parent_motion",
+          "passed": true
+        },
+        {
+          "name": "trim_and_stitch_gap_projection",
+          "passed": true
+        },
+        {
+          "name": "missing_sources_and_orphan_cleanup",
+          "passed": true
+        },
+        {
+          "name": "two_surface_joint_short_segments_and_gaps",
+          "passed": true
+        },
+        {
+          "name": "runtime_create_rebuild_material_remove",
+          "passed": true
+        },
+        {
+          "name": "small_loop_curvature_preserved_in_draft",
+          "passed": true
+        }
+      ],
+      "fresh_json": true,
+      "valid_for_final_production": true
+    },
+    {
+      "runtime_label": "2.93.18",
+      "blender": "2.93.18",
+      "build_hash": "cb886aba06d5",
+      "suite": "test_presets_batch",
+      "status": "passed",
+      "passed_checks": 8,
+      "expected_checks": 8,
+      "checks": [
+        {
+          "name": "test_preset_roundtrip_and_conflicts",
+          "passed": true
+        },
+        {
+          "name": "test_invalid_data_is_rejected_atomically",
+          "passed": true
+        },
+        {
+          "name": "test_batch_groups_relative_and_sources",
+          "passed": true
+        },
+        {
+          "name": "test_atomic_rollback_keeps_shared_mesh_and_material",
+          "passed": true
+        },
+        {
+          "name": "test_saved_preset_applies_to_real_geometry",
+          "passed": true
+        },
+        {
+          "name": "test_native_preset_operators_and_enum_favorites",
+          "passed": true
+        },
+        {
+          "name": "test_rollback_restores_heat_zone_companions",
+          "passed": true
+        },
+        {
+          "name": "test_legacy_fields_are_normalized_in_batch",
+          "passed": true
+        }
+      ],
+      "fresh_json": true,
+      "valid_for_final_production": true
+    },
+    {
+      "runtime_label": "2.93.18",
+      "blender": "2.93.18",
+      "build_hash": "cb886aba06d5",
+      "suite": "test_adaptive_preview",
+      "status": "passed",
+      "passed_checks": 11,
+      "expected_checks": 11,
+      "checks": [
+        {
+          "name": "test_draft_keeps_authoritative_state_and_restores_final",
+          "passed": true
+        },
+        {
+          "name": "test_cancel_is_exact_and_shared_mesh_holds_are_balanced",
+          "passed": true
+        },
+        {
+          "name": "test_generation_failure_and_deleted_target_cleanup",
+          "passed": true
+        },
+        {
+          "name": "test_world_metric_matches_geometry_generation",
+          "passed": true
+        },
+        {
+          "name": "test_finish_all_finalizes_at_saved_quality",
+          "passed": true
+        },
+        {
+          "name": "test_live_queue_idle_flush_and_real_save_guard",
+          "passed": true
+        },
+        {
+          "name": "test_native_delete_and_duplicate_preview_lifecycle",
+          "passed": true
+        },
+        {
+          "name": "test_edit_mode_finalization_restores_mode_and_selection",
+          "passed": true
+        },
+        {
+          "name": "test_finalize_failure_does_not_leave_other_draft_meshes",
+          "passed": true
+        },
+        {
+          "name": "test_material_only_finalize_preserves_previewed_shape",
+          "passed": true
+        },
+        {
+          "name": "test_source_and_material_jobs_finalize_existing_draft",
+          "passed": true
+        }
+      ],
+      "fresh_json": true,
+      "valid_for_final_production": true
+    },
+    {
+      "runtime_label": "2.93.18",
+      "blender": "2.93.18",
+      "build_hash": "cb886aba06d5",
+      "suite": "test_edit_path",
+      "status": "passed",
+      "passed_checks": 7,
+      "expected_checks": 7,
+      "checks": [
+        {
+          "name": "test_model_operations_and_guardrails",
+          "passed": true
+        },
+        {
+          "name": "test_resnap_uses_real_surface",
+          "passed": true
+        },
+        {
+          "name": "test_drag_cancel_restores_exact_mesh_and_metadata",
+          "passed": true
+        },
+        {
+          "name": "test_insert_extend_delete_undo_confirm",
+          "passed": true
+        },
+        {
+          "name": "test_edited_curve_is_reprojected_to_pipe_surface",
+          "passed": true
+        },
+        {
+          "name": "test_navigation_release_handoff_and_sidebar",
+          "passed": true
+        },
+        {
+          "name": "test_history_cancel_and_invalid_point_transaction",
+          "passed": true
+        }
+      ],
+      "fresh_json": true,
+      "valid_for_final_production": true
+    },
+    {
+      "runtime_label": "2.93.18",
+      "blender": "2.93.18",
+      "build_hash": "cb886aba06d5",
+      "suite": "test_v130_workflow",
+      "status": "passed",
+      "passed_checks": 6,
+      "expected_checks": 6,
+      "checks": [
+        {
+          "name": "sidebar_properties_icons_operators",
+          "passed": true
+        },
+        {
+          "name": "edit_stitch_heat_presets_batch_bake_sources",
+          "passed": true
+        },
+        {
+          "name": "save_reopen_final_quality_persistence",
+          "passed": true
+        },
+        {
+          "name": "heat_failure_atomic_weld_rollback",
+          "passed": true
+        },
+        {
+          "name": "native_save_active_editor_commit",
+          "passed": true
+        },
+        {
+          "name": "native_save_failed_editor_rollback",
+          "passed": true
+        }
+      ],
+      "fresh_json": true,
+      "valid_for_final_production": true
+    },
+    {
+      "runtime_label": "2.93.18",
+      "blender": "2.93.18",
+      "build_hash": "cb886aba06d5",
+      "suite": "test_game_bake",
+      "status": "passed",
+      "passed_checks": 11,
+      "expected_checks": 11,
+      "checks": [
+        {
+          "name": "source_collection_and_safe_paths",
+          "passed": true
+        },
+        {
+          "name": "actual_four_channel_cycles_bake_and_heat_mask",
+          "passed": true
+        },
+        {
+          "name": "original_material_geometry_uv_and_scene_state_preserved",
+          "passed": true
+        },
+        {
+          "name": "heat_feather_returns_to_source_without_black_fringe",
+          "passed": true
+        },
+        {
+          "name": "heat_strength_zero_half_and_weld_occlusion",
+          "passed": true
+        },
+        {
+          "name": "baked_result_and_source_visibility_actions",
+          "passed": true
+        },
+        {
+          "name": "failed_export_rolls_back_files_and_all_temporary_data",
+          "passed": true
+        },
+        {
+          "name": "repeat_export_uses_new_folder_without_overwrite",
+          "passed": true
+        },
+        {
+          "name": "missing_uv_rejection_and_isolated_auto_unwrap",
+          "passed": true
+        },
+        {
+          "name": "prepare_low_detail_target_preserves_source",
+          "passed": true
+        },
+        {
+          "name": "nested_shader_group_isolation_and_cleanup",
+          "passed": true
+        }
+      ],
+      "fresh_json": true,
+      "valid_for_final_production": true
+    },
+    {
+      "runtime_label": "2.93.18",
+      "blender": "2.93.18",
+      "build_hash": "cb886aba06d5",
+      "suite": "test_png_export",
+      "status": "passed",
+      "passed_checks": 6,
+      "expected_checks": 6,
+      "checks": [
+        {
+          "name": "test_known_color_and_data_values",
+          "passed": true
+        },
+        {
+          "name": "test_flat_normal",
+          "passed": true
+        },
+        {
+          "name": "test_top_to_bottom_rows_and_rgb_order",
+          "passed": true
+        },
+        {
+          "name": "test_transfer_endpoints_and_clamping",
+          "passed": true
+        },
+        {
+          "name": "test_nonfinite_values_rejected",
+          "passed": true
+        },
+        {
+          "name": "test_existing_file_is_never_overwritten",
+          "passed": true
+        }
+      ],
+      "fresh_json": true,
+      "valid_for_final_production": true
+    },
+    {
+      "runtime_label": "3.6.23",
+      "blender": "3.6.23",
+      "build_hash": "e467db79ca8c",
+      "suite": "test_cross_version",
+      "status": "passed",
+      "passed_checks": 7,
+      "expected_checks": 7,
+      "checks": [
+        {
+          "name": "registration_rna",
+          "status": "passed",
+          "passed": true
+        },
+        {
+          "name": "ten_styles_open_closed_and_materials",
+          "status": "passed",
+          "passed": true
+        },
+        {
+          "name": "curve_generate_update_refresh_export_apply_remove",
+          "status": "passed",
+          "passed": true
+        },
+        {
+          "name": "selected_edges_generate_refresh",
+          "status": "passed",
+          "passed": true
+        },
+        {
+          "name": "joint_detect_generate_refresh",
+          "status": "passed",
+          "passed": true
+        },
+        {
+          "name": "surface_draw_reference_refresh_save_reopen",
+          "status": "passed",
+          "passed": true
+        },
+        {
+          "name": "unregister_reregister",
+          "status": "passed",
+          "passed": true
+        }
+      ],
+      "fresh_json": true,
+      "valid_for_final_production": true
+    },
+    {
+      "runtime_label": "3.6.23",
+      "blender": "3.6.23",
+      "build_hash": "e467db79ca8c",
+      "suite": "test_graphics_compat",
+      "status": "passed",
+      "passed_checks": 5,
+      "expected_checks": 5,
+      "checks": [
+        {
+          "name": "Native owned materials, Glow toggle/intensity and shared-data isolation",
+          "passed": true
+        },
+        {
+          "name": "Modern/legacy GPU state restored after drawing errors",
+          "passed": true
+        },
+        {
+          "name": "Legacy/current shaders, polyline uniforms and BLF signatures",
+          "passed": true
+        },
+        {
+          "name": "Overlay path immutability, visible error reporting and idempotent cleanup",
+          "passed": true
+        },
+        {
+          "name": "Required native GPU/BLF API names exist on this Blender build",
+          "passed": true
+        }
+      ],
+      "fresh_json": true,
+      "valid_for_final_production": true
+    },
+    {
+      "runtime_label": "3.6.23",
+      "blender": "3.6.23",
+      "build_hash": "e467db79ca8c",
+      "suite": "test_titanium_material",
+      "status": "passed",
+      "passed_checks": 5,
+      "expected_checks": 5,
+      "checks": [
+        {
+          "name": "test_enum_preset_and_existing_defaults",
+          "status": "passed",
+          "passed": true
+        },
+        {
+          "name": "test_shader_controls_and_nonemissive_heat",
+          "status": "passed",
+          "passed": true
+        },
+        {
+          "name": "test_six_legacy_finish_graphs",
+          "status": "passed",
+          "passed": true
+        },
+        {
+          "name": "test_owned_and_shared_material_isolation",
+          "status": "passed",
+          "passed": true
+        },
+        {
+          "name": "test_material_updates_and_file_roundtrip",
+          "status": "passed",
+          "passed": true
+        }
+      ],
+      "fresh_json": true,
+      "valid_for_final_production": true
+    },
+    {
+      "runtime_label": "3.6.23",
+      "blender": "3.6.23",
+      "build_hash": "e467db79ca8c",
+      "suite": "test_smart_stitch",
+      "status": "passed",
+      "passed_checks": 7,
+      "expected_checks": 7,
+      "checks": [
+        {
+          "name": "test_legacy_geometry",
+          "passed": true
+        },
+        {
+          "name": "test_physical_distance_and_scale",
+          "passed": true
+        },
+        {
+          "name": "test_closed_loop_spacing",
+          "passed": true
+        },
+        {
+          "name": "test_stitches_have_real_gaps_caps_and_scale",
+          "passed": true
+        },
+        {
+          "name": "test_scaled_discrete_stitches_keep_requested_gaps",
+          "passed": true
+        },
+        {
+          "name": "test_closed_stitch_join_and_determinism",
+          "passed": true
+        },
+        {
+          "name": "test_budget_and_invalid_values",
+          "passed": true
+        }
+      ],
+      "fresh_json": true,
+      "valid_for_final_production": true
+    },
+    {
+      "runtime_label": "3.6.23",
+      "blender": "3.6.23",
+      "build_hash": "e467db79ca8c",
+      "suite": "test_heat_zone",
+      "status": "passed",
+      "passed_checks": 10,
+      "expected_checks": 10,
+      "checks": [
+        {
+          "name": "projection_preserves_source_and_shared_material",
+          "passed": true
+        },
+        {
+          "name": "closed_pipe_geometry_and_periodic_shader",
+          "passed": true
+        },
+        {
+          "name": "palette_controls_transaction_cleanup",
+          "passed": true
+        },
+        {
+          "name": "duplicate_ownership_and_static_freeze",
+          "passed": true
+        },
+        {
+          "name": "world_width_and_parent_motion",
+          "passed": true
+        },
+        {
+          "name": "trim_and_stitch_gap_projection",
+          "passed": true
+        },
+        {
+          "name": "missing_sources_and_orphan_cleanup",
+          "passed": true
+        },
+        {
+          "name": "two_surface_joint_short_segments_and_gaps",
+          "passed": true
+        },
+        {
+          "name": "runtime_create_rebuild_material_remove",
+          "passed": true
+        },
+        {
+          "name": "small_loop_curvature_preserved_in_draft",
+          "passed": true
+        }
+      ],
+      "fresh_json": true,
+      "valid_for_final_production": true
+    },
+    {
+      "runtime_label": "3.6.23",
+      "blender": "3.6.23",
+      "build_hash": "e467db79ca8c",
+      "suite": "test_presets_batch",
+      "status": "passed",
+      "passed_checks": 8,
+      "expected_checks": 8,
+      "checks": [
+        {
+          "name": "test_preset_roundtrip_and_conflicts",
+          "passed": true
+        },
+        {
+          "name": "test_invalid_data_is_rejected_atomically",
+          "passed": true
+        },
+        {
+          "name": "test_batch_groups_relative_and_sources",
+          "passed": true
+        },
+        {
+          "name": "test_atomic_rollback_keeps_shared_mesh_and_material",
+          "passed": true
+        },
+        {
+          "name": "test_saved_preset_applies_to_real_geometry",
+          "passed": true
+        },
+        {
+          "name": "test_native_preset_operators_and_enum_favorites",
+          "passed": true
+        },
+        {
+          "name": "test_rollback_restores_heat_zone_companions",
+          "passed": true
+        },
+        {
+          "name": "test_legacy_fields_are_normalized_in_batch",
+          "passed": true
+        }
+      ],
+      "fresh_json": true,
+      "valid_for_final_production": true
+    },
+    {
+      "runtime_label": "3.6.23",
+      "blender": "3.6.23",
+      "build_hash": "e467db79ca8c",
+      "suite": "test_adaptive_preview",
+      "status": "passed",
+      "passed_checks": 11,
+      "expected_checks": 11,
+      "checks": [
+        {
+          "name": "test_draft_keeps_authoritative_state_and_restores_final",
+          "passed": true
+        },
+        {
+          "name": "test_cancel_is_exact_and_shared_mesh_holds_are_balanced",
+          "passed": true
+        },
+        {
+          "name": "test_generation_failure_and_deleted_target_cleanup",
+          "passed": true
+        },
+        {
+          "name": "test_world_metric_matches_geometry_generation",
+          "passed": true
+        },
+        {
+          "name": "test_finish_all_finalizes_at_saved_quality",
+          "passed": true
+        },
+        {
+          "name": "test_live_queue_idle_flush_and_real_save_guard",
+          "passed": true
+        },
+        {
+          "name": "test_native_delete_and_duplicate_preview_lifecycle",
+          "passed": true
+        },
+        {
+          "name": "test_edit_mode_finalization_restores_mode_and_selection",
+          "passed": true
+        },
+        {
+          "name": "test_finalize_failure_does_not_leave_other_draft_meshes",
+          "passed": true
+        },
+        {
+          "name": "test_material_only_finalize_preserves_previewed_shape",
+          "passed": true
+        },
+        {
+          "name": "test_source_and_material_jobs_finalize_existing_draft",
+          "passed": true
+        }
+      ],
+      "fresh_json": true,
+      "valid_for_final_production": true
+    },
+    {
+      "runtime_label": "3.6.23",
+      "blender": "3.6.23",
+      "build_hash": "e467db79ca8c",
+      "suite": "test_edit_path",
+      "status": "passed",
+      "passed_checks": 7,
+      "expected_checks": 7,
+      "checks": [
+        {
+          "name": "test_model_operations_and_guardrails",
+          "passed": true
+        },
+        {
+          "name": "test_resnap_uses_real_surface",
+          "passed": true
+        },
+        {
+          "name": "test_drag_cancel_restores_exact_mesh_and_metadata",
+          "passed": true
+        },
+        {
+          "name": "test_insert_extend_delete_undo_confirm",
+          "passed": true
+        },
+        {
+          "name": "test_edited_curve_is_reprojected_to_pipe_surface",
+          "passed": true
+        },
+        {
+          "name": "test_navigation_release_handoff_and_sidebar",
+          "passed": true
+        },
+        {
+          "name": "test_history_cancel_and_invalid_point_transaction",
+          "passed": true
+        }
+      ],
+      "fresh_json": true,
+      "valid_for_final_production": true
+    },
+    {
+      "runtime_label": "3.6.23",
+      "blender": "3.6.23",
+      "build_hash": "e467db79ca8c",
+      "suite": "test_v130_workflow",
+      "status": "passed",
+      "passed_checks": 6,
+      "expected_checks": 6,
+      "checks": [
+        {
+          "name": "sidebar_properties_icons_operators",
+          "passed": true
+        },
+        {
+          "name": "edit_stitch_heat_presets_batch_bake_sources",
+          "passed": true
+        },
+        {
+          "name": "save_reopen_final_quality_persistence",
+          "passed": true
+        },
+        {
+          "name": "heat_failure_atomic_weld_rollback",
+          "passed": true
+        },
+        {
+          "name": "native_save_active_editor_commit",
+          "passed": true
+        },
+        {
+          "name": "native_save_failed_editor_rollback",
+          "passed": true
+        }
+      ],
+      "fresh_json": true,
+      "valid_for_final_production": true
+    },
+    {
+      "runtime_label": "3.6.23",
+      "blender": "3.6.23",
+      "build_hash": "e467db79ca8c",
+      "suite": "test_game_bake",
+      "status": "passed",
+      "passed_checks": 11,
+      "expected_checks": 11,
+      "checks": [
+        {
+          "name": "source_collection_and_safe_paths",
+          "passed": true
+        },
+        {
+          "name": "actual_four_channel_cycles_bake_and_heat_mask",
+          "passed": true
+        },
+        {
+          "name": "original_material_geometry_uv_and_scene_state_preserved",
+          "passed": true
+        },
+        {
+          "name": "heat_feather_returns_to_source_without_black_fringe",
+          "passed": true
+        },
+        {
+          "name": "heat_strength_zero_half_and_weld_occlusion",
+          "passed": true
+        },
+        {
+          "name": "baked_result_and_source_visibility_actions",
+          "passed": true
+        },
+        {
+          "name": "failed_export_rolls_back_files_and_all_temporary_data",
+          "passed": true
+        },
+        {
+          "name": "repeat_export_uses_new_folder_without_overwrite",
+          "passed": true
+        },
+        {
+          "name": "missing_uv_rejection_and_isolated_auto_unwrap",
+          "passed": true
+        },
+        {
+          "name": "prepare_low_detail_target_preserves_source",
+          "passed": true
+        },
+        {
+          "name": "nested_shader_group_isolation_and_cleanup",
+          "passed": true
+        }
+      ],
+      "fresh_json": true,
+      "valid_for_final_production": true
+    },
+    {
+      "runtime_label": "3.6.23",
+      "blender": "3.6.23",
+      "build_hash": "e467db79ca8c",
+      "suite": "test_png_export",
+      "status": "passed",
+      "passed_checks": 6,
+      "expected_checks": 6,
+      "checks": [
+        {
+          "name": "test_known_color_and_data_values",
+          "passed": true
+        },
+        {
+          "name": "test_flat_normal",
+          "passed": true
+        },
+        {
+          "name": "test_top_to_bottom_rows_and_rgb_order",
+          "passed": true
+        },
+        {
+          "name": "test_transfer_endpoints_and_clamping",
+          "passed": true
+        },
+        {
+          "name": "test_nonfinite_values_rejected",
+          "passed": true
+        },
+        {
+          "name": "test_existing_file_is_never_overwritten",
+          "passed": true
+        }
+      ],
+      "fresh_json": true,
+      "valid_for_final_production": true
+    },
+    {
+      "runtime_label": "3.6.23",
+      "blender": "3.6.23",
+      "build_hash": "e467db79ca8c",
+      "suite": "test_interaction",
+      "status": "passed",
+      "passed_checks": 7,
+      "expected_checks": 7,
+      "checks": [
+        {
+          "name": "manual_cancel_exact_mesh_material_linked_duplicates_unapplied_panel_sidebar",
+          "passed": true
+        },
+        {
+          "name": "navigation_two_stage_commit_release_ignored",
+          "passed": true
+        },
+        {
+          "name": "pending_live_edit_restored_after_cancel",
+          "passed": true
+        },
+        {
+          "name": "created_batch_cancel_restores_edit_mode",
+          "passed": true
+        },
+        {
+          "name": "batch_relative_size_roll_preserves_individual_settings",
+          "passed": true
+        },
+        {
+          "name": "creation_cancel_preserves_previous_weld_unapplied_panel",
+          "passed": true
+        },
+        {
+          "name": "global_cleanup_and_deleted_target",
+          "passed": true
+        }
+      ],
+      "fresh_json": true,
+      "valid_for_final_production": true
+    },
+    {
+      "runtime_label": "3.6.23",
+      "blender": "3.6.23",
+      "build_hash": "e467db79ca8c",
+      "suite": "test_draw_navigation",
+      "status": "passed",
+      "passed_checks": 9,
+      "expected_checks": 9,
+      "checks": [
+        {
+          "name": "test_mouse_navigation_preserves_completed_strokes",
+          "status": "passed",
+          "passed": true
+        },
+        {
+          "name": "test_consumed_release_recovers_on_fresh_paint",
+          "status": "passed",
+          "passed": true
+        },
+        {
+          "name": "test_previous_release_resumes_hover_without_paint",
+          "status": "passed",
+          "passed": true
+        },
+        {
+          "name": "test_gestures_and_view_keys_do_not_bridge_paths",
+          "status": "passed",
+          "passed": true
+        },
+        {
+          "name": "test_emulated_numpad_follows_blender_preference",
+          "status": "passed",
+          "passed": true
+        },
+        {
+          "name": "test_updated_region_view_drives_real_surface_rays",
+          "status": "passed",
+          "passed": true
+        },
+        {
+          "name": "test_loop_and_sidebar_remain_safe_after_navigation",
+          "status": "passed",
+          "passed": true
+        },
+        {
+          "name": "test_focus_loss_preserves_strokes_and_clears_gesture",
+          "status": "passed",
+          "passed": true
+        },
+        {
+          "name": "test_post_draw_adjustment_recovers_from_native_navigation",
+          "status": "passed",
+          "passed": true
+        }
+      ],
+      "fresh_json": true,
+      "valid_for_final_production": true
+    },
+    {
+      "runtime_label": "3.6.23",
+      "blender": "3.6.23",
+      "build_hash": "e467db79ca8c",
+      "suite": "test_drawing_workflow",
+      "status": "passed",
+      "passed_checks": 10,
+      "expected_checks": 10,
+      "checks": [
+        {
+          "name": "Selected source, WINDOW coordinate offset, sidebar exclusion and pre-create cancel",
+          "passed": true
+        },
+        {
+          "name": "Fast mouse gap split, source lock, multiple strokes, Backspace/C and navigation",
+          "passed": true
+        },
+        {
+          "name": "Invalid stroke keeps the drawing session and other strokes available for correction",
+          "passed": true
+        },
+        {
+          "name": "Draw creates separate mesh welds with surface normals and persistent source references",
+          "passed": true
+        },
+        {
+          "name": "Refresh projects from immutable reference and Path to Curve preserves the drawn baseline",
+          "passed": true
+        },
+        {
+          "name": "Draw -> Enter -> Size -> Roll -> Commit stays in one interaction",
+          "passed": true
+        },
+        {
+          "name": "Cancelling post-draw size adjustment removes only the new batch",
+          "passed": true
+        },
+        {
+          "name": "Generate auto-adjust, sidebar anchoring, new-batch rollback and preference off",
+          "passed": true
+        },
+        {
+          "name": "Draw source reference and Refresh survive a .blend save/reopen",
+          "passed": true
+        },
+        {
+          "name": "Disabling the add-on cleans up an active drawing session",
+          "passed": true
+        }
+      ],
+      "fresh_json": true,
+      "valid_for_final_production": true
+    },
+    {
+      "runtime_label": "4.2.23",
+      "blender": "4.2.23 LTS",
+      "build_hash": "d0cbe84903e8",
+      "suite": "test_cross_version",
+      "status": "passed",
+      "passed_checks": 7,
+      "expected_checks": 7,
+      "checks": [
+        {
+          "name": "registration_rna",
+          "status": "passed",
+          "passed": true
+        },
+        {
+          "name": "ten_styles_open_closed_and_materials",
+          "status": "passed",
+          "passed": true
+        },
+        {
+          "name": "curve_generate_update_refresh_export_apply_remove",
+          "status": "passed",
+          "passed": true
+        },
+        {
+          "name": "selected_edges_generate_refresh",
+          "status": "passed",
+          "passed": true
+        },
+        {
+          "name": "joint_detect_generate_refresh",
+          "status": "passed",
+          "passed": true
+        },
+        {
+          "name": "surface_draw_reference_refresh_save_reopen",
+          "status": "passed",
+          "passed": true
+        },
+        {
+          "name": "unregister_reregister",
+          "status": "passed",
+          "passed": true
+        }
+      ],
+      "fresh_json": true,
+      "valid_for_final_production": true
+    },
+    {
+      "runtime_label": "4.2.23",
+      "blender": "4.2.23 LTS",
+      "build_hash": "d0cbe84903e8",
+      "suite": "test_graphics_compat",
+      "status": "passed",
+      "passed_checks": 5,
+      "expected_checks": 5,
+      "checks": [
+        {
+          "name": "Native owned materials, Glow toggle/intensity and shared-data isolation",
+          "passed": true
+        },
+        {
+          "name": "Modern/legacy GPU state restored after drawing errors",
+          "passed": true
+        },
+        {
+          "name": "Legacy/current shaders, polyline uniforms and BLF signatures",
+          "passed": true
+        },
+        {
+          "name": "Overlay path immutability, visible error reporting and idempotent cleanup",
+          "passed": true
+        },
+        {
+          "name": "Required native GPU/BLF API names exist on this Blender build",
+          "passed": true
+        }
+      ],
+      "fresh_json": true,
+      "valid_for_final_production": true
+    },
+    {
+      "runtime_label": "4.2.23",
+      "blender": "4.2.23 LTS",
+      "build_hash": "d0cbe84903e8",
+      "suite": "test_titanium_material",
+      "status": "passed",
+      "passed_checks": 5,
+      "expected_checks": 5,
+      "checks": [
+        {
+          "name": "test_enum_preset_and_existing_defaults",
+          "status": "passed",
+          "passed": true
+        },
+        {
+          "name": "test_shader_controls_and_nonemissive_heat",
+          "status": "passed",
+          "passed": true
+        },
+        {
+          "name": "test_six_legacy_finish_graphs",
+          "status": "passed",
+          "passed": true
+        },
+        {
+          "name": "test_owned_and_shared_material_isolation",
+          "status": "passed",
+          "passed": true
+        },
+        {
+          "name": "test_material_updates_and_file_roundtrip",
+          "status": "passed",
+          "passed": true
+        }
+      ],
+      "fresh_json": true,
+      "valid_for_final_production": true
+    },
+    {
+      "runtime_label": "4.2.23",
+      "blender": "4.2.23 LTS",
+      "build_hash": "d0cbe84903e8",
+      "suite": "test_smart_stitch",
+      "status": "passed",
+      "passed_checks": 7,
+      "expected_checks": 7,
+      "checks": [
+        {
+          "name": "test_legacy_geometry",
+          "passed": true
+        },
+        {
+          "name": "test_physical_distance_and_scale",
+          "passed": true
+        },
+        {
+          "name": "test_closed_loop_spacing",
+          "passed": true
+        },
+        {
+          "name": "test_stitches_have_real_gaps_caps_and_scale",
+          "passed": true
+        },
+        {
+          "name": "test_scaled_discrete_stitches_keep_requested_gaps",
+          "passed": true
+        },
+        {
+          "name": "test_closed_stitch_join_and_determinism",
+          "passed": true
+        },
+        {
+          "name": "test_budget_and_invalid_values",
+          "passed": true
+        }
+      ],
+      "fresh_json": true,
+      "valid_for_final_production": true
+    },
+    {
+      "runtime_label": "4.2.23",
+      "blender": "4.2.23 LTS",
+      "build_hash": "d0cbe84903e8",
+      "suite": "test_heat_zone",
+      "status": "passed",
+      "passed_checks": 10,
+      "expected_checks": 10,
+      "checks": [
+        {
+          "name": "projection_preserves_source_and_shared_material",
+          "passed": true
+        },
+        {
+          "name": "closed_pipe_geometry_and_periodic_shader",
+          "passed": true
+        },
+        {
+          "name": "palette_controls_transaction_cleanup",
+          "passed": true
+        },
+        {
+          "name": "duplicate_ownership_and_static_freeze",
+          "passed": true
+        },
+        {
+          "name": "world_width_and_parent_motion",
+          "passed": true
+        },
+        {
+          "name": "trim_and_stitch_gap_projection",
+          "passed": true
+        },
+        {
+          "name": "missing_sources_and_orphan_cleanup",
+          "passed": true
+        },
+        {
+          "name": "two_surface_joint_short_segments_and_gaps",
+          "passed": true
+        },
+        {
+          "name": "runtime_create_rebuild_material_remove",
+          "passed": true
+        },
+        {
+          "name": "small_loop_curvature_preserved_in_draft",
+          "passed": true
+        }
+      ],
+      "fresh_json": true,
+      "valid_for_final_production": true
+    },
+    {
+      "runtime_label": "4.2.23",
+      "blender": "4.2.23 LTS",
+      "build_hash": "d0cbe84903e8",
+      "suite": "test_presets_batch",
+      "status": "passed",
+      "passed_checks": 8,
+      "expected_checks": 8,
+      "checks": [
+        {
+          "name": "test_preset_roundtrip_and_conflicts",
+          "passed": true
+        },
+        {
+          "name": "test_invalid_data_is_rejected_atomically",
+          "passed": true
+        },
+        {
+          "name": "test_batch_groups_relative_and_sources",
+          "passed": true
+        },
+        {
+          "name": "test_atomic_rollback_keeps_shared_mesh_and_material",
+          "passed": true
+        },
+        {
+          "name": "test_saved_preset_applies_to_real_geometry",
+          "passed": true
+        },
+        {
+          "name": "test_native_preset_operators_and_enum_favorites",
+          "passed": true
+        },
+        {
+          "name": "test_rollback_restores_heat_zone_companions",
+          "passed": true
+        },
+        {
+          "name": "test_legacy_fields_are_normalized_in_batch",
+          "passed": true
+        }
+      ],
+      "fresh_json": true,
+      "valid_for_final_production": true
+    },
+    {
+      "runtime_label": "4.2.23",
+      "blender": "4.2.23 LTS",
+      "build_hash": "d0cbe84903e8",
+      "suite": "test_adaptive_preview",
+      "status": "passed",
+      "passed_checks": 11,
+      "expected_checks": 11,
+      "checks": [
+        {
+          "name": "test_draft_keeps_authoritative_state_and_restores_final",
+          "passed": true
+        },
+        {
+          "name": "test_cancel_is_exact_and_shared_mesh_holds_are_balanced",
+          "passed": true
+        },
+        {
+          "name": "test_generation_failure_and_deleted_target_cleanup",
+          "passed": true
+        },
+        {
+          "name": "test_world_metric_matches_geometry_generation",
+          "passed": true
+        },
+        {
+          "name": "test_finish_all_finalizes_at_saved_quality",
+          "passed": true
+        },
+        {
+          "name": "test_live_queue_idle_flush_and_real_save_guard",
+          "passed": true
+        },
+        {
+          "name": "test_native_delete_and_duplicate_preview_lifecycle",
+          "passed": true
+        },
+        {
+          "name": "test_edit_mode_finalization_restores_mode_and_selection",
+          "passed": true
+        },
+        {
+          "name": "test_finalize_failure_does_not_leave_other_draft_meshes",
+          "passed": true
+        },
+        {
+          "name": "test_material_only_finalize_preserves_previewed_shape",
+          "passed": true
+        },
+        {
+          "name": "test_source_and_material_jobs_finalize_existing_draft",
+          "passed": true
+        }
+      ],
+      "fresh_json": true,
+      "valid_for_final_production": true
+    },
+    {
+      "runtime_label": "4.2.23",
+      "blender": "4.2.23 LTS",
+      "build_hash": "d0cbe84903e8",
+      "suite": "test_edit_path",
+      "status": "passed",
+      "passed_checks": 7,
+      "expected_checks": 7,
+      "checks": [
+        {
+          "name": "test_model_operations_and_guardrails",
+          "passed": true
+        },
+        {
+          "name": "test_resnap_uses_real_surface",
+          "passed": true
+        },
+        {
+          "name": "test_drag_cancel_restores_exact_mesh_and_metadata",
+          "passed": true
+        },
+        {
+          "name": "test_insert_extend_delete_undo_confirm",
+          "passed": true
+        },
+        {
+          "name": "test_edited_curve_is_reprojected_to_pipe_surface",
+          "passed": true
+        },
+        {
+          "name": "test_navigation_release_handoff_and_sidebar",
+          "passed": true
+        },
+        {
+          "name": "test_history_cancel_and_invalid_point_transaction",
+          "passed": true
+        }
+      ],
+      "fresh_json": true,
+      "valid_for_final_production": true
+    },
+    {
+      "runtime_label": "4.2.23",
+      "blender": "4.2.23 LTS",
+      "build_hash": "d0cbe84903e8",
+      "suite": "test_v130_workflow",
+      "status": "passed",
+      "passed_checks": 6,
+      "expected_checks": 6,
+      "checks": [
+        {
+          "name": "sidebar_properties_icons_operators",
+          "passed": true
+        },
+        {
+          "name": "edit_stitch_heat_presets_batch_bake_sources",
+          "passed": true
+        },
+        {
+          "name": "save_reopen_final_quality_persistence",
+          "passed": true
+        },
+        {
+          "name": "heat_failure_atomic_weld_rollback",
+          "passed": true
+        },
+        {
+          "name": "native_save_active_editor_commit",
+          "passed": true
+        },
+        {
+          "name": "native_save_failed_editor_rollback",
+          "passed": true
+        }
+      ],
+      "fresh_json": true,
+      "valid_for_final_production": true
+    },
+    {
+      "runtime_label": "4.2.23",
+      "blender": "4.2.23 LTS",
+      "build_hash": "d0cbe84903e8",
+      "suite": "test_game_bake",
+      "status": "passed",
+      "passed_checks": 11,
+      "expected_checks": 11,
+      "checks": [
+        {
+          "name": "source_collection_and_safe_paths",
+          "passed": true
+        },
+        {
+          "name": "actual_four_channel_cycles_bake_and_heat_mask",
+          "passed": true
+        },
+        {
+          "name": "original_material_geometry_uv_and_scene_state_preserved",
+          "passed": true
+        },
+        {
+          "name": "heat_feather_returns_to_source_without_black_fringe",
+          "passed": true
+        },
+        {
+          "name": "heat_strength_zero_half_and_weld_occlusion",
+          "passed": true
+        },
+        {
+          "name": "baked_result_and_source_visibility_actions",
+          "passed": true
+        },
+        {
+          "name": "failed_export_rolls_back_files_and_all_temporary_data",
+          "passed": true
+        },
+        {
+          "name": "repeat_export_uses_new_folder_without_overwrite",
+          "passed": true
+        },
+        {
+          "name": "missing_uv_rejection_and_isolated_auto_unwrap",
+          "passed": true
+        },
+        {
+          "name": "prepare_low_detail_target_preserves_source",
+          "passed": true
+        },
+        {
+          "name": "nested_shader_group_isolation_and_cleanup",
+          "passed": true
+        }
+      ],
+      "fresh_json": true,
+      "valid_for_final_production": true
+    },
+    {
+      "runtime_label": "4.2.23",
+      "blender": "4.2.23 LTS",
+      "build_hash": "d0cbe84903e8",
+      "suite": "test_png_export",
+      "status": "passed",
+      "passed_checks": 6,
+      "expected_checks": 6,
+      "checks": [
+        {
+          "name": "test_known_color_and_data_values",
+          "passed": true
+        },
+        {
+          "name": "test_flat_normal",
+          "passed": true
+        },
+        {
+          "name": "test_top_to_bottom_rows_and_rgb_order",
+          "passed": true
+        },
+        {
+          "name": "test_transfer_endpoints_and_clamping",
+          "passed": true
+        },
+        {
+          "name": "test_nonfinite_values_rejected",
+          "passed": true
+        },
+        {
+          "name": "test_existing_file_is_never_overwritten",
+          "passed": true
+        }
+      ],
+      "fresh_json": true,
+      "valid_for_final_production": true
+    },
+    {
+      "runtime_label": "4.3.2",
+      "blender": "4.3.2",
+      "build_hash": "Unknown",
+      "suite": "test_cross_version",
+      "status": "passed",
+      "passed_checks": 7,
+      "expected_checks": 7,
+      "checks": [
+        {
+          "name": "registration_rna",
+          "status": "passed",
+          "passed": true
+        },
+        {
+          "name": "ten_styles_open_closed_and_materials",
+          "status": "passed",
+          "passed": true
+        },
+        {
+          "name": "curve_generate_update_refresh_export_apply_remove",
+          "status": "passed",
+          "passed": true
+        },
+        {
+          "name": "selected_edges_generate_refresh",
+          "status": "passed",
+          "passed": true
+        },
+        {
+          "name": "joint_detect_generate_refresh",
+          "status": "passed",
+          "passed": true
+        },
+        {
+          "name": "surface_draw_reference_refresh_save_reopen",
+          "status": "passed",
+          "passed": true
+        },
+        {
+          "name": "unregister_reregister",
+          "status": "passed",
+          "passed": true
+        }
+      ],
+      "fresh_json": true,
+      "valid_for_final_production": true
+    },
+    {
+      "runtime_label": "4.3.2",
+      "blender": "4.3.2",
+      "build_hash": "Unknown",
+      "suite": "test_graphics_compat",
+      "status": "passed",
+      "passed_checks": 5,
+      "expected_checks": 5,
+      "checks": [
+        {
+          "name": "Native owned materials, Glow toggle/intensity and shared-data isolation",
+          "passed": true
+        },
+        {
+          "name": "Modern/legacy GPU state restored after drawing errors",
+          "passed": true
+        },
+        {
+          "name": "Legacy/current shaders, polyline uniforms and BLF signatures",
+          "passed": true
+        },
+        {
+          "name": "Overlay path immutability, visible error reporting and idempotent cleanup",
+          "passed": true
+        },
+        {
+          "name": "Required native GPU/BLF API names exist on this Blender build",
+          "passed": true
+        }
+      ],
+      "fresh_json": true,
+      "valid_for_final_production": true
+    },
+    {
+      "runtime_label": "4.3.2",
+      "blender": "4.3.2",
+      "build_hash": "Unknown",
+      "suite": "test_titanium_material",
+      "status": "passed",
+      "passed_checks": 5,
+      "expected_checks": 5,
+      "checks": [
+        {
+          "name": "test_enum_preset_and_existing_defaults",
+          "status": "passed",
+          "passed": true
+        },
+        {
+          "name": "test_shader_controls_and_nonemissive_heat",
+          "status": "passed",
+          "passed": true
+        },
+        {
+          "name": "test_six_legacy_finish_graphs",
+          "status": "passed",
+          "passed": true
+        },
+        {
+          "name": "test_owned_and_shared_material_isolation",
+          "status": "passed",
+          "passed": true
+        },
+        {
+          "name": "test_material_updates_and_file_roundtrip",
+          "status": "passed",
+          "passed": true
+        }
+      ],
+      "fresh_json": true,
+      "valid_for_final_production": true
+    },
+    {
+      "runtime_label": "4.3.2",
+      "blender": "4.3.2",
+      "build_hash": "Unknown",
+      "suite": "test_smart_stitch",
+      "status": "passed",
+      "passed_checks": 7,
+      "expected_checks": 7,
+      "checks": [
+        {
+          "name": "test_legacy_geometry",
+          "passed": true
+        },
+        {
+          "name": "test_physical_distance_and_scale",
+          "passed": true
+        },
+        {
+          "name": "test_closed_loop_spacing",
+          "passed": true
+        },
+        {
+          "name": "test_stitches_have_real_gaps_caps_and_scale",
+          "passed": true
+        },
+        {
+          "name": "test_scaled_discrete_stitches_keep_requested_gaps",
+          "passed": true
+        },
+        {
+          "name": "test_closed_stitch_join_and_determinism",
+          "passed": true
+        },
+        {
+          "name": "test_budget_and_invalid_values",
+          "passed": true
+        }
+      ],
+      "fresh_json": true,
+      "valid_for_final_production": true
+    },
+    {
+      "runtime_label": "4.3.2",
+      "blender": "4.3.2",
+      "build_hash": "Unknown",
+      "suite": "test_heat_zone",
+      "status": "passed",
+      "passed_checks": 10,
+      "expected_checks": 10,
+      "checks": [
+        {
+          "name": "projection_preserves_source_and_shared_material",
+          "passed": true
+        },
+        {
+          "name": "closed_pipe_geometry_and_periodic_shader",
+          "passed": true
+        },
+        {
+          "name": "palette_controls_transaction_cleanup",
+          "passed": true
+        },
+        {
+          "name": "duplicate_ownership_and_static_freeze",
+          "passed": true
+        },
+        {
+          "name": "world_width_and_parent_motion",
+          "passed": true
+        },
+        {
+          "name": "trim_and_stitch_gap_projection",
+          "passed": true
+        },
+        {
+          "name": "missing_sources_and_orphan_cleanup",
+          "passed": true
+        },
+        {
+          "name": "two_surface_joint_short_segments_and_gaps",
+          "passed": true
+        },
+        {
+          "name": "runtime_create_rebuild_material_remove",
+          "passed": true
+        },
+        {
+          "name": "small_loop_curvature_preserved_in_draft",
+          "passed": true
+        }
+      ],
+      "fresh_json": true,
+      "valid_for_final_production": true
+    },
+    {
+      "runtime_label": "4.3.2",
+      "blender": "4.3.2",
+      "build_hash": "Unknown",
+      "suite": "test_presets_batch",
+      "status": "passed",
+      "passed_checks": 8,
+      "expected_checks": 8,
+      "checks": [
+        {
+          "name": "test_preset_roundtrip_and_conflicts",
+          "passed": true
+        },
+        {
+          "name": "test_invalid_data_is_rejected_atomically",
+          "passed": true
+        },
+        {
+          "name": "test_batch_groups_relative_and_sources",
+          "passed": true
+        },
+        {
+          "name": "test_atomic_rollback_keeps_shared_mesh_and_material",
+          "passed": true
+        },
+        {
+          "name": "test_saved_preset_applies_to_real_geometry",
+          "passed": true
+        },
+        {
+          "name": "test_native_preset_operators_and_enum_favorites",
+          "passed": true
+        },
+        {
+          "name": "test_rollback_restores_heat_zone_companions",
+          "passed": true
+        },
+        {
+          "name": "test_legacy_fields_are_normalized_in_batch",
+          "passed": true
+        }
+      ],
+      "fresh_json": true,
+      "valid_for_final_production": true
+    },
+    {
+      "runtime_label": "4.3.2",
+      "blender": "4.3.2",
+      "build_hash": "Unknown",
+      "suite": "test_adaptive_preview",
+      "status": "passed",
+      "passed_checks": 11,
+      "expected_checks": 11,
+      "checks": [
+        {
+          "name": "test_draft_keeps_authoritative_state_and_restores_final",
+          "passed": true
+        },
+        {
+          "name": "test_cancel_is_exact_and_shared_mesh_holds_are_balanced",
+          "passed": true
+        },
+        {
+          "name": "test_generation_failure_and_deleted_target_cleanup",
+          "passed": true
+        },
+        {
+          "name": "test_world_metric_matches_geometry_generation",
+          "passed": true
+        },
+        {
+          "name": "test_finish_all_finalizes_at_saved_quality",
+          "passed": true
+        },
+        {
+          "name": "test_live_queue_idle_flush_and_real_save_guard",
+          "passed": true
+        },
+        {
+          "name": "test_native_delete_and_duplicate_preview_lifecycle",
+          "passed": true
+        },
+        {
+          "name": "test_edit_mode_finalization_restores_mode_and_selection",
+          "passed": true
+        },
+        {
+          "name": "test_finalize_failure_does_not_leave_other_draft_meshes",
+          "passed": true
+        },
+        {
+          "name": "test_material_only_finalize_preserves_previewed_shape",
+          "passed": true
+        },
+        {
+          "name": "test_source_and_material_jobs_finalize_existing_draft",
+          "passed": true
+        }
+      ],
+      "fresh_json": true,
+      "valid_for_final_production": true
+    },
+    {
+      "runtime_label": "4.3.2",
+      "blender": "4.3.2",
+      "build_hash": "Unknown",
+      "suite": "test_edit_path",
+      "status": "passed",
+      "passed_checks": 7,
+      "expected_checks": 7,
+      "checks": [
+        {
+          "name": "test_model_operations_and_guardrails",
+          "passed": true
+        },
+        {
+          "name": "test_resnap_uses_real_surface",
+          "passed": true
+        },
+        {
+          "name": "test_drag_cancel_restores_exact_mesh_and_metadata",
+          "passed": true
+        },
+        {
+          "name": "test_insert_extend_delete_undo_confirm",
+          "passed": true
+        },
+        {
+          "name": "test_edited_curve_is_reprojected_to_pipe_surface",
+          "passed": true
+        },
+        {
+          "name": "test_navigation_release_handoff_and_sidebar",
+          "passed": true
+        },
+        {
+          "name": "test_history_cancel_and_invalid_point_transaction",
+          "passed": true
+        }
+      ],
+      "fresh_json": true,
+      "valid_for_final_production": true
+    },
+    {
+      "runtime_label": "4.3.2",
+      "blender": "4.3.2",
+      "build_hash": "Unknown",
+      "suite": "test_v130_workflow",
+      "status": "passed",
+      "passed_checks": 6,
+      "expected_checks": 6,
+      "checks": [
+        {
+          "name": "sidebar_properties_icons_operators",
+          "passed": true
+        },
+        {
+          "name": "edit_stitch_heat_presets_batch_bake_sources",
+          "passed": true
+        },
+        {
+          "name": "save_reopen_final_quality_persistence",
+          "passed": true
+        },
+        {
+          "name": "heat_failure_atomic_weld_rollback",
+          "passed": true
+        },
+        {
+          "name": "native_save_active_editor_commit",
+          "passed": true
+        },
+        {
+          "name": "native_save_failed_editor_rollback",
+          "passed": true
+        }
+      ],
+      "fresh_json": true,
+      "valid_for_final_production": true
+    },
+    {
+      "runtime_label": "4.3.2",
+      "blender": "4.3.2",
+      "build_hash": "Unknown",
+      "suite": "test_game_bake",
+      "status": "passed",
+      "passed_checks": 11,
+      "expected_checks": 11,
+      "checks": [
+        {
+          "name": "source_collection_and_safe_paths",
+          "passed": true
+        },
+        {
+          "name": "actual_four_channel_cycles_bake_and_heat_mask",
+          "passed": true
+        },
+        {
+          "name": "original_material_geometry_uv_and_scene_state_preserved",
+          "passed": true
+        },
+        {
+          "name": "heat_feather_returns_to_source_without_black_fringe",
+          "passed": true
+        },
+        {
+          "name": "heat_strength_zero_half_and_weld_occlusion",
+          "passed": true
+        },
+        {
+          "name": "baked_result_and_source_visibility_actions",
+          "passed": true
+        },
+        {
+          "name": "failed_export_rolls_back_files_and_all_temporary_data",
+          "passed": true
+        },
+        {
+          "name": "repeat_export_uses_new_folder_without_overwrite",
+          "passed": true
+        },
+        {
+          "name": "missing_uv_rejection_and_isolated_auto_unwrap",
+          "passed": true
+        },
+        {
+          "name": "prepare_low_detail_target_preserves_source",
+          "passed": true
+        },
+        {
+          "name": "nested_shader_group_isolation_and_cleanup",
+          "passed": true
+        }
+      ],
+      "fresh_json": true,
+      "valid_for_final_production": true
+    },
+    {
+      "runtime_label": "4.3.2",
+      "blender": "4.3.2",
+      "build_hash": "Unknown",
+      "suite": "test_png_export",
+      "status": "passed",
+      "passed_checks": 6,
+      "expected_checks": 6,
+      "checks": [
+        {
+          "name": "test_known_color_and_data_values",
+          "passed": true
+        },
+        {
+          "name": "test_flat_normal",
+          "passed": true
+        },
+        {
+          "name": "test_top_to_bottom_rows_and_rgb_order",
+          "passed": true
+        },
+        {
+          "name": "test_transfer_endpoints_and_clamping",
+          "passed": true
+        },
+        {
+          "name": "test_nonfinite_values_rejected",
+          "passed": true
+        },
+        {
+          "name": "test_existing_file_is_never_overwritten",
+          "passed": true
+        }
+      ],
+      "fresh_json": true,
+      "valid_for_final_production": true
+    },
+    {
+      "runtime_label": "4.5.18",
+      "blender": "4.5.18 LTS",
+      "build_hash": "4b433dc91dcc",
+      "suite": "test_cross_version",
+      "status": "passed",
+      "passed_checks": 7,
+      "expected_checks": 7,
+      "checks": [
+        {
+          "name": "registration_rna",
+          "status": "passed",
+          "passed": true
+        },
+        {
+          "name": "ten_styles_open_closed_and_materials",
+          "status": "passed",
+          "passed": true
+        },
+        {
+          "name": "curve_generate_update_refresh_export_apply_remove",
+          "status": "passed",
+          "passed": true
+        },
+        {
+          "name": "selected_edges_generate_refresh",
+          "status": "passed",
+          "passed": true
+        },
+        {
+          "name": "joint_detect_generate_refresh",
+          "status": "passed",
+          "passed": true
+        },
+        {
+          "name": "surface_draw_reference_refresh_save_reopen",
+          "status": "passed",
+          "passed": true
+        },
+        {
+          "name": "unregister_reregister",
+          "status": "passed",
+          "passed": true
+        }
+      ],
+      "fresh_json": true,
+      "valid_for_final_production": true
+    },
+    {
+      "runtime_label": "4.5.18",
+      "blender": "4.5.18 LTS",
+      "build_hash": "4b433dc91dcc",
+      "suite": "test_graphics_compat",
+      "status": "passed",
+      "passed_checks": 5,
+      "expected_checks": 5,
+      "checks": [
+        {
+          "name": "Native owned materials, Glow toggle/intensity and shared-data isolation",
+          "passed": true
+        },
+        {
+          "name": "Modern/legacy GPU state restored after drawing errors",
+          "passed": true
+        },
+        {
+          "name": "Legacy/current shaders, polyline uniforms and BLF signatures",
+          "passed": true
+        },
+        {
+          "name": "Overlay path immutability, visible error reporting and idempotent cleanup",
+          "passed": true
+        },
+        {
+          "name": "Required native GPU/BLF API names exist on this Blender build",
+          "passed": true
+        }
+      ],
+      "fresh_json": true,
+      "valid_for_final_production": true
+    },
+    {
+      "runtime_label": "4.5.18",
+      "blender": "4.5.18 LTS",
+      "build_hash": "4b433dc91dcc",
+      "suite": "test_titanium_material",
+      "status": "passed",
+      "passed_checks": 5,
+      "expected_checks": 5,
+      "checks": [
+        {
+          "name": "test_enum_preset_and_existing_defaults",
+          "status": "passed",
+          "passed": true
+        },
+        {
+          "name": "test_shader_controls_and_nonemissive_heat",
+          "status": "passed",
+          "passed": true
+        },
+        {
+          "name": "test_six_legacy_finish_graphs",
+          "status": "passed",
+          "passed": true
+        },
+        {
+          "name": "test_owned_and_shared_material_isolation",
+          "status": "passed",
+          "passed": true
+        },
+        {
+          "name": "test_material_updates_and_file_roundtrip",
+          "status": "passed",
+          "passed": true
+        }
+      ],
+      "fresh_json": true,
+      "valid_for_final_production": true
+    },
+    {
+      "runtime_label": "4.5.18",
+      "blender": "4.5.18 LTS",
+      "build_hash": "4b433dc91dcc",
+      "suite": "test_smart_stitch",
+      "status": "passed",
+      "passed_checks": 7,
+      "expected_checks": 7,
+      "checks": [
+        {
+          "name": "test_legacy_geometry",
+          "passed": true
+        },
+        {
+          "name": "test_physical_distance_and_scale",
+          "passed": true
+        },
+        {
+          "name": "test_closed_loop_spacing",
+          "passed": true
+        },
+        {
+          "name": "test_stitches_have_real_gaps_caps_and_scale",
+          "passed": true
+        },
+        {
+          "name": "test_scaled_discrete_stitches_keep_requested_gaps",
+          "passed": true
+        },
+        {
+          "name": "test_closed_stitch_join_and_determinism",
+          "passed": true
+        },
+        {
+          "name": "test_budget_and_invalid_values",
+          "passed": true
+        }
+      ],
+      "fresh_json": true,
+      "valid_for_final_production": true
+    },
+    {
+      "runtime_label": "4.5.18",
+      "blender": "4.5.18 LTS",
+      "build_hash": "4b433dc91dcc",
+      "suite": "test_heat_zone",
+      "status": "passed",
+      "passed_checks": 10,
+      "expected_checks": 10,
+      "checks": [
+        {
+          "name": "projection_preserves_source_and_shared_material",
+          "passed": true
+        },
+        {
+          "name": "closed_pipe_geometry_and_periodic_shader",
+          "passed": true
+        },
+        {
+          "name": "palette_controls_transaction_cleanup",
+          "passed": true
+        },
+        {
+          "name": "duplicate_ownership_and_static_freeze",
+          "passed": true
+        },
+        {
+          "name": "world_width_and_parent_motion",
+          "passed": true
+        },
+        {
+          "name": "trim_and_stitch_gap_projection",
+          "passed": true
+        },
+        {
+          "name": "missing_sources_and_orphan_cleanup",
+          "passed": true
+        },
+        {
+          "name": "two_surface_joint_short_segments_and_gaps",
+          "passed": true
+        },
+        {
+          "name": "runtime_create_rebuild_material_remove",
+          "passed": true
+        },
+        {
+          "name": "small_loop_curvature_preserved_in_draft",
+          "passed": true
+        }
+      ],
+      "fresh_json": true,
+      "valid_for_final_production": true
+    },
+    {
+      "runtime_label": "4.5.18",
+      "blender": "4.5.18 LTS",
+      "build_hash": "4b433dc91dcc",
+      "suite": "test_presets_batch",
+      "status": "passed",
+      "passed_checks": 8,
+      "expected_checks": 8,
+      "checks": [
+        {
+          "name": "test_preset_roundtrip_and_conflicts",
+          "passed": true
+        },
+        {
+          "name": "test_invalid_data_is_rejected_atomically",
+          "passed": true
+        },
+        {
+          "name": "test_batch_groups_relative_and_sources",
+          "passed": true
+        },
+        {
+          "name": "test_atomic_rollback_keeps_shared_mesh_and_material",
+          "passed": true
+        },
+        {
+          "name": "test_saved_preset_applies_to_real_geometry",
+          "passed": true
+        },
+        {
+          "name": "test_native_preset_operators_and_enum_favorites",
+          "passed": true
+        },
+        {
+          "name": "test_rollback_restores_heat_zone_companions",
+          "passed": true
+        },
+        {
+          "name": "test_legacy_fields_are_normalized_in_batch",
+          "passed": true
+        }
+      ],
+      "fresh_json": true,
+      "valid_for_final_production": true
+    },
+    {
+      "runtime_label": "4.5.18",
+      "blender": "4.5.18 LTS",
+      "build_hash": "4b433dc91dcc",
+      "suite": "test_adaptive_preview",
+      "status": "passed",
+      "passed_checks": 11,
+      "expected_checks": 11,
+      "checks": [
+        {
+          "name": "test_draft_keeps_authoritative_state_and_restores_final",
+          "passed": true
+        },
+        {
+          "name": "test_cancel_is_exact_and_shared_mesh_holds_are_balanced",
+          "passed": true
+        },
+        {
+          "name": "test_generation_failure_and_deleted_target_cleanup",
+          "passed": true
+        },
+        {
+          "name": "test_world_metric_matches_geometry_generation",
+          "passed": true
+        },
+        {
+          "name": "test_finish_all_finalizes_at_saved_quality",
+          "passed": true
+        },
+        {
+          "name": "test_live_queue_idle_flush_and_real_save_guard",
+          "passed": true
+        },
+        {
+          "name": "test_native_delete_and_duplicate_preview_lifecycle",
+          "passed": true
+        },
+        {
+          "name": "test_edit_mode_finalization_restores_mode_and_selection",
+          "passed": true
+        },
+        {
+          "name": "test_finalize_failure_does_not_leave_other_draft_meshes",
+          "passed": true
+        },
+        {
+          "name": "test_material_only_finalize_preserves_previewed_shape",
+          "passed": true
+        },
+        {
+          "name": "test_source_and_material_jobs_finalize_existing_draft",
+          "passed": true
+        }
+      ],
+      "fresh_json": true,
+      "valid_for_final_production": true
+    },
+    {
+      "runtime_label": "4.5.18",
+      "blender": "4.5.18 LTS",
+      "build_hash": "4b433dc91dcc",
+      "suite": "test_edit_path",
+      "status": "passed",
+      "passed_checks": 7,
+      "expected_checks": 7,
+      "checks": [
+        {
+          "name": "test_model_operations_and_guardrails",
+          "passed": true
+        },
+        {
+          "name": "test_resnap_uses_real_surface",
+          "passed": true
+        },
+        {
+          "name": "test_drag_cancel_restores_exact_mesh_and_metadata",
+          "passed": true
+        },
+        {
+          "name": "test_insert_extend_delete_undo_confirm",
+          "passed": true
+        },
+        {
+          "name": "test_edited_curve_is_reprojected_to_pipe_surface",
+          "passed": true
+        },
+        {
+          "name": "test_navigation_release_handoff_and_sidebar",
+          "passed": true
+        },
+        {
+          "name": "test_history_cancel_and_invalid_point_transaction",
+          "passed": true
+        }
+      ],
+      "fresh_json": true,
+      "valid_for_final_production": true
+    },
+    {
+      "runtime_label": "4.5.18",
+      "blender": "4.5.18 LTS",
+      "build_hash": "4b433dc91dcc",
+      "suite": "test_v130_workflow",
+      "status": "passed",
+      "passed_checks": 6,
+      "expected_checks": 6,
+      "checks": [
+        {
+          "name": "sidebar_properties_icons_operators",
+          "passed": true
+        },
+        {
+          "name": "edit_stitch_heat_presets_batch_bake_sources",
+          "passed": true
+        },
+        {
+          "name": "save_reopen_final_quality_persistence",
+          "passed": true
+        },
+        {
+          "name": "heat_failure_atomic_weld_rollback",
+          "passed": true
+        },
+        {
+          "name": "native_save_active_editor_commit",
+          "passed": true
+        },
+        {
+          "name": "native_save_failed_editor_rollback",
+          "passed": true
+        }
+      ],
+      "fresh_json": true,
+      "valid_for_final_production": true
+    },
+    {
+      "runtime_label": "4.5.18",
+      "blender": "4.5.18 LTS",
+      "build_hash": "4b433dc91dcc",
+      "suite": "test_game_bake",
+      "status": "passed",
+      "passed_checks": 11,
+      "expected_checks": 11,
+      "checks": [
+        {
+          "name": "source_collection_and_safe_paths",
+          "passed": true
+        },
+        {
+          "name": "actual_four_channel_cycles_bake_and_heat_mask",
+          "passed": true
+        },
+        {
+          "name": "original_material_geometry_uv_and_scene_state_preserved",
+          "passed": true
+        },
+        {
+          "name": "heat_feather_returns_to_source_without_black_fringe",
+          "passed": true
+        },
+        {
+          "name": "heat_strength_zero_half_and_weld_occlusion",
+          "passed": true
+        },
+        {
+          "name": "baked_result_and_source_visibility_actions",
+          "passed": true
+        },
+        {
+          "name": "failed_export_rolls_back_files_and_all_temporary_data",
+          "passed": true
+        },
+        {
+          "name": "repeat_export_uses_new_folder_without_overwrite",
+          "passed": true
+        },
+        {
+          "name": "missing_uv_rejection_and_isolated_auto_unwrap",
+          "passed": true
+        },
+        {
+          "name": "prepare_low_detail_target_preserves_source",
+          "passed": true
+        },
+        {
+          "name": "nested_shader_group_isolation_and_cleanup",
+          "passed": true
+        }
+      ],
+      "fresh_json": true,
+      "valid_for_final_production": true
+    },
+    {
+      "runtime_label": "4.5.18",
+      "blender": "4.5.18 LTS",
+      "build_hash": "4b433dc91dcc",
+      "suite": "test_png_export",
+      "status": "passed",
+      "passed_checks": 6,
+      "expected_checks": 6,
+      "checks": [
+        {
+          "name": "test_known_color_and_data_values",
+          "passed": true
+        },
+        {
+          "name": "test_flat_normal",
+          "passed": true
+        },
+        {
+          "name": "test_top_to_bottom_rows_and_rgb_order",
+          "passed": true
+        },
+        {
+          "name": "test_transfer_endpoints_and_clamping",
+          "passed": true
+        },
+        {
+          "name": "test_nonfinite_values_rejected",
+          "passed": true
+        },
+        {
+          "name": "test_existing_file_is_never_overwritten",
+          "passed": true
+        }
+      ],
+      "fresh_json": true,
+      "valid_for_final_production": true
+    },
+    {
+      "runtime_label": "5.3.1",
+      "blender": "5.3.1",
+      "build_hash": "6dba84d904e6",
+      "suite": "test_cross_version",
+      "status": "passed",
+      "passed_checks": 7,
+      "expected_checks": 7,
+      "checks": [
+        {
+          "name": "registration_rna",
+          "status": "passed",
+          "passed": true
+        },
+        {
+          "name": "ten_styles_open_closed_and_materials",
+          "status": "passed",
+          "passed": true
+        },
+        {
+          "name": "curve_generate_update_refresh_export_apply_remove",
+          "status": "passed",
+          "passed": true
+        },
+        {
+          "name": "selected_edges_generate_refresh",
+          "status": "passed",
+          "passed": true
+        },
+        {
+          "name": "joint_detect_generate_refresh",
+          "status": "passed",
+          "passed": true
+        },
+        {
+          "name": "surface_draw_reference_refresh_save_reopen",
+          "status": "passed",
+          "passed": true
+        },
+        {
+          "name": "unregister_reregister",
+          "status": "passed",
+          "passed": true
+        }
+      ],
+      "fresh_json": true,
+      "valid_for_final_production": true
+    },
+    {
+      "runtime_label": "5.3.1",
+      "blender": "5.3.1",
+      "build_hash": "6dba84d904e6",
+      "suite": "test_graphics_compat",
+      "status": "passed",
+      "passed_checks": 5,
+      "expected_checks": 5,
+      "checks": [
+        {
+          "name": "Native owned materials, Glow toggle/intensity and shared-data isolation",
+          "passed": true
+        },
+        {
+          "name": "Modern/legacy GPU state restored after drawing errors",
+          "passed": true
+        },
+        {
+          "name": "Legacy/current shaders, polyline uniforms and BLF signatures",
+          "passed": true
+        },
+        {
+          "name": "Overlay path immutability, visible error reporting and idempotent cleanup",
+          "passed": true
+        },
+        {
+          "name": "Required native GPU/BLF API names exist on this Blender build",
+          "passed": true
+        }
+      ],
+      "fresh_json": true,
+      "valid_for_final_production": true
+    },
+    {
+      "runtime_label": "5.3.1",
+      "blender": "5.3.1",
+      "build_hash": "6dba84d904e6",
+      "suite": "test_titanium_material",
+      "status": "passed",
+      "passed_checks": 5,
+      "expected_checks": 5,
+      "checks": [
+        {
+          "name": "test_enum_preset_and_existing_defaults",
+          "status": "passed",
+          "passed": true
+        },
+        {
+          "name": "test_shader_controls_and_nonemissive_heat",
+          "status": "passed",
+          "passed": true
+        },
+        {
+          "name": "test_six_legacy_finish_graphs",
+          "status": "passed",
+          "passed": true
+        },
+        {
+          "name": "test_owned_and_shared_material_isolation",
+          "status": "passed",
+          "passed": true
+        },
+        {
+          "name": "test_material_updates_and_file_roundtrip",
+          "status": "passed",
+          "passed": true
+        }
+      ],
+      "fresh_json": true,
+      "valid_for_final_production": true
+    },
+    {
+      "runtime_label": "5.3.1",
+      "blender": "5.3.1",
+      "build_hash": "6dba84d904e6",
+      "suite": "test_smart_stitch",
+      "status": "passed",
+      "passed_checks": 7,
+      "expected_checks": 7,
+      "checks": [
+        {
+          "name": "test_legacy_geometry",
+          "passed": true
+        },
+        {
+          "name": "test_physical_distance_and_scale",
+          "passed": true
+        },
+        {
+          "name": "test_closed_loop_spacing",
+          "passed": true
+        },
+        {
+          "name": "test_stitches_have_real_gaps_caps_and_scale",
+          "passed": true
+        },
+        {
+          "name": "test_scaled_discrete_stitches_keep_requested_gaps",
+          "passed": true
+        },
+        {
+          "name": "test_closed_stitch_join_and_determinism",
+          "passed": true
+        },
+        {
+          "name": "test_budget_and_invalid_values",
+          "passed": true
+        }
+      ],
+      "fresh_json": true,
+      "valid_for_final_production": true
+    },
+    {
+      "runtime_label": "5.3.1",
+      "blender": "5.3.1",
+      "build_hash": "6dba84d904e6",
+      "suite": "test_heat_zone",
+      "status": "passed",
+      "passed_checks": 10,
+      "expected_checks": 10,
+      "checks": [
+        {
+          "name": "projection_preserves_source_and_shared_material",
+          "passed": true
+        },
+        {
+          "name": "closed_pipe_geometry_and_periodic_shader",
+          "passed": true
+        },
+        {
+          "name": "palette_controls_transaction_cleanup",
+          "passed": true
+        },
+        {
+          "name": "duplicate_ownership_and_static_freeze",
+          "passed": true
+        },
+        {
+          "name": "world_width_and_parent_motion",
+          "passed": true
+        },
+        {
+          "name": "trim_and_stitch_gap_projection",
+          "passed": true
+        },
+        {
+          "name": "missing_sources_and_orphan_cleanup",
+          "passed": true
+        },
+        {
+          "name": "two_surface_joint_short_segments_and_gaps",
+          "passed": true
+        },
+        {
+          "name": "runtime_create_rebuild_material_remove",
+          "passed": true
+        },
+        {
+          "name": "small_loop_curvature_preserved_in_draft",
+          "passed": true
+        }
+      ],
+      "fresh_json": true,
+      "valid_for_final_production": true
+    },
+    {
+      "runtime_label": "5.3.1",
+      "blender": "5.3.1",
+      "build_hash": "6dba84d904e6",
+      "suite": "test_presets_batch",
+      "status": "passed",
+      "passed_checks": 8,
+      "expected_checks": 8,
+      "checks": [
+        {
+          "name": "test_preset_roundtrip_and_conflicts",
+          "passed": true
+        },
+        {
+          "name": "test_invalid_data_is_rejected_atomically",
+          "passed": true
+        },
+        {
+          "name": "test_batch_groups_relative_and_sources",
+          "passed": true
+        },
+        {
+          "name": "test_atomic_rollback_keeps_shared_mesh_and_material",
+          "passed": true
+        },
+        {
+          "name": "test_saved_preset_applies_to_real_geometry",
+          "passed": true
+        },
+        {
+          "name": "test_native_preset_operators_and_enum_favorites",
+          "passed": true
+        },
+        {
+          "name": "test_rollback_restores_heat_zone_companions",
+          "passed": true
+        },
+        {
+          "name": "test_legacy_fields_are_normalized_in_batch",
+          "passed": true
+        }
+      ],
+      "fresh_json": true,
+      "valid_for_final_production": true
+    },
+    {
+      "runtime_label": "5.3.1",
+      "blender": "5.3.1",
+      "build_hash": "6dba84d904e6",
+      "suite": "test_adaptive_preview",
+      "status": "passed",
+      "passed_checks": 11,
+      "expected_checks": 11,
+      "checks": [
+        {
+          "name": "test_draft_keeps_authoritative_state_and_restores_final",
+          "passed": true
+        },
+        {
+          "name": "test_cancel_is_exact_and_shared_mesh_holds_are_balanced",
+          "passed": true
+        },
+        {
+          "name": "test_generation_failure_and_deleted_target_cleanup",
+          "passed": true
+        },
+        {
+          "name": "test_world_metric_matches_geometry_generation",
+          "passed": true
+        },
+        {
+          "name": "test_finish_all_finalizes_at_saved_quality",
+          "passed": true
+        },
+        {
+          "name": "test_live_queue_idle_flush_and_real_save_guard",
+          "passed": true
+        },
+        {
+          "name": "test_native_delete_and_duplicate_preview_lifecycle",
+          "passed": true
+        },
+        {
+          "name": "test_edit_mode_finalization_restores_mode_and_selection",
+          "passed": true
+        },
+        {
+          "name": "test_finalize_failure_does_not_leave_other_draft_meshes",
+          "passed": true
+        },
+        {
+          "name": "test_material_only_finalize_preserves_previewed_shape",
+          "passed": true
+        },
+        {
+          "name": "test_source_and_material_jobs_finalize_existing_draft",
+          "passed": true
+        }
+      ],
+      "fresh_json": true,
+      "valid_for_final_production": true
+    },
+    {
+      "runtime_label": "5.3.1",
+      "blender": "5.3.1",
+      "build_hash": "6dba84d904e6",
+      "suite": "test_edit_path",
+      "status": "passed",
+      "passed_checks": 7,
+      "expected_checks": 7,
+      "checks": [
+        {
+          "name": "test_model_operations_and_guardrails",
+          "passed": true
+        },
+        {
+          "name": "test_resnap_uses_real_surface",
+          "passed": true
+        },
+        {
+          "name": "test_drag_cancel_restores_exact_mesh_and_metadata",
+          "passed": true
+        },
+        {
+          "name": "test_insert_extend_delete_undo_confirm",
+          "passed": true
+        },
+        {
+          "name": "test_edited_curve_is_reprojected_to_pipe_surface",
+          "passed": true
+        },
+        {
+          "name": "test_navigation_release_handoff_and_sidebar",
+          "passed": true
+        },
+        {
+          "name": "test_history_cancel_and_invalid_point_transaction",
+          "passed": true
+        }
+      ],
+      "fresh_json": true,
+      "valid_for_final_production": true
+    },
+    {
+      "runtime_label": "5.3.1",
+      "blender": "5.3.1",
+      "build_hash": "6dba84d904e6",
+      "suite": "test_v130_workflow",
+      "status": "passed",
+      "passed_checks": 6,
+      "expected_checks": 6,
+      "checks": [
+        {
+          "name": "sidebar_properties_icons_operators",
+          "passed": true
+        },
+        {
+          "name": "edit_stitch_heat_presets_batch_bake_sources",
+          "passed": true
+        },
+        {
+          "name": "save_reopen_final_quality_persistence",
+          "passed": true
+        },
+        {
+          "name": "heat_failure_atomic_weld_rollback",
+          "passed": true
+        },
+        {
+          "name": "native_save_active_editor_commit",
+          "passed": true
+        },
+        {
+          "name": "native_save_failed_editor_rollback",
+          "passed": true
+        }
+      ],
+      "fresh_json": true,
+      "valid_for_final_production": true
+    },
+    {
+      "runtime_label": "5.3.1",
+      "blender": "5.3.1",
+      "build_hash": "6dba84d904e6",
+      "suite": "test_game_bake",
+      "status": "passed",
+      "passed_checks": 11,
+      "expected_checks": 11,
+      "checks": [
+        {
+          "name": "source_collection_and_safe_paths",
+          "passed": true
+        },
+        {
+          "name": "actual_four_channel_cycles_bake_and_heat_mask",
+          "passed": true
+        },
+        {
+          "name": "original_material_geometry_uv_and_scene_state_preserved",
+          "passed": true
+        },
+        {
+          "name": "heat_feather_returns_to_source_without_black_fringe",
+          "passed": true
+        },
+        {
+          "name": "heat_strength_zero_half_and_weld_occlusion",
+          "passed": true
+        },
+        {
+          "name": "baked_result_and_source_visibility_actions",
+          "passed": true
+        },
+        {
+          "name": "failed_export_rolls_back_files_and_all_temporary_data",
+          "passed": true
+        },
+        {
+          "name": "repeat_export_uses_new_folder_without_overwrite",
+          "passed": true
+        },
+        {
+          "name": "missing_uv_rejection_and_isolated_auto_unwrap",
+          "passed": true
+        },
+        {
+          "name": "prepare_low_detail_target_preserves_source",
+          "passed": true
+        },
+        {
+          "name": "nested_shader_group_isolation_and_cleanup",
+          "passed": true
+        }
+      ],
+      "fresh_json": true,
+      "valid_for_final_production": true
+    },
+    {
+      "runtime_label": "5.3.1",
+      "blender": "5.3.1",
+      "build_hash": "6dba84d904e6",
+      "suite": "test_png_export",
+      "status": "passed",
+      "passed_checks": 6,
+      "expected_checks": 6,
+      "checks": [
+        {
+          "name": "test_known_color_and_data_values",
+          "passed": true
+        },
+        {
+          "name": "test_flat_normal",
+          "passed": true
+        },
+        {
+          "name": "test_top_to_bottom_rows_and_rgb_order",
+          "passed": true
+        },
+        {
+          "name": "test_transfer_endpoints_and_clamping",
+          "passed": true
+        },
+        {
+          "name": "test_nonfinite_values_rejected",
+          "passed": true
+        },
+        {
+          "name": "test_existing_file_is_never_overwritten",
+          "passed": true
+        }
+      ],
+      "fresh_json": true,
+      "valid_for_final_production": true
+    },
+    {
+      "runtime_label": "5.3.1",
+      "blender": "5.3.1",
+      "build_hash": "6dba84d904e6",
+      "suite": "test_interaction",
+      "status": "passed",
+      "passed_checks": 7,
+      "expected_checks": 7,
+      "checks": [
+        {
+          "name": "manual_cancel_exact_mesh_material_linked_duplicates_unapplied_panel_sidebar",
+          "passed": true
+        },
+        {
+          "name": "navigation_two_stage_commit_release_ignored",
+          "passed": true
+        },
+        {
+          "name": "pending_live_edit_restored_after_cancel",
+          "passed": true
+        },
+        {
+          "name": "created_batch_cancel_restores_edit_mode",
+          "passed": true
+        },
+        {
+          "name": "batch_relative_size_roll_preserves_individual_settings",
+          "passed": true
+        },
+        {
+          "name": "creation_cancel_preserves_previous_weld_unapplied_panel",
+          "passed": true
+        },
+        {
+          "name": "global_cleanup_and_deleted_target",
+          "passed": true
+        }
+      ],
+      "fresh_json": true,
+      "valid_for_final_production": true
+    },
+    {
+      "runtime_label": "5.3.1",
+      "blender": "5.3.1",
+      "build_hash": "6dba84d904e6",
+      "suite": "test_draw_navigation",
+      "status": "passed",
+      "passed_checks": 9,
+      "expected_checks": 9,
+      "checks": [
+        {
+          "name": "test_mouse_navigation_preserves_completed_strokes",
+          "status": "passed",
+          "passed": true
+        },
+        {
+          "name": "test_consumed_release_recovers_on_fresh_paint",
+          "status": "passed",
+          "passed": true
+        },
+        {
+          "name": "test_previous_release_resumes_hover_without_paint",
+          "status": "passed",
+          "passed": true
+        },
+        {
+          "name": "test_gestures_and_view_keys_do_not_bridge_paths",
+          "status": "passed",
+          "passed": true
+        },
+        {
+          "name": "test_emulated_numpad_follows_blender_preference",
+          "status": "passed",
+          "passed": true
+        },
+        {
+          "name": "test_updated_region_view_drives_real_surface_rays",
+          "status": "passed",
+          "passed": true
+        },
+        {
+          "name": "test_loop_and_sidebar_remain_safe_after_navigation",
+          "status": "passed",
+          "passed": true
+        },
+        {
+          "name": "test_focus_loss_preserves_strokes_and_clears_gesture",
+          "status": "passed",
+          "passed": true
+        },
+        {
+          "name": "test_post_draw_adjustment_recovers_from_native_navigation",
+          "status": "passed",
+          "passed": true
+        }
+      ],
+      "fresh_json": true,
+      "valid_for_final_production": true
+    },
+    {
+      "runtime_label": "5.3.1",
+      "blender": "5.3.1",
+      "build_hash": "6dba84d904e6",
+      "suite": "test_drawing_workflow",
+      "status": "passed",
+      "passed_checks": 10,
+      "expected_checks": 10,
+      "checks": [
+        {
+          "name": "Selected source, WINDOW coordinate offset, sidebar exclusion and pre-create cancel",
+          "passed": true
+        },
+        {
+          "name": "Fast mouse gap split, source lock, multiple strokes, Backspace/C and navigation",
+          "passed": true
+        },
+        {
+          "name": "Invalid stroke keeps the drawing session and other strokes available for correction",
+          "passed": true
+        },
+        {
+          "name": "Draw creates separate mesh welds with surface normals and persistent source references",
+          "passed": true
+        },
+        {
+          "name": "Refresh projects from immutable reference and Path to Curve preserves the drawn baseline",
+          "passed": true
+        },
+        {
+          "name": "Draw -> Enter -> Size -> Roll -> Commit stays in one interaction",
+          "passed": true
+        },
+        {
+          "name": "Cancelling post-draw size adjustment removes only the new batch",
+          "passed": true
+        },
+        {
+          "name": "Generate auto-adjust, sidebar anchoring, new-batch rollback and preference off",
+          "passed": true
+        },
+        {
+          "name": "Draw source reference and Refresh survive a .blend save/reopen",
+          "passed": true
+        },
+        {
+          "name": "Disabling the add-on cleans up an active drawing session",
+          "passed": true
+        }
+      ],
+      "fresh_json": true,
+      "valid_for_final_production": true
+    }
+  ],
+  "installation_totals": {
+    "runs": 6,
+    "passed_checks": 46,
+    "expected_checks": 46,
+    "failed_runs": 0
+  },
+  "installation_runs": [
+    {
+      "kind": "extension",
+      "blender": "4.2.23 LTS",
+      "passed_checks": 9,
+      "expected_checks": 9,
+      "success": true,
+      "isolated_config_and_scripts": true
+    },
+    {
+      "kind": "extension",
+      "blender": "5.3.1",
+      "passed_checks": 9,
+      "expected_checks": 9,
+      "success": true,
+      "isolated_config_and_scripts": true
+    },
+    {
+      "kind": "extension_validator",
+      "blender": "4.3.2",
+      "passed_checks": 1,
+      "expected_checks": 1,
+      "success": true,
+      "isolated_config_and_scripts": true
+    },
+    {
+      "kind": "legacy",
+      "blender": "2.82 (sub 7)",
+      "passed_checks": 9,
+      "expected_checks": 9,
+      "success": true,
+      "isolated_config_and_scripts": true
+    },
+    {
+      "kind": "legacy",
+      "blender": "3.6.23",
+      "passed_checks": 9,
+      "expected_checks": 9,
+      "success": true,
+      "isolated_config_and_scripts": true
+    },
+    {
+      "kind": "legacy",
+      "blender": "5.3.1",
+      "passed_checks": 9,
+      "expected_checks": 9,
+      "success": true,
+      "isolated_config_and_scripts": true
+    }
+  ],
+  "scope": [
+    "Native mesh and capped stitch geometry in world space",
+    "Legacy shape and material comparisons",
+    "Actual surface BVH projection and heat shader geometry",
+    "Controlled modal event sequences and RNA panel contracts",
+    "Save/reopen, output finalization and transactional rollback",
+    "User preset filesystem and selected-weld batch transactions",
+    "Actual Cycles high-to-low bake, source isolation and PNG image values",
+    "Heat mask/opaque-channel linear compositing, edge continuity and partial strength",
+    "Native ZIP installs in isolated user profiles"
   ],
   "limitations": [
-    "Not every Blender patch in the target range was run.",
-    "Windows/macOS and all GPUs were not directly tested.",
-    "Titanium finish colors the weld mesh; it does not replace the pipe/source material.",
-    "The colors are an artistic visual finish, not a physical oxide-temperature simulation."
-  ]
+    "Mouse events are controlled test inputs; physical desktop devices and all OS/GPU combinations are not certified.",
+    "Version coverage is the listed native runtimes, not every historical Blender patch release.",
+    "Normal maps preserve surface shading detail, not raised silhouettes.",
+    "Where Heat Zone helper layers overlap, selected-to-active bake reads the frontmost helper; inspect intersections."
+  ],
+  "supplemental_pixel_io_equivalence": [
+    {
+      "blender": "2.82 (sub 7)",
+      "checks": [
+        "exact_float32_composite_gradient_alpha_clamp_hdr_and_nonsquare_image",
+        "eight_color_and_data_pngs_are_byte_identical",
+        "optimized_1024_native_buffers_and_png_timing"
+      ],
+      "evidence": {
+        "rna_bulk_api": {
+          "foreach_get": false,
+          "foreach_set": false
+        },
+        "composite_floats_compared": 9472,
+        "composite_mismatches": 0,
+        "png_pairs": [
+          {
+            "case": "gradient",
+            "color": false,
+            "bytes": 5889,
+            "sha256": "d0f63137321ab3f4c67ff987a1c9c14272544bbd68eb73b420b83bd3bcffdced"
+          },
+          {
+            "case": "gradient",
+            "color": true,
+            "bytes": 5816,
+            "sha256": "6a3b1a8636f0d2849193c29c2cf852978f7cf5f6e46ce2bf77e9da232762b82a"
+          },
+          {
+            "case": "composited",
+            "color": false,
+            "bytes": 6036,
+            "sha256": "bf33b6f0db1b62962f6f1aac35f7167ebb1d4eb4c06dfe20521fd7a6dd3a9050"
+          },
+          {
+            "case": "composited",
+            "color": true,
+            "bytes": 5879,
+            "sha256": "957782f4666e84dcd4008971f2e3d2eff4e7a810153a13e338ac4d64277b3190"
+          },
+          {
+            "case": "orientation",
+            "color": false,
+            "bytes": 88,
+            "sha256": "31f4b49df21025dbd2d2fb10b457d838dfed9043e60d130be37e406708e7ae83"
+          },
+          {
+            "case": "orientation",
+            "color": true,
+            "bytes": 101,
+            "sha256": "939fec68df40a6120cdf1acd64ecfec497f6daf2a5ef6010753db72c32b2f327"
+          },
+          {
+            "case": "transfer",
+            "color": false,
+            "bytes": 87,
+            "sha256": "5d8b9d7d78dd9bb5898c128a7107b2ebfde2cd7567f3991b1c1149073e43d8f2"
+          },
+          {
+            "case": "transfer",
+            "color": true,
+            "bytes": 100,
+            "sha256": "43277b1c2753580d55e2015fbb18ace1233534ee723074c1274147faaf900da2"
+          }
+        ],
+        "optimized_1024_seconds": {
+          "composite": 3.2871371599994745,
+          "png_data_write_and_reload": 3.1104222019994268
+        }
+      },
+      "production_sha256": "2352b1bde4e10db4c81506a55556e9e21877f2c418d83b0ee97b961a6ba0eef0",
+      "status": "passed"
+    },
+    {
+      "blender": "3.6.23",
+      "checks": [
+        "exact_float32_composite_gradient_alpha_clamp_hdr_and_nonsquare_image",
+        "eight_color_and_data_pngs_are_byte_identical",
+        "optimized_1024_native_buffers_and_png_timing"
+      ],
+      "evidence": {
+        "rna_bulk_api": {
+          "foreach_get": true,
+          "foreach_set": true
+        },
+        "composite_floats_compared": 9472,
+        "composite_mismatches": 0,
+        "png_pairs": [
+          {
+            "case": "gradient",
+            "color": false,
+            "bytes": 5889,
+            "sha256": "d0f63137321ab3f4c67ff987a1c9c14272544bbd68eb73b420b83bd3bcffdced"
+          },
+          {
+            "case": "gradient",
+            "color": true,
+            "bytes": 5816,
+            "sha256": "6a3b1a8636f0d2849193c29c2cf852978f7cf5f6e46ce2bf77e9da232762b82a"
+          },
+          {
+            "case": "composited",
+            "color": false,
+            "bytes": 6036,
+            "sha256": "bf33b6f0db1b62962f6f1aac35f7167ebb1d4eb4c06dfe20521fd7a6dd3a9050"
+          },
+          {
+            "case": "composited",
+            "color": true,
+            "bytes": 5879,
+            "sha256": "957782f4666e84dcd4008971f2e3d2eff4e7a810153a13e338ac4d64277b3190"
+          },
+          {
+            "case": "orientation",
+            "color": false,
+            "bytes": 88,
+            "sha256": "31f4b49df21025dbd2d2fb10b457d838dfed9043e60d130be37e406708e7ae83"
+          },
+          {
+            "case": "orientation",
+            "color": true,
+            "bytes": 101,
+            "sha256": "939fec68df40a6120cdf1acd64ecfec497f6daf2a5ef6010753db72c32b2f327"
+          },
+          {
+            "case": "transfer",
+            "color": false,
+            "bytes": 87,
+            "sha256": "5d8b9d7d78dd9bb5898c128a7107b2ebfde2cd7567f3991b1c1149073e43d8f2"
+          },
+          {
+            "case": "transfer",
+            "color": true,
+            "bytes": 100,
+            "sha256": "43277b1c2753580d55e2015fbb18ace1233534ee723074c1274147faaf900da2"
+          }
+        ],
+        "optimized_1024_seconds": {
+          "composite": 1.1527407339999627,
+          "png_data_write_and_reload": 2.1506556779995663
+        }
+      },
+      "production_sha256": "2352b1bde4e10db4c81506a55556e9e21877f2c418d83b0ee97b961a6ba0eef0",
+      "status": "passed"
+    },
+    {
+      "blender": "5.3.1",
+      "checks": [
+        "exact_float32_composite_gradient_alpha_clamp_hdr_and_nonsquare_image",
+        "eight_color_and_data_pngs_are_byte_identical",
+        "optimized_1024_native_buffers_and_png_timing"
+      ],
+      "evidence": {
+        "rna_bulk_api": {
+          "foreach_get": true,
+          "foreach_set": true
+        },
+        "composite_floats_compared": 9472,
+        "composite_mismatches": 0,
+        "png_pairs": [
+          {
+            "case": "gradient",
+            "color": false,
+            "bytes": 5889,
+            "sha256": "d0f63137321ab3f4c67ff987a1c9c14272544bbd68eb73b420b83bd3bcffdced"
+          },
+          {
+            "case": "gradient",
+            "color": true,
+            "bytes": 5816,
+            "sha256": "6a3b1a8636f0d2849193c29c2cf852978f7cf5f6e46ce2bf77e9da232762b82a"
+          },
+          {
+            "case": "composited",
+            "color": false,
+            "bytes": 6036,
+            "sha256": "bf33b6f0db1b62962f6f1aac35f7167ebb1d4eb4c06dfe20521fd7a6dd3a9050"
+          },
+          {
+            "case": "composited",
+            "color": true,
+            "bytes": 5879,
+            "sha256": "957782f4666e84dcd4008971f2e3d2eff4e7a810153a13e338ac4d64277b3190"
+          },
+          {
+            "case": "orientation",
+            "color": false,
+            "bytes": 88,
+            "sha256": "31f4b49df21025dbd2d2fb10b457d838dfed9043e60d130be37e406708e7ae83"
+          },
+          {
+            "case": "orientation",
+            "color": true,
+            "bytes": 101,
+            "sha256": "939fec68df40a6120cdf1acd64ecfec497f6daf2a5ef6010753db72c32b2f327"
+          },
+          {
+            "case": "transfer",
+            "color": false,
+            "bytes": 87,
+            "sha256": "5d8b9d7d78dd9bb5898c128a7107b2ebfde2cd7567f3991b1c1149073e43d8f2"
+          },
+          {
+            "case": "transfer",
+            "color": true,
+            "bytes": 100,
+            "sha256": "43277b1c2753580d55e2015fbb18ace1233534ee723074c1274147faaf900da2"
+          }
+        ],
+        "optimized_1024_seconds": {
+          "composite": 0.8534284960005607,
+          "png_data_write_and_reload": 0.9774981090004076
+        }
+      },
+      "production_sha256": "2352b1bde4e10db4c81506a55556e9e21877f2c418d83b0ee97b961a6ba0eef0",
+      "status": "passed"
+    }
+  ],
+  "game_bake_example": {
+    "archive_filename": "PadeeL-WeldForge_v1.3.0_Game_Bake_Example.zip",
+    "bytes": 357618,
+    "sha256": "26cd87e84067a9102b1c034838e605772a32051cd65621847d4270c8f110848f",
+    "validation": {
+      "plain_pipe_rgb": {
+        "COLOR": [
+          162,
+          170,
+          177
+        ],
+        "NORMAL": [
+          127,
+          128,
+          255
+        ],
+        "ROUGHNESS": [
+          71,
+          71,
+          71
+        ],
+        "METALNESS": [
+          255,
+          255,
+          255
+        ]
+      },
+      "max_band_color_channel_difference": 137,
+      "normal_band_channel_ranges": [
+        228,
+        237,
+        167
+      ],
+      "roughness_band_range": [
+        47,
+        71
+      ],
+      "stitch_heat_row_samples": 320,
+      "bare_gap_samples": 103,
+      "colored_weld_samples": 202,
+      "heat_feather_max_channel_deviation_from_bare_pipe": {
+        "COLOR": 0,
+        "NORMAL": 1,
+        "ROUGHNESS": 0,
+        "METALNESS": 0
+      },
+      "png_crc_and_headers_valid": true,
+      "correct_color_space_tags": true,
+      "blender": "3.6.23",
+      "resolution": 1024,
+      "samples": 16,
+      "source_vertices": 275901,
+      "output_vertices": 256,
+      "output_triangles": 512,
+      "uv_sets": 1,
+      "model_units": "meters",
+      "outer_diameter_m": 0.13,
+      "inner_diameter_m": 0.118,
+      "length_m": 0.28
+    },
+    "note": "The full native example was baked before the final buffer optimization; byte equivalence of the old and final I/O functions was verified on three runtimes."
+  }
 }

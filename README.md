@@ -2,7 +2,7 @@
 
 **Draw. Weld. Create.**
 
-![Versi](https://img.shields.io/badge/versi-1.2.0-2d9d78)
+![Versi](https://img.shields.io/badge/versi-1.3.0-2d9d78)
 ![Target Blender](https://img.shields.io/badge/Blender-2.82%E2%80%935.3.1-e87d0d?logo=blender&logoColor=white)
 ![Lisensi](https://img.shields.io/badge/lisensi-GPL--3.0--or--later-blue)
 
@@ -29,11 +29,39 @@ Dikembangkan dan dikelola oleh **PadeeL**. Cocok untuk rangka besi, pipa, mesin,
 | **Refresh Source** | Baca ulang sumber atau proyeksikan kembali jalur Draw setelah sumber diedit. |
 | **Hasil terpisah** | Edit las secara mandiri, ekspor jalurnya ke Curve, atau Apply menjadi mesh statis. |
 
-## Baru di versi 1.2.0
+## Baru di versi 1.3.0
+
+![Perbandingan las dengan dan tanpa Heat Zone pada pipa](assets/heat_zone_v1.3.0.png)
+
+Versi ini menambahkan **delapan fitur** untuk mengatur hasil las, memakai ulang pengaturan, dan menyiapkan aset game.
+
+| Fitur baru | Letak di panel | Yang bisa kamu lakukan |
+| --- | --- | --- |
+| **Heat Zone** | **03 Material → Heat Zone on Source** | Sebarkan warna titanium ke permukaan di sekitar sambungan; atur lebar, kekuatan, tepi, variasi, dan empat palet. |
+| **Preset buatan sendiri** | **Preset Library** | Simpan kombinasi bentuk dan material, tandai favorit, lalu impor/ekspor JSON untuk berbagi. |
+| **Smart Density** | **02 Shape → Density → Physical Spacing** | Tentukan jarak antar sisik dalam satuan panjang; panjang jalur menentukan jumlah pengulangannya. |
+| **Edit Path** | **05 Manage Weld → Edit Path** | Geser, tambah, hapus, haluskan, atau lanjutkan titik jalur langsung di viewport. |
+| **Edit banyak weld** | **05 Manage Weld → Edit Selected Welds** | Salin kelompok pengaturan yang dipilih atau ubah ukuran tiap las secara relatif. |
+| **Preview ringan otomatis** | **04 Quality & Finish → Automatic Lightweight Preview** | Gunakan Draft saat mengedit, lalu kembali ke kualitas akhir setelah jeda atau konfirmasi. |
+| **Stitch Weld** | **02 Shape → Stitch Weld** | Buat bagian las memanjang dengan jeda, panjang, variasi, dan ujung yang dapat diatur. |
+| **Bake untuk aset game** | **06 Game Assets / Roblox** | Bake ke mesh tujuan lalu ekspor OBJ, MTL, empat PNG, manifest, dan panduan pemasangan. |
+
+Heat Zone memakai lapisan tipis yang mengikuti mesh sumber. **Titanium Heat Tint** tetap mengatur material badan las, sedangkan **Heat Zone on Source** mengatur warna di sekitarnya. Pada gambar di atas, kedua hasil dibuat dan dirender memakai add-on ini.
+
+Bake berjalan melalui **Cycles CPU**, dengan keluaran BaseColor, Normal OpenGL (+Y), Roughness, dan Metalness. Hasil disimpan sebagai objek terpisah; gunakan **Show Result** dan **Show Sources** untuk membandingkannya. Normal map menambah detail tampilan permukaan, sementara bentuk siluet tetap mengikuti mesh target.
+
+Panduan fitur baru:
+
+- [Heat Zone dan warna permukaan](docs/HEAT_ZONE_ID.md).
+- [Edit Path, Smart Density, dan Stitch Weld](docs/PATH_DENSITY_STITCH_ID.md).
+- [Preset sendiri, edit banyak las, dan preview ringan](docs/PRESETS_BATCH_PREVIEW_ID.md).
+- [Bake dan ekspor untuk aset game / Roblox](docs/GAME_BAKE_ID.md).
+
+## Dari versi 1.2.0: titanium dan navigasi
 
 ![Titanium Heat Tint pada detail las pipa](assets/titanium_v1.2.0.png)
 
-**Titanium Heat Tint** memberi detail las warna emas, ungu, biru, dan cyan seperti pada referensi finishing titanium. Pilih **03 Material → Finish → Titanium Heat Tint**, lalu atur **Band Width**, **Color Variation**, **Heat Tint**, dan **Roughness**. Warna mengikuti mesh las; finishing badan pipa diatur lewat material objek pipanya.
+**Titanium Heat Tint** memberi detail las warna emas, ungu, biru, dan cyan seperti pada referensi finishing titanium. Pilih **03 Material → Finish → Titanium Heat Tint**, lalu atur **Band Width**, **Color Variation**, **Heat Tint**, dan **Roughness**. Pada versi 1.2.0, warna ini mengikuti mesh las dan finishing badan pipa diatur melalui material pipanya. Versi 1.3.0 menambahkan Heat Zone untuk area permukaan di sekitar sambungan.
 
 Saat **Draw Weld** aktif, gunakan **MMB untuk memutar tampilan**, **Shift + MMB untuk menggeser**, serta **roda mouse atau Ctrl + MMB untuk zoom**. Setelah navigasi, drag klik kiri lagi untuk melanjutkan. Stroke yang sudah selesai tetap tersimpan, dan sesi pulih jika operasi navigasi Blender menangani pelepasan tombol lebih dahulu.
 
@@ -60,8 +88,8 @@ Buka **[Releases](https://github.com/padeel888/PadeeL-WeldForge/releases)** dan 
 
 | Blender | Paket instalasi |
 |---|---|
-| **2.82–4.1** | `PadeeL-WeldForge_v1.2.0.zip` — format add-on klasik. |
-| **4.2–5.3.1** | `PadeeL-WeldForge_v1.2.0_Extension.zip` — format Extension. |
+| **2.82–4.1** | `PadeeL-WeldForge_v1.3.0.zip` — format add-on klasik. |
+| **4.2–5.3.1** | `PadeeL-WeldForge_v1.3.0_Extension.zip` — format Extension. |
 
 ZIP **GitHub Source** ditujukan untuk membaca, mengembangkan, atau membangun ulang proyek. Untuk memasang add-on, gunakan salah satu ZIP instalasi di atas. **ZIP instalasi tidak perlu diekstrak.**
 
@@ -119,10 +147,12 @@ Panduan lebih rinci tersedia di [PANDUAN_ID.md](padeel_weldforge/PANDUAN_ID.md).
 
 ## Hal yang perlu diketahui
 
-- **Update** mengubah bentuk las pada jalur yang tersimpan. **Refresh Source** membaca ulang bentuk sumber.
+- **Update** mengubah bentuk las pada jalur yang tersimpan. **Refresh Source** membaca ulang sumber atau memproyeksikan kembali jalur yang sudah diedit.
 - Perubahan sumber yang jauh dari jalur Draw semula dapat memerlukan goresan baru.
 - Jika lebar las terlalu besar untuk tikungan yang sempit, mesh las bisa saling menembus. Kurangi Width/Height atau rapikan jalurnya.
-- **Apply as Static Mesh** membekukan hasil prosedural; objek sumber tetap terpisah.
+- **Apply as Static Mesh** membekukan hasil prosedural beserta Heat Zone yang terlihat; objek sumber tetap terpisah.
+- Heat Zone memerlukan mesh sumber yang masih terhubung. Untuk weld yang hanya berasal dari Curve, tentukan jalur pada mesh dengan Draw Weld jika ingin memakai efek ini.
+- UV target bake perlu berada di tile 0–1. Generate Missing UV membuat UV bila belum ada; UV yang sudah bertumpuk perlu dirapikan sendiri.
 - Tampilan material dapat berbeda mengikuti renderer, pencahayaan, dan color management Blender. Gunakan Material Preview atau Rendered untuk memeriksa material.
 
 ## Untuk pengembang
@@ -141,16 +171,16 @@ Perintah tersebut membuat ZIP add-on klasik, ZIP Extension, dan ZIP source. Jala
 blender --background --factory-startup --threads 3 --python-exit-code 1 --python tests/test_cross_version.py
 ```
 
-Petunjuk upload repository dan Releases ada di [panduan publikasi](docs/PUBLISHING_ID.md). Riwayat perubahan tersedia di [CHANGELOG.md](CHANGELOG.md).
+Petunjuk upload repository dan Releases ada di [panduan publikasi](docs/PUBLISHING_ID.md). Baca juga [catatan rilis 1.3.0](docs/RELEASE_NOTES_v1.3.0.md), [laporan kompatibilitas](docs/COMPATIBILITY_ID.md), dan [CHANGELOG.md](CHANGELOG.md).
 
 ## Rencana pengembangan
 
-Beberapa ide dari roadmap proyek untuk pengembangan berikutnya:
+Beberapa rencana awal sudah masuk versi 1.3.0. Berikut statusnya dan arah pengembangan berikutnya:
 
 - [ ] Tambahan gaya las.
-- [ ] Preset las buatan pengguna.
-- [ ] Impor dan ekspor preset.
-- [ ] Peningkatan performa untuk mesh kompleks.
+- [x] Preset las buatan pengguna dengan favorit.
+- [x] Impor dan ekspor preset JSON.
+- [x] Preview ringan otomatis saat mengedit.
 - [ ] Peningkatan deteksi sambungan otomatis.
 - [ ] Penyempurnaan tampilan panel dan alur penggunaan.
 - [ ] Dokumentasi lanjutan dan video tutorial.
@@ -176,5 +206,5 @@ Punya ide fitur, ingin bertanya, atau sekadar berbagi hasil? Hubungi PadeeL atau
 
 Proyek ini melanjutkan kode PRO WELD STUDIO yang diberikan sebagai dasar pengembangan. Catatan atribusi dari sumber tersebut disimpan dalam [CREDITS.md](CREDITS.md), bersama penjelasan perubahan proyek.
 
-Didistribusikan dengan **GPL-3.0-or-later**. Teks lengkap ada di [LICENSE](LICENSE). Versi 1.2.0 meneruskan dua model baru dari 1.1.0 dengan finish titanium dan perbaikan navigasi. Riwayat awal proyek tetap dicatat dalam CREDITS.md.
+Didistribusikan dengan **GPL-3.0-or-later**. Teks lengkap ada di [LICENSE](LICENSE). Versi 1.3.0 meneruskan model dan finish sebelumnya dengan delapan fitur baru untuk pengeditan, preset, Heat Zone, dan aset game. Riwayat awal proyek tetap dicatat dalam CREDITS.md.
 

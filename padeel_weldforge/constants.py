@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 """Shared presets and serialized property names; no Blender state."""
 
-VERSION = (1, 2, 0)
+VERSION = (1, 3, 0)
 SCHEMA_VERSION = 2
 COLLECTION_NAME = "PRO_WELD_STUDIO"
 
@@ -47,9 +47,13 @@ SETTING_KEYS = (
     "heat_tint", "bump_strength", "use_emission", "emission_color",
     "emission_strength", "seam_samples", "joint_threshold", "path_smoothing",
     "seam_selection", "auto_parent", "titanium_band_width", "titanium_variation",
+    "density_mode", "ripple_distance", "density_fit_loop",
+    "stitch_enabled", "stitch_length", "stitch_gap", "stitch_offset", "stitch_variation", "stitch_taper",
+    "heat_zone_enabled", "heat_zone_width", "heat_zone_strength", "heat_zone_softness", "heat_zone_variation", "heat_zone_palette",
 )
 
-MATERIAL_KEYS = frozenset(("material_preset", "weld_color", "metallic", "roughness", "heat_tint", "bump_strength", "use_emission", "emission_color", "emission_strength", "titanium_band_width", "titanium_variation"))
+HEAT_ZONE_KEYS = frozenset(("heat_zone_enabled", "heat_zone_width", "heat_zone_strength", "heat_zone_softness", "heat_zone_variation", "heat_zone_palette"))
+MATERIAL_KEYS = frozenset(("material_preset", "weld_color", "metallic", "roughness", "heat_tint", "bump_strength", "use_emission", "emission_color", "emission_strength", "titanium_band_width", "titanium_variation")) | HEAT_ZONE_KEYS
 SOURCE_KEYS = frozenset(("source_mode", "joint_threshold", "path_smoothing", "seam_selection", "auto_parent"))
 
 STYLE_DEFAULTS = {

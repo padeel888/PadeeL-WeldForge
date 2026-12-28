@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
-"""PadeeL-WeldForge 1.2.0 — procedural welds for Blender 2.82 and newer.
+"""PadeeL-WeldForge 1.3.0 — procedural welds for Blender 2.82 and newer.
 
 Based on the user-provided PRO WELD STUDIO 1.0 by Antigravity / Pro Weld Studio.
 This package is distributed under GPL-3.0-or-later.
@@ -8,7 +8,7 @@ This package is distributed under GPL-3.0-or-later.
 bl_info = {
     "name": "PadeeL-WeldForge",
     "author": "PadeeL",
-    "version": (1, 2, 0),
+    "version": (1, 3, 0),
     "blender": (2, 82, 0),
     "location": "View3D > Sidebar (N) > PadeeL-WeldForge",
     "description": "Draw welds on mesh surfaces, generate joints, and adjust size and roll directly in the viewport",
@@ -17,7 +17,7 @@ bl_info = {
 
 import bpy
 from bpy.props import PointerProperty
-from . import previews, properties, operators, ui, runtime
+from . import previews, properties, operators, ui, runtime, edit_path, user_presets, batch_edit, game_bake
 
 _REGISTERED = []
 _PROPERTIES = []
@@ -29,7 +29,7 @@ def register():
     previews.register()
     try:
         properties.configure_style_property(previews.style_items())
-        for cls in properties.CLASSES + operators.CLASSES + ui.CLASSES:
+        for cls in properties.CLASSES + operators.CLASSES + edit_path.CLASSES + user_presets.CLASSES + batch_edit.CLASSES + game_bake.CLASSES + ui.CLASSES:
             bpy.utils.register_class(cls)
             _REGISTERED.append(cls)
         bpy.types.Scene.pws_props = PointerProperty(type=properties.PWS2_Properties)
@@ -57,3 +57,4 @@ def unregister():
             pass
     _REGISTERED.clear()
     previews.unregister()
+    user_presets.clear_cache()

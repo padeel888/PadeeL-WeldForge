@@ -1,5 +1,22 @@
 # Changelog
 
+## PadeeL-WeldForge 1.3.0 — 2026-12-29
+
+- Heat Zone pada permukaan sumber, dengan lebar, kekuatan, tepi lembut, variasi, dan empat palet; mengikuti trim dan jeda Stitch Weld.
+- Pustaka preset pribadi dengan nama, favorit, thumbnail gaya, impor/ekspor JSON, serta validasi dan penyimpanan atomik.
+- Smart Density memakai jarak pola dalam world units, termasuk skala objek; penyesuaian loop tersedia melalui Fit Closed Loop.
+- Editor titik Edit Path langsung di viewport, dengan insert, delete, smooth, extend, reprojection, navigasi, serta undo dalam sesi dan pemulihan saat cancel.
+- Edit Selected Welds menyalin kelompok pengaturan atau mengubah ukuran secara relatif; kegagalan batch memulihkan semua sasaran.
+- Automatic Lightweight Preview menggunakan Draft saat mengedit dan menyelesaikan kualitas akhir setelah jeda, konfirmasi, save, atau render.
+- Stitch Weld membuat segmen tertutup dengan panjang las, jeda, offset awal, variasi, dan taper ujung yang dapat diatur.
+- Bake menggunakan Cycles CPU ke target terpisah; ekspor OBJ/MTL, BaseColor sRGB, Normal OpenGL (+Y), Roughness, Metalness, manifest, dan panduan Roblox.
+- Mask Heat Zone dicampur dengan permukaan dasar sebelum PNG ditulis; feather dan strength parsial tetap memperlihatkan warna sumber tanpa tepi hitam.
+- Transfer piksel memakai buffer float32 sekaligus untuk mempercepat komposisi dan ekspor tekstur beresolusi besar.
+- Persiapan target dengan pengurangan geometri opsional; UV dibuat bila belum ada. Ekspor memakai folder baru dan membersihkan salinan sementara saat gagal.
+- Show Result / Show Sources untuk membandingkan hasil bake dengan sumber detail.
+- Panel, empat panduan baru, catatan rilis, preview Heat Zone, dan pengujian lintas versi diperbarui. Hasil dan batas validasi dicatat di docs/COMPATIBILITY_ID.md.
+- Identitas PadeeL, metadata lama pws_*, atribusi sumber awal, dan GPL-3.0-or-later dipertahankan.
+
 ## PadeeL-WeldForge 1.2.0 — 2026-12-29
 
 - Finish Titanium Heat Tint, dengan warna emas/ungu/biru/cyan dan detail brush prosedural.

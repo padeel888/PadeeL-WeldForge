@@ -58,12 +58,12 @@ def main():
     if extension:
         import tomllib
         manifest = tomllib.loads((installed.parent / "blender_manifest.toml").read_text(encoding="utf8"))
-        assert manifest["version"] == "1.2.0"
+        assert manifest["version"] == "1.3.0"
         assert manifest["maintainer"] == "PadeeL"
         assert manifest["blender_version_min"] == "4.2.0"
         assert "bl_info" not in vars(module)
     else:
-        assert module.bl_info["version"] == (1, 2, 0)
+        assert module.bl_info["version"] == (1, 3, 0)
         assert module.bl_info["author"] == "PadeeL"
         assert module.bl_info["blender"] == (2, 82, 0)
     assert hasattr(bpy.types.Scene, "pws_props")
@@ -111,6 +111,34 @@ def main():
             assert hasattr(props, "titanium_band_width") and hasattr(props, "titanium_variation")
             assert weld.data.materials[0]["pws_material_preset"] == "TITANIUM_HEAT"
 
+    for operator in ("edit_path", "preset_save", "preset_load", "batch_edit", "prepare_bake_target", "bake_game_asset"):
+        assert getattr(bpy.ops.pws, operator).get_rna_type()
+    for field in ("density_mode", "ripple_distance", "stitch_enabled", "heat_zone_enabled", "preview_enabled", "preset_choice", "bake_target"):
+        assert hasattr(props, field), field
+    if extension:
+        assert "files" in manifest.get("permissions", {})
+    with module.runtime.suspend_updates():
+        props.density_mode = "DISTANCE"
+        props.ripple_distance = .03
+        props.stitch_enabled = True
+        props.stitch_length = .10
+        props.stitch_gap = .04
+        props.preset_name = "Installed package test"
+    assert bpy.ops.pws.update_weld() == {"FINISHED"}
+    assert module.runtime.read_settings(weld)["stitch_enabled"]
+    assert bpy.ops.pws.preset_save() == {"FINISHED"}
+    with module.runtime.suspend_updates():
+        props.width *= 1.2
+    assert bpy.ops.pws.preset_load() == {"FINISHED"}
+    assert module.runtime.read_settings(weld)["density_mode"] == "DISTANCE"
+    preview = importlib.import_module(module_name + ".adaptive_preview")
+    values = module.runtime.read_settings(weld)
+    values["width"] *= 1.1
+    preview.update(weld, values, bpy.context.scene, force=True)
+    assert preview.is_preview(weld)
+    module.runtime._finalize_before_output()
+    assert not preview.is_preview(weld) and not weld.get("pws_preview")
+
     addon_utils.disable(module_name, default_set=True)
     assert not hasattr(bpy.types.Scene, "pws_props")
     if extension:
@@ -141,14 +169,14 @@ def main():
         "archive": archive.name,
         "installed_module": str(installed),
         "package_type": "extension" if extension else "legacy",
-        "tests": ["native_zip_install", "enable", "metadata_and_new_thumbnails", "generate_legacy_styles_and_titanium", "disable", "remove"],
+        "tests": ["native_zip_install", "enable", "metadata_and_new_thumbnails", "generate_legacy_styles_and_titanium", "new_feature_registration", "saved_preset_roundtrip", "physical_stitch_and_preview_finalize", "disable", "remove"],
         "status": "passed",
     }
     kind = "extension_" if extension else "legacy_"
     output = ROOT / "logs" / ("matrix_install_" + kind + bpy.app.version_string.replace(" ", "_") + ".json")
     output.parent.mkdir(parents=True, exist_ok=True)
     output.write_text(json.dumps(record, indent=2), encoding="utf8")
-    print("ZIP_INSTALL_RESULT", kind, bpy.app.version_string, "6 checks passed", flush=True)
+    print("ZIP_INSTALL_RESULT", kind, bpy.app.version_string, "9 checks passed", flush=True)
 
 
 if __name__ == "__main__":

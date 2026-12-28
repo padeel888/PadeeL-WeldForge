@@ -268,6 +268,26 @@ def cancel_all(context=None):
     _REGION_EXCLUSIONS.clear()
 
 
+def finalize_all():
+    """Accept the visible adjustment before an external save or render."""
+    errors = []
+    for session in tuple(_SESSIONS):
+        if session.closed:
+            continue
+        try:
+            session._build(force=True)
+            session._write_panel(session._records[0]["current"])
+            session.props.active_weld = session.targets[0]
+            runtime._loaded_token = runtime.loaded_token_for(session.targets[0], session.props)
+            session._pending.clear()
+            session._result = {"FINISHED"}
+            session.close(session.context)
+        except Exception as exc:
+            errors.append(str(exc))
+            session.cancel(session.context)
+    return errors
+
+
 class AdjustSession:
     """A size-then-roll modal transaction over one weld or a new weld batch."""
     def __init__(self, context, event, targets, created=False, selection=None, panel_start=None):
@@ -322,6 +342,8 @@ class AdjustSession:
         current_panel = runtime.settings_from_props(self.props)
         try:
             for index, obj in enumerate(unique):
+                from . import adaptive_preview
+                adaptive_preview.discard(obj)
                 token = runtime.token_for(obj)
                 job = runtime._pending.pop(token, None)
                 if job is not None:
@@ -423,16 +445,26 @@ class AdjustSession:
         self._dirty = True
 
     def _build(self, force=False):
-        if not self._dirty or (not force and time.monotonic() - self._last_build < 0.08):
+        from . import adaptive_preview
+        if not self._dirty:
+            if force:
+                for record in self._records:
+                    adaptive_preview.finish(record["object"])
             return
+        if not force and time.monotonic() - self._last_build < 0.08:
+            return
+        all_built = True
         for record in self._records:
             obj = record["object"]
             if not _exists(obj):
                 raise ValueError("A weld was removed during adjustment.")
             runtime.cancel_pending(obj)
-            runtime.rebuild_weld(obj, record["current"])
+            if self.props.preview_enabled and not force:
+                all_built = adaptive_preview.update(obj, record["current"], scene=self.scene) and all_built
+            else:
+                runtime.rebuild_weld(obj, record["current"])
         self._last_build = time.monotonic()
-        self._dirty = False
+        self._dirty = not all_built
 
     def _reset_anchor(self):
         self._anchor = None
@@ -522,6 +554,8 @@ class AdjustSession:
                 obj = record["object"]
                 if not _exists(obj):
                     continue
+                from . import adaptive_preview, heat_zone
+                adaptive_preview.discard(obj)
                 runtime.cancel_pending(obj)
                 if self.created:
                     runtime.remove_weld(obj)
@@ -540,6 +574,7 @@ class AdjustSession:
                 for key, value in record["metadata"].items():
                     obj[key] = value
                 _restore_modifiers(obj, record["modifiers"])
+                heat_zone.sync_heat_zone(obj, runtime.normalize_settings(runtime.read_settings(obj)), context=context)
             try:
                 self.selection.restore(context)
             except (ReferenceError, RuntimeError, AttributeError):

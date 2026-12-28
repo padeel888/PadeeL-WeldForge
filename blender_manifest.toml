@@ -1,7 +1,7 @@
 schema_version = "1.0.0"
 
 id = "padeel_weldforge"
-version = "1.2.0"
+version = "1.3.0"
 name = "PadeeL-WeldForge"
 tagline = "Draw procedural welds on mesh surfaces"
 maintainer = "PadeeL"
@@ -15,4 +15,6 @@ blender_version_min = "4.2.0"
 license = ["SPDX:GPL-3.0-or-later"]
 
 # Original-project attribution and modification history are in CREDITS.md.
-# This package needs no network, clipboard, or external-file permissions.
+# Local preset and texture export; no network or clipboard access.
+[permissions]
+files = "Save, import and export weld presets, meshes and baked textures"

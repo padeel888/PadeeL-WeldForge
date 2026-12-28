@@ -1,4 +1,4 @@
-# PadeeL-WeldForge 1.2.0
+# PadeeL-WeldForge 1.3.0
 
 Add-on pembuat detail las prosedural oleh **PadeeL**, dengan target **Blender 2.82–5.3.1**. Gambar jalur langsung di permukaan mesh memakai **Draw Weld**, atau gunakan dua mesh, Curve, dan Selected Edges. **Auto Adjust** membantu mengatur ukuran serta roll setelah membuat hasil.
 
@@ -6,8 +6,8 @@ Add-on pembuat detail las prosedural oleh **PadeeL**, dengan target **Blender 2.
 
 | Versi Blender | File yang digunakan |
 |---|---|
-| 2.82–4.1 | `PadeeL-WeldForge_v1.2.0.zip` |
-| 4.2–5.3.1 | `PadeeL-WeldForge_v1.2.0_Extension.zip` |
+| 2.82–4.1 | `PadeeL-WeldForge_v1.3.0.zip` |
+| 4.2–5.3.1 | `PadeeL-WeldForge_v1.3.0_Extension.zip` |
 
 **Blender 2.82–4.1:** buka **Edit → Preferences → Add-ons → Install…**, pilih ZIP klasik, lalu aktifkan **PadeeL-WeldForge**.
 
@@ -15,9 +15,31 @@ Add-on pembuat detail las prosedural oleh **PadeeL**, dengan target **Blender 2.
 
 ZIP instalasi tidak perlu diekstrak. ZIP **GitHub Source** digunakan untuk pengembangan dan upload source repository.
 
-Kembali ke 3D Viewport, tekan **N**, lalu buka tab **PadeeL-WeldForge**. Versi add-on yang ditampilkan adalah **1.2.0**, dengan pengembang/maintainer **PadeeL**.
+Kembali ke 3D Viewport, tekan **N**, lalu buka tab **PadeeL-WeldForge**. Versi add-on yang ditampilkan adalah **1.3.0**, dengan pengembang/maintainer **PadeeL**.
 
 Jika mengganti instalasi sebelumnya, nonaktifkan versi lama dahulu, termasuk PRO WELD STUDIO jika masih aktif. Setelah memasang paket baru, restart Blender agar modul dimuat ulang. Aktifkan satu instalasi saja: format klasik dan Extension menggunakan operator serta properti yang sama.
+
+## Delapan fitur baru di 1.3.0
+
+| Fitur | Mulai dari sini |
+| --- | --- |
+| Heat Zone | **03 Material → Heat Zone on Source**. Aktifkan lalu atur Total Width, Strength, Soft Edges, Variation, dan Palette. |
+| Preset pribadi | **Preset Library**. Isi Name, pilih Save New, lalu gunakan Load, favorit, Import JSON, atau Export JSON. |
+| Smart Density | **02 Shape → Density → Physical Spacing**. Atur Ripple Distance; gunakan Fit Closed Loop bila ingin pertemuan loop rapi. |
+| Editor jalur | **05 Manage Weld → Edit Path**. Geser titik dengan drag; Ctrl+klik menambah titik; Enter menyimpan dan Esc membatalkan. |
+| Edit banyak las | **05 Manage Weld → Edit Selected Welds**. Pilih Copy Active Settings atau Relative Size, lalu Apply to Selected Welds. |
+| Preview otomatis | **04 Quality & Finish → Automatic Lightweight Preview**. Final Detail Delay mengatur jeda untuk mengembalikan detail akhir. |
+| Stitch Weld | **02 Shape → Stitch Weld**. Atur Weld Length, Gap Length, Start Offset, Variation, dan End Taper. |
+| Aset game / Roblox | **06 Game Assets / Roblox**. Prepare Target from Source, pilih pengaturan tekstur, lalu Bake + Export OBJ / PNG. |
+
+Empat panduan khusus disertakan di folder `docs/` pada paket:
+
+- `HEAT_ZONE_ID.md` menjelaskan lapisan warna yang mengikuti permukaan sumber, palet, dan pengaruh Stitch Weld.
+- `PATH_DENSITY_STITCH_ID.md` memuat seluruh kontrol Edit Path, satuan jarak pola, dan pembagian segmen las.
+- `PRESETS_BATCH_PREVIEW_ID.md` menjelaskan penyimpanan/pemindahan preset, edit banyak las, dan kualitas preview.
+- `GAME_BAKE_ID.md` memuat persiapan target, UV, keluaran OBJ/MTL/PNG, dan pemasangan tekstur di Roblox.
+
+Untuk mencoba satu alur lengkap: buat las, rapikan lewat Edit Path, tentukan jarak pola, atur finish dan Heat Zone, lalu simpan pengaturannya sebagai preset. Setelah bentuknya sesuai, gunakan panel Game Assets / Roblox untuk membuat hasil bake yang terpisah.
 
 ## Mulai cepat
 
@@ -91,12 +113,17 @@ Pada Source, pilih **All Seams** untuk membuat setiap jalur yang terdeteksi, ata
 | Update / Adjust | Menerapkan nilai panel / mengatur ukuran dan roll hasil terpilih dengan mouse. |
 | 01 Source | Mode sumber, pilihan jumlah sambungan, toleransi joint, dan Refresh Source. |
 | Draw Settings | Target mesh, kerapatan sampel pointer, smoothing stroke, dan loop. |
-| 02 Shape | Lebar, tinggi, panjang, pola, posisi, dan orientasi. |
+| Preset Library | Pustaka preset pribadi, favorit, serta impor/ekspor JSON. |
+| 02 Shape | Lebar, tinggi, panjang, Fixed Count / Physical Spacing, posisi, dan orientasi. |
+| Stitch Weld | Panjang segmen las, jeda, offset, variasi, dan taper. |
 | Pattern & Ends | Variasi, seed, dan taper ujung. |
-| 03 Material | Tujuh preset logam, warna, roughness, heat tint, detail mikro, serta glow. |
-| 04 Quality & Finish | Draft/Balanced/High, jumlah segmen, subdivision, dan bevel. |
+| 03 Material | Tujuh finish logam, warna, roughness, heat tint, detail mikro, serta glow. |
+| Heat Zone on Source | Warna di permukaan sekitar jalur las, dengan empat palet dan transisi lembut. |
+| 04 Quality & Finish | Draft/Balanced/High, jumlah segmen, subdivision, bevel, dan preview ringan otomatis. |
 | Advanced | Sampling, smoothing sumber, parenting hasil baru, dan auto-load. |
-| 05 Manage Weld | Load Settings, Path to Curve, Apply, Remove, dan reset default. |
+| 05 Manage Weld | Load Settings, Edit Path, Path to Curve, Apply, Remove, dan reset default. |
+| Edit Selected Welds | Salin kelompok pengaturan atau ubah ukuran relatif pada beberapa las. |
+| 06 Game Assets / Roblox | Persiapan target, bake, ekspor, serta Show Result / Show Sources. |
 
 ## Pengaturan langsung di viewport
 
@@ -124,7 +151,7 @@ Pindahkan pointer dari sidebar ke area model sebelum mulai mengubah ukuran. MMB 
 - **Parent New Welds** berlaku saat membuat hasil baru. Hasil yang diparent mengikuti transform source pertama; gerakan relatif source kedua memerlukan Refresh Source.
 - **Select Sources** memilih kembali objek sumber. **Path to Curve** membuat guide dari jalur penuh untuk pengeditan manual.
 - Material dimiliki tiap hasil las. Mengubah satu hasil tidak mengubah material las lain atau material source.
-- **Apply as Static Mesh** membake modifier yang terlihat dalam evaluasi viewport dan melepas kontrol prosedural. Hasil tetap mesh terpisah; tidak menggabungkan objek sumber secara Boolean. Gunakan Undo bila ingin kembali.
+- **Apply as Static Mesh** membake modifier yang terlihat dalam evaluasi viewport dan melepas kontrol prosedural. Hasil tetap mesh terpisah; tidak menggabungkan objek sumber secara Boolean. Heat Zone yang terlihat ikut dipertahankan sebagai lapisan statis. Gunakan Undo bila ingin kembali.
 - **Remove Weld** menghapus hasil las terpilih dan menjaga sumbernya.
 
 ## Gaya dan pengaturan yang berguna
@@ -142,13 +169,15 @@ Pindahkan pointer dari sidebar ke area model sebelum mulai mengubah ukuran. MMB 
 | Smooth Bead | Tonjolan membulat yang menyatu, dengan peralihan lembut dan tepi sedikit berombak. |
 | Stacked Dimes | Sisik rapat berbentuk C, dengan puncak membulat dan alur belakang yang lebih tegas. |
 
-**Ripples / Spacing** mengatur kerapatan pola. Spacing lebih besar berarti pengulangan lebih sedikit. **Profile** mengatur definisi tonjolan, **Variation** mengatur ketidakteraturan, dan **Seed** memberi variasi yang bisa direproduksi.
+Dalam mode **Density → Fixed Count**, **Ripples / Spacing** mengatur kerapatan pola. Spacing lebih besar berarti pengulangan lebih sedikit. **Profile** mengatur definisi tonjolan, **Variation** mengatur ketidakteraturan, dan **Seed** memberi variasi yang bisa direproduksi.
+
+Untuk jarak antar pola yang mengikuti ukuran model, pilih **Physical Spacing** dan atur **Ripple Distance**. Jalur tertutup bisa dirapikan melalui Fit Closed Loop.
 
 Taper berlaku untuk ujung jalur terbuka. Quality Balanced adalah titik awal. Draft cocok untuk penyesuaian yang ringan; High untuk close-up. Jumlah vertex mesh dasar dibatasi 180.000, tetapi modifier Subdivision tetap dapat meningkatkan jumlah geometri di atas itu.
 
 ### Dua model dari versi 1.1.0
 
-**Smooth Bead** dimulai dengan 32 Ripples, Profile 0.30, dan Variation 0.15. **Stacked Dimes** dimulai dengan 144 Ripples, Profile 0.75, dan Variation 0.03. Keduanya memakai Spacing 1.0. Jumlah ripple dihitung sepanjang jalur penuh; untuk potongan las pendek, turunkan Ripples agar polanya tidak terlalu padat.
+**Smooth Bead** dimulai dengan 32 Ripples, Profile 0.30, dan Variation 0.15. **Stacked Dimes** dimulai dengan 144 Ripples, Profile 0.75, dan Variation 0.03. Keduanya memakai Spacing 1.0. Pada mode Fixed Count, jumlah ripple dihitung sepanjang jalur penuh; untuk potongan las pendek, turunkan Ripples agar polanya tidak terlalu padat. Physical Spacing menghitungnya dari jarak yang kamu tentukan.
 
 Mengganti gaya mempertahankan Width, Height, Length, Roll, Seed, Quality, taper, dan material yang sudah kamu atur. Untuk tampilan logam netral yang mengilap, pilih **03 Material → Finish → Polished Steel** secara terpisah. Finish ini juga mematikan Glow dan Heat Tint serta merendahkan Micro Detail agar pola geometri terlihat jelas.
 
@@ -172,7 +201,7 @@ Sepuluh thumbnail gaya dibuat dari render mesh dan material generator. Tampilan 
 
 Objek dari basis PRO WELD STUDIO awal yang masih menyimpan `pws_is_weld`, `pws_points`, dan `pws_settings` bisa dipilih dan dibangun ulang dengan versi ini. Bentuk pola dapat berubah karena generator diperbarui. Objek lama tidak menyimpan referensi source lengkap, sehingga Refresh Source memerlukan hasil baru dari sumber yang dipilih.
 
-Untuk delapan gaya dari PadeeL-WeldForge 1.0.1, fungsi generator dan identifier lama dipertahankan. Perbandingan geometri pada jalur uji terbuka/loop menghasilkan bentuk serta UV yang identik.
+Identifier gaya dan pengaturan dari rilis sebelumnya tetap digunakan. Pengaturan lama memakai Fixed Count; Stitch Weld dan Heat Zone baru aktif setelah kamu menyalakannya. Rincian pemeriksaan kompatibilitas hasil lama dicatat dalam laporan validasi rilis.
 
 Jika jalur versi lama sudah terpotong saat dibuat, bagian yang tidak tersimpan tidak dapat dipulihkan otomatis. Buat ulang dari Curve, edge, atau pasangan mesh aslinya untuk mendapat baseline penuh.
 
@@ -188,15 +217,15 @@ Jika jalur versi lama sudah terpotong saat dibuat, bagian yang tidak tersimpan t
 
 ## Validasi rilis
 
-Pengujian fungsi utama, adapter grafis/material, dan finish Titanium Heat Tint lulus pada **2.82a, 2.93.18, 3.6.23, 4.2.23 LTS, 4.3.2, 4.5.18 LTS, dan 5.3.1**. Navigasi Draw, workflow Draw, serta Size/Roll diuji pada **2.82a, 3.6.23, dan 5.3.1** untuk rilis ini.
+Daftar versi Blender yang benar-benar dijalankan, hasil pengujian, dan batas validasi **1.3.0** ada di **VALIDASI_ID.md** serta **docs/COMPATIBILITY_ID.md**. Gunakan laporan tersebut sebagai acuan untuk membedakan versi yang diuji dari seluruh rentang target 2.82–5.3.1.
 
-Tes dijalankan pada Blender asli dalam mode background di Linux. Geometri, material, BVH, serta penyimpanan `.blend` memakai Blender asli; event mouse, konteks layar, dan state GPU tertentu disimulasikan. Tampilan desktop dan seluruh kombinasi GPU/sistem operasi belum diuji langsung. Versi di antara titik pengujian tersebut adalah rentang target kompatibilitas, bukan klaim bahwa setiap patch telah dijalankan.
-
-Rincian hasil ada di **VALIDASI_ID.md** dalam paket ini dan **docs/COMPATIBILITY_ID.md** dalam source repository.
+Pengujian otomatis memakai Blender asli dalam mode background di Linux untuk geometri, material, proyeksi permukaan, file, dan bake Cycles. Interaksi mouse memakai event terkontrol; pengujian itu tidak berarti semua kombinasi desktop, mouse fisik, GPU, dan sistem operasi sudah dicoba langsung.
 
 ## Struktur sumber
 
 `pathing.py` mengambil jalur; `geometry.py` membangun mesh; `surface.py` melakukan ray cast dan proyeksi permukaan; `draw_operator.py` menangani stroke; `interaction.py` menangani Size/Roll dan pembatalan; `overlays.py` menggambar preview dan HUD; `materials.py` membangun shader; `properties.py` mendefinisikan pengaturan; `runtime.py` menangani penyimpanan dan live update; `operators.py` menangani tindakan lain; `ui.py` menyusun panel; `previews.py` memuat thumbnail; `constants.py` menyimpan preset bersama; `compat.py` dan `compat_graphics.py` menangani perbedaan API antar versi Blender.
+
+Modul baru: `heat_zone.py` mengelola lapisan warna permukaan; `edit_path.py` mengelola editor titik; `user_presets.py` menyimpan pustaka preset; `batch_edit.py` mengubah beberapa las; `adaptive_preview.py` mengatur kualitas sementara; dan `game_bake.py` membake serta mengekspor aset game. Smart Density dan Stitch Weld terhubung dengan generator di `geometry.py`.
 
 ## Kredit dan lisensi
 
