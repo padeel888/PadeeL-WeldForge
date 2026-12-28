@@ -2,7 +2,7 @@
 
 **Draw. Weld. Create.**
 
-![Version](https://img.shields.io/badge/Version-2.1.0-blue?style=flat-square)
+![Version](https://img.shields.io/badge/Version-1.1.0-blue?style=flat-square)
 ![Blender](https://img.shields.io/badge/Blender-3.6.x-orange?style=flat-square&logo=blender)
 ![Python](https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white)
 ![License](https://img.shields.io/badge/License-GPL--3.0-green?style=flat-square)
