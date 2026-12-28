@@ -1,5 +1,15 @@
 # Changelog
 
+## PadeeL-WeldForge 1.1.0 — 2026-12-29
+
+- Dua model baru: Smooth Bead dan Stacked Dimes, dengan generator terpisah dari delapan gaya lama.
+- Thumbnail baru dari render geometri add-on yang sebenarnya.
+- Finish Polished Steel untuk kilap logam netral tanpa heat tint.
+- Default pola baru mempertahankan Width, Height, Roll, Seed, dan material pengguna.
+- ID delapan gaya lama dipertahankan agar pengaturan scene tetap terbaca.
+- Demo .blend, preview, panduan model, dan pengujian geometri/preset tambahan.
+- Dua referensi hanya berupa gambar; kemiripan visual tidak dinyatakan sebagai kesamaan mesh asli 100%.
+
 ## PadeeL-WeldForge 1.0.1 — 2026-12-29
 
 - Metadata author dan maintainer Extension ditampilkan sebagai PadeeL.

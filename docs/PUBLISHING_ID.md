@@ -4,9 +4,9 @@ Source code ini dapat menghasilkan dua format instalasi dari kode yang sama. Pil
 
 | Paket | Penggunaan |
 |---|---|
-| `PadeeL-WeldForge_v1.0.1.zip` | Format add-on lama untuk Blender 2.82 ke atas. ZIP memiliki folder `padeel_weldforge/` di dalamnya. |
-| `PadeeL-WeldForge_v1.0.1_Extension.zip` | Format Extension untuk Blender 4.2 ke atas. ZIP memiliki manifest dan modul add-on pada tingkat teratas. |
-| `PadeeL-WeldForge_GitHub_Source_v1.0.1.zip` | Source code, dokumentasi, tes, dan script build untuk repository GitHub. Ekstrak sebelum mengunggah isinya ke repository. |
+| `PadeeL-WeldForge_v1.1.0.zip` | Format add-on lama untuk Blender 2.82 ke atas. ZIP memiliki folder `padeel_weldforge/` di dalamnya. |
+| `PadeeL-WeldForge_v1.1.0_Extension.zip` | Format Extension untuk Blender 4.2 ke atas. ZIP memiliki manifest dan modul add-on pada tingkat teratas. |
+| `PadeeL-WeldForge_GitHub_Source_v1.1.0.zip` | Source code, dokumentasi, tes, dan script build untuk repository GitHub. Ekstrak sebelum mengunggah isinya ke repository. |
 
 Gunakan satu paket instalasi saja pada satu instalasi Blender. Jika sebelumnya PRO WELD STUDIO atau format lain PadeeL-WeldForge masih aktif, nonaktifkan terlebih dahulu.
 
@@ -37,7 +37,7 @@ Pada paket Extension, script memindahkan fungsi metadata ke manifest dengan memb
 Blender 4.2 atau lebih baru menyediakan validator native. Jalankan dengan executable Blender yang ingin dipakai:
 
 ```bash
-blender --command extension validate dist/PadeeL-WeldForge_v1.0.1_Extension.zip
+blender --command extension validate dist/PadeeL-WeldForge_v1.1.0_Extension.zip
 ```
 
 Validasi manifest memeriksa format paket; pengujian instalasi dan fungsi add-on tetap dilakukan terpisah. Periksa catatan kompatibilitas sebelum menuliskan klaim dukungan versi pada halaman rilis.
@@ -45,7 +45,7 @@ Validasi manifest memeriksa format paket; pengujian instalasi dan fungsi add-on 
 ## Mengunggah ke GitHub
 
 1. Ekstrak paket source, lalu upload isinya ke repository. README dan LICENSE sebaiknya langsung terlihat di halaman utama repository.
-2. Buat GitHub Release dengan tag `v1.0.1` dan judul **PadeeL-WeldForge v1.0.1**.
+2. Buat GitHub Release dengan tag `v1.1.0` dan judul **PadeeL-WeldForge v1.1.0**.
 3. Lampirkan kedua ZIP instalasi pada bagian Assets. Biarkan ZIP tetap utuh.
 4. Jelaskan bahwa paket biasa dipakai untuk Blender lama, sedangkan paket Extension dipakai pada Blender 4.2 ke atas. Cantumkan versi yang benar-benar diuji.
 5. Publikasikan setelah memeriksa hasil instalasi dan dokumentasinya.
@@ -62,10 +62,10 @@ Nama yang ditampilkan sebagai pengelola proyek adalah **PadeeL**. Riwayat kode a
 - [Add-on lama dan Extension — Blender Manual](https://docs.blender.org/manual/en/latest/advanced/extensions/addons.html)
 - [Memasang add-on — Blender Manual](https://docs.blender.org/manual/en/latest/editors/preferences/addons.html)
 
-## Workflow rilis v1.0.1 di GitHub
+## Workflow rilis v1.1.0 di GitHub
 
-Repository ini menyertakan workflow **Publish PadeeL-WeldForge v1.0.1**. Workflow membangun ZIP klasik, Extension, source, dan daftar checksum SHA256 dari commit yang sama, lalu melampirkannya ke Release v1.0.1.
+Repository ini menyertakan workflow **Publish PadeeL-WeldForge v1.1.0**. Workflow membangun ZIP klasik, Extension, source, dan daftar checksum SHA256 dari commit yang sama, lalu melampirkannya ke Release v1.1.0.
 
-Workflow berjalan pada branch `main` ketika pesan commit memuat `[publish-v1.0.1]`, atau melalui tombol **Run workflow** di tab Actions. Push biasa tidak memublikasikan rilis. Workflow dibatasi pada repository `padeel888/PadeeL-WeldForge`; fork perlu menyesuaikan pembatas tersebut jika ingin menerbitkan rilis sendiri.
+Workflow berjalan pada branch `main` ketika pesan commit memuat `[publish-v1.1.0]`, atau melalui tombol **Run workflow** di tab Actions. Push biasa tidak memublikasikan rilis. Workflow dibatasi pada repository `padeel888/PadeeL-WeldForge`; fork perlu menyesuaikan pembatas tersebut jika ingin menerbitkan rilis sendiri.
 
-Jika Release v1.0.1 sudah ada, workflow mempertahankannya tanpa mengganti asset. Untuk rilis berikutnya, perbarui versi dan catatan rilis, lalu sesuaikan workflow ke versi baru.
+Jika Release v1.1.0 sudah ada, workflow mempertahankannya tanpa mengganti asset. Untuk rilis berikutnya, perbarui versi dan catatan rilis, lalu sesuaikan workflow ke versi baru.

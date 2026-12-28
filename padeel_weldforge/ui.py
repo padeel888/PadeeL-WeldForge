@@ -101,7 +101,7 @@ class PWS2_PT_MainPanel(_Sidebar, Panel):
         props = _settings(context)
         weld = _target(context)
 
-        # The native icon browser gives one large active preview and an eight-
+        # The native icon browser gives one large active preview and a compact
         # style popup without permanently occupying the entire sidebar height.
         browser = layout.box()
         row = browser.row()
@@ -110,6 +110,8 @@ class PWS2_PT_MainPanel(_Sidebar, Panel):
         row = browser.row()
         row.alignment = "CENTER"
         row.prop(props, "weld_style", text="")
+        if props.weld_style in {"SMOOTH_BEAD", "STACKED_DIMES"}:
+            _note(browser, "Pilih Polished Steel di Material untuk kilap seperti referensi.", "MATERIAL")
 
         status, icon, _ready = _source_status(context, props)
         _note(layout, status, icon)

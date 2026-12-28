@@ -13,6 +13,8 @@ venv/
 /deliverables/
 /output/
 /outputs/
+/preview/
+/validation/
 /logs/
 /install_test/
 /install-tests/

@@ -1,4 +1,4 @@
-# PadeeL-WeldForge 1.0.1
+# PadeeL-WeldForge 1.1.0
 
 Add-on pembuat detail las prosedural oleh **PadeeL**, dengan target **Blender 2.82–5.3.1**. Gambar jalur langsung di permukaan mesh memakai **Draw Weld**, atau gunakan dua mesh, Curve, dan Selected Edges. **Auto Adjust** membantu mengatur ukuran serta roll setelah membuat hasil.
 
@@ -6,8 +6,8 @@ Add-on pembuat detail las prosedural oleh **PadeeL**, dengan target **Blender 2.
 
 | Versi Blender | File yang digunakan |
 |---|---|
-| 2.82–4.1 | `PadeeL-WeldForge_v1.0.1.zip` |
-| 4.2–5.3.1 | `PadeeL-WeldForge_v1.0.1_Extension.zip` |
+| 2.82–4.1 | `PadeeL-WeldForge_v1.1.0.zip` |
+| 4.2–5.3.1 | `PadeeL-WeldForge_v1.1.0_Extension.zip` |
 
 **Blender 2.82–4.1:** buka **Edit → Preferences → Add-ons → Install…**, pilih ZIP klasik, lalu aktifkan **PadeeL-WeldForge**.
 
@@ -15,7 +15,7 @@ Add-on pembuat detail las prosedural oleh **PadeeL**, dengan target **Blender 2.
 
 ZIP instalasi tidak perlu diekstrak. ZIP **GitHub Source** digunakan untuk pengembangan dan upload source repository.
 
-Kembali ke 3D Viewport, tekan **N**, lalu buka tab **PadeeL-WeldForge**. Versi add-on yang ditampilkan adalah **1.0.1**, dengan pengembang/maintainer **PadeeL**.
+Kembali ke 3D Viewport, tekan **N**, lalu buka tab **PadeeL-WeldForge**. Versi add-on yang ditampilkan adalah **1.1.0**, dengan pengembang/maintainer **PadeeL**.
 
 Jika mengganti instalasi sebelumnya, nonaktifkan versi lama dahulu, termasuk PRO WELD STUDIO jika masih aktif. Setelah memasang paket baru, restart Blender agar modul dimuat ulang. Aktifkan satu instalasi saja: format klasik dan Extension menggunakan operator serta properti yang sama.
 
@@ -61,7 +61,7 @@ Untuk membuat loop, gambar mendekati titik awal sebelum menekan **C** agar bagia
 
 1. Pilih dua objek Mesh yang berpotongan atau mempunyai area sambungan yang berdekatan.
 2. Biarkan Source pada **Auto Detect**, atau pilih **Two Objects**.
-3. Klik gambar preset untuk memilih MIG, TIG, Stick, Spot, Seam, Rope, Zigzag, atau Bead.
+3. Klik gambar preset untuk memilih MIG, TIG, Stick, Spot, Seam, Rope, Zigzag, Bead, Smooth Bead, atau Stacked Dimes.
 4. Klik **Generate**.
 5. Jika Auto Adjust aktif, atur ukuran dengan mouse, klik kiri untuk Roll, lalu klik lagi untuk selesai. Setelah itu **Width**, **Height**, **Ripples**, dan **Spacing** tetap dapat diedit di panel.
 
@@ -83,7 +83,7 @@ Pada Source, pilih **All Seams** untuk membuat setiap jalur yang terdeteksi, ata
 
 | Bagian | Penggunaan |
 |---|---|
-| Gambar preset | Memilih salah satu dari delapan gaya melalui thumbnail yang dirender dari generator ini. |
+| Gambar preset | Memilih salah satu dari sepuluh gaya melalui thumbnail yang dirender dari generator ini. |
 | Generate / Draw Weld | Mengambil jalur dari sumber terpilih / menggambar jalur di permukaan mesh. |
 | Auto Adjust: Size / Roll | Langsung masuk penyesuaian ukuran dan roll sesudah Generate atau Draw. |
 | Update / Adjust | Menerapkan nilai panel / mengatur ukuran dan roll hasil terpilih dengan mouse. |
@@ -91,7 +91,7 @@ Pada Source, pilih **All Seams** untuk membuat setiap jalur yang terdeteksi, ata
 | Draw Settings | Target mesh, kerapatan sampel pointer, smoothing stroke, dan loop. |
 | 02 Shape | Lebar, tinggi, panjang, pola, posisi, dan orientasi. |
 | Pattern & Ends | Variasi, seed, dan taper ujung. |
-| 03 Material | Lima preset logam, warna, roughness, heat tint, detail mikro, serta glow. |
+| 03 Material | Enam preset logam, warna, roughness, heat tint, detail mikro, serta glow. |
 | 04 Quality & Finish | Draft/Balanced/High, jumlah segmen, subdivision, dan bevel. |
 | Advanced | Sampling, smoothing sumber, parenting hasil baru, dan auto-load. |
 | 05 Manage Weld | Load Settings, Path to Curve, Apply, Remove, dan reset default. |
@@ -137,24 +137,36 @@ Pindahkan pointer dari sidebar ke area model sebelum mulai mengubah ukuran. MMB 
 | Rope | Tonjolan berpilin. |
 | Zigzag | Gerakan pola kiri–kanan. |
 | Bead | Butiran tetesan/sabit terpisah. |
+| Smooth Bead | Tonjolan membulat yang menyatu, dengan peralihan lembut dan tepi sedikit berombak. |
+| Stacked Dimes | Sisik rapat berbentuk C, dengan puncak membulat dan alur belakang yang lebih tegas. |
 
 **Ripples / Spacing** mengatur kerapatan pola. Spacing lebih besar berarti pengulangan lebih sedikit. **Profile** mengatur definisi tonjolan, **Variation** mengatur ketidakteraturan, dan **Seed** memberi variasi yang bisa direproduksi.
 
 Taper berlaku untuk ujung jalur terbuka. Quality Balanced adalah titik awal. Draft cocok untuk penyesuaian yang ringan; High untuk close-up. Jumlah vertex mesh dasar dibatasi 180.000, tetapi modifier Subdivision tetap dapat meningkatkan jumlah geometri di atas itu.
 
+### Dua model baru di 1.1.0
+
+**Smooth Bead** dimulai dengan 32 Ripples, Profile 0.30, dan Variation 0.15. **Stacked Dimes** dimulai dengan 144 Ripples, Profile 0.75, dan Variation 0.03. Keduanya memakai Spacing 1.0. Jumlah ripple dihitung sepanjang jalur penuh; untuk potongan las pendek, turunkan Ripples agar polanya tidak terlalu padat.
+
+Mengganti gaya mempertahankan Width, Height, Length, Roll, Seed, Quality, taper, dan material yang sudah kamu atur. Untuk tampilan logam netral yang mengilap, pilih **03 Material → Finish → Polished Steel** secara terpisah. Finish ini juga mematikan Glow dan Heat Tint serta merendahkan Micro Detail agar pola geometri terlihat jelas.
+
+Kedua model dibuat dari acuan gambar. Bentuk yang tidak tampak pada gambar serta ukuran asli tidak tersedia, jadi hasilnya adalah rekonstruksi visual yang bisa kamu sesuaikan. Penjelasan bentuk, kerapatan, dan pencahayaan ada di **docs/MODEL_BARU_ID.md** dalam paket.
+
 ## Material
 
-Tersedia Raw Metal, Stainless Steel, Dark Steel, Burnt Metal, dan Industrial Weld. Heat Tint memberi perbedaan warna lateral pada las; Micro Detail mengatur bump halus. Lihat hasil melalui **Material Preview** atau **Rendered**.
+Tersedia Raw Metal, Stainless Steel, Dark Steel, Burnt Metal, Industrial Weld, dan Polished Steel. Heat Tint memberi perbedaan warna lateral pada las; Micro Detail mengatur bump halus. Lihat hasil melalui **Material Preview** atau **Rendered**.
 
 Hot Metal Glow mengaktifkan emission. Bentuk node disesuaikan dengan versi Blender; ketika Glow dimatikan, intensitas emission kembali nol. Halo di sekitar permukaan bergantung pada renderer dan pengaturan scene. Pada Eevee Blender 3.6, aktifkan Bloom untuk melihat halo. Hasil warna dan pencahayaan dapat berbeda antar versi Blender.
 
 ## Tampilan preset
 
-Delapan thumbnail gaya dibuat dari render mesh dan material generator. Tampilan hasil dalam scenemu dapat berbeda sesuai pencahayaan, material, dan color management.
+Sepuluh thumbnail gaya dibuat dari render mesh dan material generator. Tampilan hasil dalam scenemu dapat berbeda sesuai pencahayaan, material, dan color management.
 
 ## Penggunaan hasil versi 1
 
-Objek lama yang masih menyimpan `pws_is_weld`, `pws_points`, dan `pws_settings` bisa dipilih dan dibangun ulang dengan versi ini. Bentuk pola dapat berubah karena generator diperbarui. Objek lama tidak menyimpan referensi source lengkap, sehingga Refresh Source memerlukan hasil baru dari sumber yang dipilih.
+Objek dari basis PRO WELD STUDIO awal yang masih menyimpan `pws_is_weld`, `pws_points`, dan `pws_settings` bisa dipilih dan dibangun ulang dengan versi ini. Bentuk pola dapat berubah karena generator diperbarui. Objek lama tidak menyimpan referensi source lengkap, sehingga Refresh Source memerlukan hasil baru dari sumber yang dipilih.
+
+Untuk delapan gaya dari PadeeL-WeldForge 1.0.1, fungsi generator dan identifier lama dipertahankan. Perbandingan geometri pada jalur uji terbuka/loop menghasilkan bentuk serta UV yang identik.
 
 Jika jalur versi lama sudah terpotong saat dibuat, bagian yang tidak tersimpan tidak dapat dipulihkan otomatis. Buat ulang dari Curve, edge, atau pasangan mesh aslinya untuk mendapat baseline penuh.
 
@@ -170,7 +182,7 @@ Jika jalur versi lama sudah terpotong saat dibuat, bagian yang tidak tersimpan t
 
 ## Validasi rilis
 
-Pengujian fungsi utama dan adapter grafis/material lulus pada **2.82a, 2.93.18, 3.6.23, 4.2.23 LTS, 4.3.2, 4.5.18 LTS, dan 5.3.1**. Workflow Draw dan Size/Roll juga diuji ulang pada **2.82a, 3.6.23, dan 5.3.1**.
+Pengujian fungsi utama dan adapter grafis/material lulus pada **2.82a, 2.93.18, 3.6.23, 4.2.23 LTS, 4.3.2, 4.5.18 LTS, dan 5.3.1**. Geometri dua model baru, preset, dan penyimpanan pengaturan diuji khusus pada **2.82a, 3.6.23, dan 5.3.1**. Workflow Draw serta Size/Roll diuji ulang pada **3.6.23** untuk rilis ini.
 
 Tes dijalankan pada Blender asli dalam mode background di Linux. Geometri, material, BVH, serta penyimpanan `.blend` memakai Blender asli; event mouse, konteks layar, dan state GPU tertentu disimulasikan. Tampilan desktop dan seluruh kombinasi GPU/sistem operasi belum diuji langsung. Versi di antara titik pengujian tersebut adalah rentang target kompatibilitas, bukan klaim bahwa setiap patch telah dijalankan.
 

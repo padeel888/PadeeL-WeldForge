@@ -86,7 +86,9 @@ def plane(name="Drawing source"):
 def test_rna():
     props = bpy.context.scene.pws_props
     assert props.weld_style == "TIG"
-    assert len(previews.style_items()) == 8
+    assert len(previews.style_items()) == 10
+    assert [item[0] for item in previews.style_items()][-2:] == ["SMOOTH_BEAD", "STACKED_DIMES"]
+    assert [item[4] for item in previews.style_items()] == list(range(10))
     assert bpy.ops.pws.draw_weld.get_rna_type() is not None
     icons = bpy.types.UILayout.bl_rna.functions["label"].parameters["icon"].enum_items
     tree = ast.parse(Path(ui.__file__).read_text(encoding="utf8"))
@@ -113,9 +115,9 @@ def test_rna():
                     assert icon in icons, "Unknown UI icon: " + icon
 
 
-def test_eight_styles_and_materials():
+def test_ten_styles_and_materials():
     props = settings()
-    for style in ("MIG", "TIG", "STICK", "SPOT", "SEAM", "ROPE", "ZIGZAG", "BEAD"):
+    for style in ("MIG", "TIG", "STICK", "SPOT", "SEAM", "ROPE", "ZIGZAG", "BEAD", "SMOOTH_BEAD", "STACKED_DIMES"):
         for closed in (False, True):
             points = [Vector((0, 0, 0)), Vector((0.3, 0, 0)), Vector((0.3, 0.3, 0)), Vector((0, 0.3, 0))] if closed else [Vector((0, 0, 0)), Vector((0.6, 0, 0))]
             path = WeldPath(points, [Vector((0, 0, 1)) for _point in points], closed, "Style smoke")
@@ -270,7 +272,7 @@ def main():
     addon.register()
     for name, function in (
         ("registration_rna", test_rna),
-        ("eight_styles_open_closed_and_materials", test_eight_styles_and_materials),
+        ("ten_styles_open_closed_and_materials", test_ten_styles_and_materials),
         ("curve_generate_update_refresh_export_apply_remove", test_curve_operators),
         ("selected_edges_generate_refresh", test_edges),
         ("joint_detect_generate_refresh", test_joint),

@@ -58,16 +58,23 @@ def main():
     if extension:
         import tomllib
         manifest = tomllib.loads((installed.parent / "blender_manifest.toml").read_text(encoding="utf8"))
-        assert manifest["version"] == "1.0.1"
+        assert manifest["version"] == "1.1.0"
         assert manifest["maintainer"] == "PadeeL"
         assert manifest["blender_version_min"] == "4.2.0"
         assert "bl_info" not in vars(module)
     else:
-        assert module.bl_info["version"] == (1, 0, 1)
+        assert module.bl_info["version"] == (1, 1, 0)
         assert module.bl_info["author"] == "PadeeL"
         assert module.bl_info["blender"] == (2, 82, 0)
     assert hasattr(bpy.types.Scene, "pws_props")
     assert bpy.context.scene.pws_props.weld_style == "TIG"
+    assert len(module.previews.style_items()) == 10
+    for identifier in ("SMOOTH_BEAD", "STACKED_DIMES"):
+        icon = installed.parent / "icons" / (identifier + ".png")
+        assert icon.is_file(), icon
+        image = bpy.data.images.load(str(icon), check_existing=False)
+        assert min(image.size) >= 256, (identifier, tuple(image.size))
+        bpy.data.images.remove(image)
 
     curve = bpy.data.curves.new("Installed ZIP path", "CURVE")
     curve.dimensions = "3D"
@@ -86,9 +93,18 @@ def main():
     props.source_mode = "CURVE"
     props.resolution = "DRAFT"
     props.live_update = False
-    assert bpy.ops.pws.generate_weld() == {"FINISHED"}
-    weld = bpy.context.active_object
-    assert weld.get("pws_is_weld") and len(weld.data.vertices) > 20
+    for identifier in ("TIG", "SMOOTH_BEAD", "STACKED_DIMES"):
+        for obj in bpy.context.selected_objects:
+            obj.select_set(False)
+        source.select_set(True)
+        bpy.context.view_layer.objects.active = source
+        props.weld_style = identifier
+        if identifier != "TIG":
+            props.material_preset = "POLISHED_STEEL"
+        assert bpy.ops.pws.generate_weld() == {"FINISHED"}
+        weld = bpy.context.active_object
+        assert weld.get("pws_is_weld") and len(weld.data.vertices) > 20
+        assert module.runtime.read_settings(weld)["weld_style"] == identifier
 
     addon_utils.disable(module_name, default_set=True)
     assert not hasattr(bpy.types.Scene, "pws_props")
@@ -120,7 +136,7 @@ def main():
         "archive": archive.name,
         "installed_module": str(installed),
         "package_type": "extension" if extension else "legacy",
-        "tests": ["native_zip_install", "enable", "metadata", "generate_curve_weld", "disable", "remove"],
+        "tests": ["native_zip_install", "enable", "metadata_and_new_thumbnails", "generate_legacy_and_both_new_styles", "disable", "remove"],
         "status": "passed",
     }
     kind = "extension_" if extension else "legacy_"

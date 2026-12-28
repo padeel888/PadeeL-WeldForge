@@ -2,7 +2,7 @@
 
 **Draw. Weld. Create.**
 
-![Versi](https://img.shields.io/badge/versi-1.0.1-2d9d78)
+![Versi](https://img.shields.io/badge/versi-1.1.0-2d9d78)
 ![Target Blender](https://img.shields.io/badge/Blender-2.82%E2%80%935.3.1-e87d0d?logo=blender&logoColor=white)
 ![Lisensi](https://img.shields.io/badge/lisensi-GPL--3.0--or--later-blue)
 
@@ -21,13 +21,28 @@ Dikembangkan dan dikelola oleh **PadeeL**. Cocok untuk rangka besi, pipa, mesin,
 | **Draw Weld** | Gambar jalur las di permukaan mesh dengan klik kiri dan drag. |
 | **Generate** | Buat las dari dua mesh yang berpotongan atau cukup berdekatan. |
 | **Curve & Selected Edges** | Tentukan jalur sendiri untuk sambungan yang perlu lebih presisi. |
-| **8 gaya las** | Pilih MIG, TIG, Stick, Spot, Seam, Rope, Zigzag, atau Bead. |
+| **10 gaya las** | MIG, TIG, Stick, Spot, Seam, Rope, Zigzag, Bead, **Smooth Bead**, dan **Stacked Dimes**. |
 | **Auto Adjust** | Sesudah membuat las, langsung atur Size lalu Roll menggunakan mouse. |
 | **Live Update** | Ubah pengaturan di panel dan lihat hasil setelah jeda singkat. |
 | **Pola yang bisa diatur** | Sesuaikan lebar, tinggi, panjang, kerapatan ripple, spacing, variasi, dan taper. |
-| **Material prosedural** | Atur warna logam, roughness, heat tint, detail mikro, dan glow. |
+| **6 finish material** | Raw Metal, Stainless Steel, Dark Steel, Burnt Metal, Industrial Weld, dan **Polished Steel**, dengan warna, roughness, heat tint, detail mikro, serta glow yang bisa diatur. |
 | **Refresh Source** | Baca ulang sumber atau proyeksikan kembali jalur Draw setelah sumber diedit. |
 | **Hasil terpisah** | Edit las secara mandiri, ekspor jalurnya ke Curve, atau Apply menjadi mesh statis. |
+
+## Baru di versi 1.1.0
+
+![Smooth Bead dan Stacked Dimes, dirender dari geometri WeldForge](assets/new_styles_v1.1.0.png)
+
+Dua model las baru dibuat berdasarkan referensi gambar:
+
+| Model | Karakter bentuk |
+|---|---|
+| **Smooth Bead** | Jalur menyatu dengan tonjolan membulat yang lembut, kontur cair, dan variasi kecil. |
+| **Stacked Dimes** | Sisik berbentuk C yang saling bertumpuk, dengan alur lebih tegas dan pola rapat. |
+
+Pilih model di browser gaya las. Untuk kilap logam netral seperti contoh, pilih **Material → Finish → Polished Steel**. Width, Height, Roll, dan material yang sudah kamu atur tetap dipertahankan saat mengganti gaya; finish dipilih terpisah.
+
+Kedua model merupakan rekonstruksi visual dari gambar, bukan hasil pengukuran mesh asli. Kemiripan akhir juga bergantung pada lebar, tinggi, jumlah pola, sudut kamera, dan pencahayaan. Panduan bentuk dan contoh penggunaan ada di [MODEL_BARU_ID.md](docs/MODEL_BARU_ID.md).
 
 ## Pilih file unduhan
 
@@ -35,8 +50,8 @@ Buka **[Releases](https://github.com/padeel888/PadeeL-WeldForge/releases)** dan 
 
 | Blender | Paket instalasi |
 |---|---|
-| **2.82–4.1** | `PadeeL-WeldForge_v1.0.1.zip` — format add-on klasik. |
-| **4.2–5.3.1** | `PadeeL-WeldForge_v1.0.1_Extension.zip` — format Extension. |
+| **2.82–4.1** | `PadeeL-WeldForge_v1.1.0.zip` — format add-on klasik. |
+| **4.2–5.3.1** | `PadeeL-WeldForge_v1.1.0_Extension.zip` — format Extension. |
 
 ZIP **GitHub Source** ditujukan untuk membaca, mengembangkan, atau membangun ulang proyek. Untuk memasang add-on, gunakan salah satu ZIP instalasi di atas. **ZIP instalasi tidak perlu diekstrak.**
 
@@ -149,4 +164,5 @@ Punya ide fitur, ingin bertanya, atau sekadar berbagi hasil? Hubungi PadeeL atau
 
 Proyek ini melanjutkan kode PRO WELD STUDIO yang diberikan sebagai dasar pengembangan. Catatan atribusi dari sumber tersebut disimpan dalam [CREDITS.md](CREDITS.md), bersama penjelasan perubahan proyek.
 
-Didistribusikan dengan **GPL-3.0-or-later**. Teks lengkap ada di [LICENSE](LICENSE). Versi 1.0.1 meneruskan fitur basis 2.1.0 dengan penamaan rilis publik PadeeL-WeldForge.
+Didistribusikan dengan **GPL-3.0-or-later**. Teks lengkap ada di [LICENSE](LICENSE). Versi 1.1.0 menambahkan dua model baru pada basis rilis publik 1.0.1; riwayat awal proyek tetap dicatat dalam CREDITS.md.
+

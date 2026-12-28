@@ -17,6 +17,9 @@ STYLE_DEFINITIONS = (
     ("ROPE", "Rope", "A continuous weld with a twisted ridge", "FORCE_VORTEX"),
     ("ZIGZAG", "Zigzag", "A side-to-side woven weld", "IPO_SINE"),
     ("BEAD", "Bead", "Separate sculpted weld beads", "MESH_UVSPHERE"),
+    # New entries stay at the end so legacy enum values 0 through 7 survive.
+    ("SMOOTH_BEAD", "Smooth Bead", "Soft, broad lobes along a continuous rounded weld", "CURVE_PATH"),
+    ("STACKED_DIMES", "Stacked Dimes", "Dense overlapping crescent ridges with shallow scalloped sides", "MOD_WAVE"),
 )
 
 _PREVIEWS = None

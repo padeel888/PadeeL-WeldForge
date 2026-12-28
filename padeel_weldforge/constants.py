@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 """Shared presets and serialized property names; no Blender state."""
 
-VERSION = (1, 0, 1)
+VERSION = (1, 1, 0)
 SCHEMA_VERSION = 2
 COLLECTION_NAME = "PRO_WELD_STUDIO"
 
@@ -14,6 +14,9 @@ STYLE_INFO = (
     ("ROPE", "Rope", "Twisting double-ridge weld"),
     ("ZIGZAG", "Zigzag", "Alternating side-to-side weave"),
     ("BEAD", "Bead", "Individual rounded, sculpted beads"),
+    # Append only: Blender stores the numeric enum values in existing .blend files.
+    ("SMOOTH_BEAD", "Smooth Bead", "Soft, broad lobes along a continuous rounded weld"),
+    ("STACKED_DIMES", "Stacked Dimes", "Dense overlapping crescent ridges with shallow scalloped sides"),
 )
 
 MATERIAL_PRESETS = {
@@ -22,6 +25,7 @@ MATERIAL_PRESETS = {
     "DARK_STEEL": {"name": "Dark Steel", "color": (0.16, 0.18, 0.21, 1.0), "metallic": 0.94, "roughness": 0.37, "heat_tint": 0.14},
     "BURNT_METAL": {"name": "Burnt Metal", "color": (0.29, 0.22, 0.16, 1.0), "metallic": 0.88, "roughness": 0.43, "heat_tint": 0.62},
     "INDUSTRIAL_WELD": {"name": "Industrial Weld", "color": (0.29, 0.30, 0.31, 1.0), "metallic": 0.91, "roughness": 0.48, "heat_tint": 0.32},
+    "POLISHED_STEEL": {"name": "Polished Steel", "color": (0.52, 0.52, 0.52, 1.0), "metallic": 1.0, "roughness": 0.17, "heat_tint": 0.0, "bump_strength": 0.02, "use_emission": False},
 }
 
 MATERIAL_ITEMS = tuple((key, value["name"], value["name"] + " finish") for key, value in MATERIAL_PRESETS.items())
@@ -56,4 +60,8 @@ STYLE_DEFAULTS = {
     "ROPE": {"randomness": 0.08, "bead_profile": 0.60},
     "ZIGZAG": {"randomness": 0.10, "bead_profile": 0.65},
     "BEAD": {"randomness": 0.10, "bead_profile": 0.60},
+    # Reference-inspired shape presets set their own rhythm without changing
+    # dimensions, orientation, random seed, or the user's selected material.
+    "SMOOTH_BEAD": {"randomness": 0.15, "bead_profile": 0.30, "pattern_count": 32, "spacing": 1.0},
+    "STACKED_DIMES": {"randomness": 0.03, "bead_profile": 0.75, "pattern_count": 144, "spacing": 1.0},
 }

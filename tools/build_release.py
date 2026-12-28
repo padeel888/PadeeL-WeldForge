@@ -25,7 +25,7 @@ PROJECT_ROOT = Path(__file__).resolve().parents[1]
 MODULE = "padeel_weldforge"
 PRODUCT = "PadeeL-WeldForge"
 ROOT_DOCUMENTS = ("README.md", "CREDITS.md", "LICENSE", "CHANGELOG.md")
-INSTALLER_DOCUMENTS = ("docs/COMPATIBILITY_ID.md",)
+INSTALLER_DOCUMENTS = ("docs/COMPATIBILITY_ID.md", "docs/MODEL_BARU_ID.md", "assets/new_styles_v1.1.0.png")
 SOURCE_ROOT_FILES = ROOT_DOCUMENTS + (
     ".gitignore", "blender_manifest.toml", "NOTICE", "NOTICE.md",
     "CONTRIBUTING.md", "CODE_OF_CONDUCT.md", "SECURITY.md",

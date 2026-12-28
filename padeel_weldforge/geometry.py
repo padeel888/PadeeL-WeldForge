@@ -1,9 +1,10 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 """Clean procedural weld surfaces, built without changing source objects.
 
-The six continuous styles use one connected skin.  The two discrete styles
-use closed beads with a single vertex at each pole.  Path extraction and
-length trimming deliberately live outside this module.
+The continuous styles use one connected skin.  The two discrete styles use
+closed beads with a single vertex at each pole.  Reference-image styles have
+their own surface generator so existing project geometry stays unchanged.
+Path extraction and length trimming deliberately live outside this module.
 """
 
 import math
@@ -17,6 +18,7 @@ from mathutils import Quaternion, Vector
 _EPS = 1.0e-10
 _MAX_VERTICES = 180000
 _CONTINUOUS = {"MIG", "TIG", "SEAM", "STICK", "ROPE", "ZIGZAG"}
+_REFERENCE_CONTINUOUS = {"SMOOTH_BEAD", "STACKED_DIMES"}
 
 
 def _clamp(value, minimum, maximum):
@@ -363,6 +365,156 @@ def _continuous(builder, data, props, style, cycles):
                 builder.face(vertices, uvs, heat_uvs, smooth=False)
 
 
+def _reference_quality(props, cycles, style, point_count, closed):
+    """Reserve enough crown samples for a curved groove, within the same budget.
+
+    Three quarters of each ring describe the visible crown.  The remaining
+    quarter closes the shallow underside.  Whole pattern repeats are sampled
+    evenly whenever the input-path detail and vertex budget permit it.
+    """
+    radial = int(_clamp(int(getattr(props, "radial_segments", 16)), 8, 48))
+    quality = getattr(props, "resolution", "BALANCED")
+    if quality == "DRAFT":
+        radial = max(12, min(16, radial))
+        samples = 24 if style == "STACKED_DIMES" else 12
+    elif quality == "HIGH":
+        radial = min(48, max(32, radial + radial // 2))
+        samples = 64 if style == "STACKED_DIMES" else 40
+    else:
+        radial = max(24, radial)
+        samples = 40 if style == "STACKED_DIMES" else 24
+    radial = min(48, ((radial + 3) // 4) * 4)
+    maximum = (_MAX_VERTICES - (0 if closed else 2)) // radial - (0 if closed else 1)
+    longitudinal = max(64, cycles * samples, point_count)
+    rounded = ((longitudinal + cycles - 1) // cycles) * cycles
+    if rounded <= maximum:
+        longitudinal = rounded
+    else:
+        longitudinal = max(1, maximum // cycles) * cycles
+        # A very detailed source path takes precedence over alignment to a
+        # whole number of samples per ripple.  The profile itself is periodic.
+        longitudinal = min(maximum, max(longitudinal, min(point_count, maximum)))
+    return radial, longitudinal
+
+
+def _dime_ridge(phase):
+    """Periodic rounded face followed by a narrow, steep trailing groove.
+
+    This is an asymmetric overlapping-scale profile, not the cosine ridge
+    used by TIG.  The value and first derivative match at the period boundary.
+    """
+    position = phase % 1.0
+    if position < 0.14:
+        return _smoothstep(position / 0.14)
+    if position < 0.80:
+        return 1.0 - 0.27 * _smoothstep((position - 0.14) / 0.66)
+    return 0.73 * (1.0 - _smoothstep((position - 0.80) / 0.20))
+
+
+def _reference_continuous(builder, data, props, style, cycles):
+    """Build the two screenshot-inspired styles as closed, connected skins.
+
+    Smooth Bead has broad melted lobes, a softly rounded crown and shallow
+    transitions.  Stacked Dimes has circularly bowed scale faces, crisp rear
+    crescents and small shoulder scallops.  No detached overlapping shells or
+    tangent displacement are needed, so the underside remains connected.
+    """
+    source_points, source_normals, closed, distance = data
+    radial, longitudinal = _reference_quality(props, cycles, style, len(source_points), closed)
+    ring_count = longitudinal if closed else longitudinal + 1
+    fractions = [index / longitudinal for index in range(ring_count)]
+    points, hints = _sample_data(source_points, source_normals, closed, distance, fractions)
+    _tangent, normals, binormals = _frames(points, hints, closed, props)
+    width = max(1.0e-6, float(props.width))
+    height = max(1.0e-6, float(props.thickness))
+    half_width = width * 0.5
+    offset = float(getattr(props, "normal_offset", 0.0))
+    variation = _clamp(float(getattr(props, "randomness", 0.12)), 0.0, 1.0)
+    profile = _clamp(float(getattr(props, "bead_profile", 0.65)), 0.0, 1.0)
+    seed = int(getattr(props, "seed", 42))
+    noise_width = _Noise(seed + 117, cycles, closed)
+    noise_height = _Noise(seed + 137, cycles, closed)
+    noise_center = _Noise(seed + 171, cycles, closed)
+    upper_count = radial * 3 // 4
+    lower_count = radial - upper_count
+    angles = [math.pi * side / upper_count for side in range(upper_count)]
+    angles.extend(math.pi + math.pi * side / lower_count for side in range(lower_count + 1))
+    rings, centers = [], []
+    for index, fraction in enumerate(fractions):
+        normal, binormal = normals[index], binormals[index]
+        n_width = noise_width(fraction)
+        n_height = noise_height(fraction)
+        n_center = noise_center(fraction)
+        center = points[index] + normal * offset
+        phase = fraction * cycles
+        taper = _taper(fraction, props, closed)
+        if style == "SMOOTH_BEAD":
+            center += binormal * (n_center * variation * half_width * 0.08 * taper)
+        centers.append(center)
+        ring = []
+        for side in range(radial):
+            angle = angles[side]
+            lateral, vertical = math.cos(angle), math.sin(angle)
+            top = max(0.0, vertical)
+            # An actual circular bow puts the sides of each scale behind its
+            # center, giving a C-shaped edge when seen from above.
+            bow = 1.0 - math.sqrt(max(0.0, 1.0 - 0.96 * lateral * lateral))
+            if style == "SMOOTH_BEAD":
+                local_phase = phase - (0.09 + profile * 0.15) * bow
+                local_phase += n_center * variation * 0.16
+                wave = 0.5 + 0.5 * math.cos(math.tau * local_phase)
+                lobe = wave * (1.25 - 0.25 * wave)
+                depth = 0.26 + 0.20 * profile
+                shoulder = 0.11 + 0.08 * profile
+                w_scale = (1.0 - shoulder * (1.0 - lobe)) * (1.0 + n_width * variation * 0.22)
+                h_scale = (1.0 - depth + depth * lobe) * (1.0 + n_height * variation * 0.28)
+                crown = top ** (0.82 + 0.14 * profile)
+                underside = vertical * 0.19
+            else:
+                local_phase = phase - (0.56 + profile * 0.48) * bow
+                local_phase += n_center * variation * 0.08
+                ridge = _dime_ridge(local_phase)
+                depth = 0.24 + 0.20 * profile
+                shoulder = (0.035 + 0.045 * profile) * abs(lateral) ** 4
+                w_scale = (1.0 - shoulder * (1.0 - ridge)) * (1.0 + n_width * variation * 0.10)
+                h_scale = (1.0 - depth + depth * ridge) * (1.0 + n_height * variation * 0.10)
+                crown = top ** 0.76
+                underside = vertical * 0.18
+            local_y = lateral * half_width * w_scale * taper
+            # Only the visible crown is scalloped.  The embedded lower skin
+            # is smooth and stays connected below every crescent groove.
+            local_z = (crown * h_scale if vertical >= 0.0 else underside) * height * taper
+            ring.append(builder.vertex(center + binormal * local_y + normal * local_z))
+        rings.append(ring)
+
+    for index in range(longitudinal):
+        following = (index + 1) % ring_count
+        u0, u1 = index / longitudinal, (index + 1) / longitudinal
+        for side in range(radial):
+            sn = (side + 1) % radial
+            a0, a1 = angles[side], angles[side + 1]
+            v0, v1 = a0 / math.tau, a1 / math.tau
+            h0, h1 = 0.5 + 0.5 * math.cos(a0), 0.5 + 0.5 * math.cos(a1)
+            builder.face(
+                (rings[index][side], rings[following][side], rings[following][sn], rings[index][sn]),
+                ((u0, v0), (u1, v0), (u1, v1), (u0, v1)),
+                ((u0, h0), (u1, h0), (u1, h1), (u0, h1)),
+            )
+    if not closed:
+        for endpoint in (0, -1):
+            cap_center = builder.vertex(centers[endpoint])
+            u = 0.0 if endpoint == 0 else 1.0
+            for side in range(radial):
+                sn = (side + 1) % radial
+                a0, a1 = angles[side], angles[side + 1]
+                vertices = (cap_center, rings[endpoint][side], rings[endpoint][sn])
+                uvs = ((0.5, 0.5), (0.5 + 0.5 * math.cos(a0), 0.5 + 0.5 * math.sin(a0)), (0.5 + 0.5 * math.cos(a1), 0.5 + 0.5 * math.sin(a1)))
+                heat_uvs = ((u, 0.5), (u, 0.5 + 0.5 * math.cos(a0)), (u, 0.5 + 0.5 * math.cos(a1)))
+                if endpoint == -1:
+                    vertices, uvs, heat_uvs = tuple(reversed(vertices)), tuple(reversed(uvs)), tuple(reversed(heat_uvs))
+                builder.face(vertices, uvs, heat_uvs, smooth=False)
+
+
 def _bead(builder, center, tangent, normal, binormal, rx, ry, rz, radial, latitude, fraction, path_length, bend, dimple):
     """A closed bead with one vertex at each pole and no collapsed quad rings."""
     upper = builder.vertex(center + normal * (rz * (1.0 - dimple)))
@@ -452,7 +604,7 @@ def generate_weld_mesh(path, props, mesh_name="ProWeld_Mesh"):
     Normal Offset, Roll and Flip Normal all operate in the path's frame.
     """
     style = getattr(props, "weld_style", "TIG")
-    if style not in _CONTINUOUS and style not in {"SPOT", "BEAD"}:
+    if style not in _CONTINUOUS and style not in _REFERENCE_CONTINUOUS and style not in {"SPOT", "BEAD"}:
         raise ValueError("Gaya las tidak dikenal: {}".format(style))
     data = _path_data(path)
     count = max(1, int(getattr(props, "pattern_count", 36)))
@@ -461,7 +613,9 @@ def generate_weld_mesh(path, props, mesh_name="ProWeld_Mesh"):
     if data[2]:
         cycles = max(3, cycles)
     builder = _Builder()
-    if style in _CONTINUOUS:
+    if style in _REFERENCE_CONTINUOUS:
+        _reference_continuous(builder, data, props, style, cycles)
+    elif style in _CONTINUOUS:
         _continuous(builder, data, props, style, cycles)
     else:
         _discrete(builder, data, props, style, cycles)

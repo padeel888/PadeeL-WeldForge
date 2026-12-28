@@ -1,7 +1,7 @@
 schema_version = "1.0.0"
 
 id = "padeel_weldforge"
-version = "1.0.1"
+version = "1.1.0"
 name = "PadeeL-WeldForge"
 tagline = "Draw procedural welds on mesh surfaces"
 maintainer = "PadeeL"

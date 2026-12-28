@@ -4,7 +4,7 @@
 
 - **Nama:** PadeeL-WeldForge.
 - **Pengembang dan pengelola:** PadeeL.
-- **Versi publik:** 1.0.1.
+- **Versi publik:** 1.1.0.
 - **Lisensi:** GPL-3.0-or-later; lihat LICENSE.
 
 Nama pengembang yang ditampilkan pada metadata add-on dan manifest Extension adalah **PadeeL**.
@@ -20,3 +20,7 @@ Notis lisensi sumber, identifier SPDX GPL-3.0-or-later, dan teks LICENSE tetap d
 ## Referensi penggunaan
 
 Welder dipakai sebagai referensi alur penggunaan. Kode dan aset komersial Welder tidak disertakan dalam paket ini.
+
+## Dua model tambahan pada 1.1.0
+
+Smooth Bead dan Stacked Dimes dikembangkan sebagai geometri prosedural berdasarkan dua referensi gambar yang diberikan pengguna. Nama preset menggambarkan tampilan bentuknya. File mesh asli dan ukuran sumber tidak tersedia, sehingga rekonstruksi ini tidak menyatakan kesamaan geometri 100%.

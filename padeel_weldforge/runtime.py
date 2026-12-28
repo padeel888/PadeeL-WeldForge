@@ -160,6 +160,11 @@ def material_preset_changed(props, context):
             props.metallic = preset["metallic"]
             props.roughness = preset["roughness"]
             props.heat_tint = preset["heat_tint"]
+            # Polished Steel has an intentionally clean, cool finish. Older
+            # presets omit these keys and retain their established behavior.
+            for key in ("bump_strength", "use_emission"):
+                if key in preset:
+                    setattr(props, key, preset[key])
         setting_changed(props, context, "material_preset")
     except (ValueError, ReferenceError, RuntimeError) as exc:
         set_status(props, str(exc), True)
