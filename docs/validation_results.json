@@ -1,0 +1,472 @@
+{
+  "product": "PadeeL-WeldForge",
+  "product_version": "1.0.1",
+  "report_date": "2026-12-29",
+  "target_blender_min": "2.82.0",
+  "target_latest_stable": "5.3.1",
+  "platform": "Linux x86-64",
+  "method": "Native Blender background processes; controlled viewport events and GPU state doubles where documented.",
+  "core_suites": [
+    {
+      "blender": "2.82 (sub 7)",
+      "python": "3.7.4 (default, Oct  8 2019, 15:23:02) \n[GCC 6.3.1 20170216 (Red Hat 6.3.1-3)]",
+      "tests": [
+        {
+          "name": "registration_rna",
+          "status": "passed"
+        },
+        {
+          "name": "eight_styles_open_closed_and_materials",
+          "status": "passed"
+        },
+        {
+          "name": "curve_generate_update_refresh_export_apply_remove",
+          "status": "passed"
+        },
+        {
+          "name": "selected_edges_generate_refresh",
+          "status": "passed"
+        },
+        {
+          "name": "joint_detect_generate_refresh",
+          "status": "passed"
+        },
+        {
+          "name": "surface_draw_reference_refresh_save_reopen",
+          "status": "passed"
+        },
+        {
+          "name": "unregister_reregister",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "blender": "2.93.18",
+      "python": "3.9.2 (default, Feb 25 2021, 12:19:39) \n[GCC 9.3.1 20200408 (Red Hat 9.3.1-2)]",
+      "tests": [
+        {
+          "name": "registration_rna",
+          "status": "passed"
+        },
+        {
+          "name": "eight_styles_open_closed_and_materials",
+          "status": "passed"
+        },
+        {
+          "name": "curve_generate_update_refresh_export_apply_remove",
+          "status": "passed"
+        },
+        {
+          "name": "selected_edges_generate_refresh",
+          "status": "passed"
+        },
+        {
+          "name": "joint_detect_generate_refresh",
+          "status": "passed"
+        },
+        {
+          "name": "surface_draw_reference_refresh_save_reopen",
+          "status": "passed"
+        },
+        {
+          "name": "unregister_reregister",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "blender": "3.6.23",
+      "python": "3.10.13 (main, Oct 14 2023, 02:46:59) [GCC 11.2.1 20220127 (Red Hat 11.2.1-9)]",
+      "tests": [
+        {
+          "name": "registration_rna",
+          "status": "passed"
+        },
+        {
+          "name": "eight_styles_open_closed_and_materials",
+          "status": "passed"
+        },
+        {
+          "name": "curve_generate_update_refresh_export_apply_remove",
+          "status": "passed"
+        },
+        {
+          "name": "selected_edges_generate_refresh",
+          "status": "passed"
+        },
+        {
+          "name": "joint_detect_generate_refresh",
+          "status": "passed"
+        },
+        {
+          "name": "surface_draw_reference_refresh_save_reopen",
+          "status": "passed"
+        },
+        {
+          "name": "unregister_reregister",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "blender": "4.2.23 LTS",
+      "python": "3.11.7 (main, Jun 11 2024, 12:31:01) [GCC 11.2.1 20220127 (Red Hat 11.2.1-9)]",
+      "tests": [
+        {
+          "name": "registration_rna",
+          "status": "passed"
+        },
+        {
+          "name": "eight_styles_open_closed_and_materials",
+          "status": "passed"
+        },
+        {
+          "name": "curve_generate_update_refresh_export_apply_remove",
+          "status": "passed"
+        },
+        {
+          "name": "selected_edges_generate_refresh",
+          "status": "passed"
+        },
+        {
+          "name": "joint_detect_generate_refresh",
+          "status": "passed"
+        },
+        {
+          "name": "surface_draw_reference_refresh_save_reopen",
+          "status": "passed"
+        },
+        {
+          "name": "unregister_reregister",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "blender": "4.3.2",
+      "python": "3.13.5 (main, Aug 10 2026, 12:06:59) [GCC 14.2.0]",
+      "tests": [
+        {
+          "name": "registration_rna",
+          "status": "passed"
+        },
+        {
+          "name": "eight_styles_open_closed_and_materials",
+          "status": "passed"
+        },
+        {
+          "name": "curve_generate_update_refresh_export_apply_remove",
+          "status": "passed"
+        },
+        {
+          "name": "selected_edges_generate_refresh",
+          "status": "passed"
+        },
+        {
+          "name": "joint_detect_generate_refresh",
+          "status": "passed"
+        },
+        {
+          "name": "surface_draw_reference_refresh_save_reopen",
+          "status": "passed"
+        },
+        {
+          "name": "unregister_reregister",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "blender": "4.5.18 LTS",
+      "python": "3.11.15 (main, Apr 25 2025, 12:39:20) [GCC 11.2.1 20220127 (Red Hat 11.2.1-9)]",
+      "tests": [
+        {
+          "name": "registration_rna",
+          "status": "passed"
+        },
+        {
+          "name": "eight_styles_open_closed_and_materials",
+          "status": "passed"
+        },
+        {
+          "name": "curve_generate_update_refresh_export_apply_remove",
+          "status": "passed"
+        },
+        {
+          "name": "selected_edges_generate_refresh",
+          "status": "passed"
+        },
+        {
+          "name": "joint_detect_generate_refresh",
+          "status": "passed"
+        },
+        {
+          "name": "surface_draw_reference_refresh_save_reopen",
+          "status": "passed"
+        },
+        {
+          "name": "unregister_reregister",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "blender": "5.3.1",
+      "python": "3.13.13 (main, Apr 25 2025, 12:39:20) [GCC 14.2.1 20250110 (Red Hat 14.2.1-11)]",
+      "tests": [
+        {
+          "name": "registration_rna",
+          "status": "passed"
+        },
+        {
+          "name": "eight_styles_open_closed_and_materials",
+          "status": "passed"
+        },
+        {
+          "name": "curve_generate_update_refresh_export_apply_remove",
+          "status": "passed"
+        },
+        {
+          "name": "selected_edges_generate_refresh",
+          "status": "passed"
+        },
+        {
+          "name": "joint_detect_generate_refresh",
+          "status": "passed"
+        },
+        {
+          "name": "surface_draw_reference_refresh_save_reopen",
+          "status": "passed"
+        },
+        {
+          "name": "unregister_reregister",
+          "status": "passed"
+        }
+      ]
+    }
+  ],
+  "graphics_suites": [
+    {
+      "runtime_label": "282",
+      "result": "GRAPHICS COMPAT RESULT: 5 checks passed on Blender 2.82 (sub 7)"
+    },
+    {
+      "runtime_label": "293",
+      "result": "GRAPHICS COMPAT RESULT: 5 checks passed on Blender 2.93.18"
+    },
+    {
+      "runtime_label": "36",
+      "result": "GRAPHICS COMPAT RESULT: 5 checks passed on Blender 3.6.23"
+    },
+    {
+      "runtime_label": "42",
+      "result": "GRAPHICS COMPAT RESULT: 5 checks passed on Blender 4.2.23 LTS"
+    },
+    {
+      "runtime_label": "43",
+      "result": "GRAPHICS COMPAT RESULT: 5 checks passed on Blender 4.3.2"
+    },
+    {
+      "runtime_label": "45",
+      "result": "GRAPHICS COMPAT RESULT: 5 checks passed on Blender 4.5.18 LTS"
+    },
+    {
+      "runtime_label": "531",
+      "result": "GRAPHICS COMPAT RESULT: 5 checks passed on Blender 5.3.1"
+    }
+  ],
+  "workflow_suites": [
+    {
+      "suite": "drawing_workflow",
+      "runtime_label": "282",
+      "passed_groups": 10,
+      "status": "passed",
+      "blender": "2.82 (sub 7)"
+    },
+    {
+      "suite": "drawing_workflow",
+      "runtime_label": "36",
+      "passed_groups": 10,
+      "status": "passed",
+      "blender": "3.6.23"
+    },
+    {
+      "suite": "drawing_workflow",
+      "runtime_label": "531",
+      "passed_groups": 10,
+      "status": "passed",
+      "blender": "5.3.1"
+    },
+    {
+      "suite": "interaction",
+      "runtime_label": "282",
+      "passed_groups": 7,
+      "status": "passed",
+      "blender": "2.82 (sub 7)",
+      "tests": [
+        "manual_cancel_exact_mesh_material_linked_duplicates_unapplied_panel_sidebar",
+        "navigation_two_stage_commit_release_ignored",
+        "pending_live_edit_restored_after_cancel",
+        "created_batch_cancel_restores_edit_mode",
+        "batch_relative_size_roll_preserves_individual_settings",
+        "creation_cancel_preserves_previous_weld_unapplied_panel",
+        "global_cleanup_and_deleted_target"
+      ]
+    },
+    {
+      "suite": "interaction",
+      "runtime_label": "36",
+      "passed_groups": 7,
+      "status": "passed",
+      "blender": "3.6.23",
+      "tests": [
+        "manual_cancel_exact_mesh_material_linked_duplicates_unapplied_panel_sidebar",
+        "navigation_two_stage_commit_release_ignored",
+        "pending_live_edit_restored_after_cancel",
+        "created_batch_cancel_restores_edit_mode",
+        "batch_relative_size_roll_preserves_individual_settings",
+        "creation_cancel_preserves_previous_weld_unapplied_panel",
+        "global_cleanup_and_deleted_target"
+      ]
+    },
+    {
+      "suite": "interaction",
+      "runtime_label": "531",
+      "passed_groups": 7,
+      "status": "passed",
+      "blender": "5.3.1",
+      "tests": [
+        "manual_cancel_exact_mesh_material_linked_duplicates_unapplied_panel_sidebar",
+        "navigation_two_stage_commit_release_ignored",
+        "pending_live_edit_restored_after_cancel",
+        "created_batch_cancel_restores_edit_mode",
+        "batch_relative_size_roll_preserves_individual_settings",
+        "creation_cancel_preserves_previous_weld_unapplied_panel",
+        "global_cleanup_and_deleted_target"
+      ]
+    }
+  ],
+  "limitations": [
+    "Not every Blender minor/patch version in the target range was run.",
+    "Windows/macOS and physical mouse/desktop GPU rendering were not directly tested."
+  ],
+  "installation_suites": [
+    {
+      "blender": "4.2.23 LTS",
+      "blender_build": "d0cbe84903e8",
+      "platform": "linux",
+      "machine": "x86_64",
+      "python": "3.11.7 (main, Jun 11 2024, 12:31:01) [GCC 11.2.1 20220127 (Red Hat 11.2.1-9)]",
+      "archive": "PadeeL-WeldForge_v1.0.1_Extension.zip",
+      "package_type": "extension",
+      "tests": [
+        "native_zip_install",
+        "enable",
+        "metadata",
+        "generate_curve_weld",
+        "disable",
+        "remove"
+      ],
+      "status": "passed"
+    },
+    {
+      "blender": "5.3.1",
+      "blender_build": "6dba84d904e6",
+      "platform": "linux",
+      "machine": "x86_64",
+      "python": "3.13.13 (main, Apr 25 2025, 12:39:20) [GCC 14.2.1 20250110 (Red Hat 14.2.1-11)]",
+      "archive": "PadeeL-WeldForge_v1.0.1_Extension.zip",
+      "package_type": "extension",
+      "tests": [
+        "native_zip_install",
+        "enable",
+        "metadata",
+        "generate_curve_weld",
+        "disable",
+        "remove"
+      ],
+      "status": "passed"
+    },
+    {
+      "blender": "2.82 (sub 7)",
+      "blender_build": "375c7dc4caf4",
+      "platform": "linux",
+      "machine": "x86_64",
+      "python": "3.7.4 (default, Oct  8 2019, 15:23:02) \n[GCC 6.3.1 20170216 (Red Hat 6.3.1-3)]",
+      "archive": "PadeeL-WeldForge_v1.0.1.zip",
+      "package_type": "legacy",
+      "tests": [
+        "native_zip_install",
+        "enable",
+        "metadata",
+        "generate_curve_weld",
+        "disable",
+        "remove"
+      ],
+      "status": "passed"
+    },
+    {
+      "blender": "3.6.23",
+      "blender_build": "e467db79ca8c",
+      "platform": "linux",
+      "machine": "x86_64",
+      "python": "3.10.13 (main, Oct 14 2023, 02:46:59) [GCC 11.2.1 20220127 (Red Hat 11.2.1-9)]",
+      "archive": "PadeeL-WeldForge_v1.0.1.zip",
+      "package_type": "legacy",
+      "tests": [
+        "native_zip_install",
+        "enable",
+        "metadata",
+        "generate_curve_weld",
+        "disable",
+        "remove"
+      ],
+      "status": "passed"
+    },
+    {
+      "blender": "5.3.1",
+      "blender_build": "6dba84d904e6",
+      "platform": "linux",
+      "machine": "x86_64",
+      "python": "3.13.13 (main, Apr 25 2025, 12:39:20) [GCC 14.2.1 20250110 (Red Hat 14.2.1-11)]",
+      "archive": "PadeeL-WeldForge_v1.0.1.zip",
+      "package_type": "legacy",
+      "tests": [
+        "native_zip_install",
+        "enable",
+        "metadata",
+        "generate_curve_weld",
+        "disable",
+        "remove"
+      ],
+      "status": "passed"
+    }
+  ],
+  "tested_production_sha256": {
+    "__init__.py": "1bd023a647db46b8a4c9d484594fa139df668d0c7c0922a5f927e81850b165f2",
+    "compat.py": "0171eaa73d071e5d5cfd435e3bf4bc64b58c0a5caeaa0a99e4f818b6013d5ce4",
+    "compat_graphics.py": "eb6b8cc11d449a5aa01774e46940b8a1e4816202d0afa90c14a1621c4a333674",
+    "constants.py": "acf0a2168fbc136193768eee8ca739c7a3f0254b637db8c8a905b971798bf71d",
+    "draw_operator.py": "3284fd600c7f30b515a7d8485c821ca74b1d41e76c14123000078f52b8a81e84",
+    "geometry.py": "2066edfc53b71f1e7b8ad56ad3a16149d56abf1374d8e6171934bfa902d51a06",
+    "icons/BEAD.png": "9ced5e32a28d92c84b71211ee6628c9c980bc6e313a200019b0ce007ea9e5098",
+    "icons/MIG.png": "0e69907fb0d557823ad14194fe0abc028d30d5a1489bdfb8c23134491dbe4ee0",
+    "icons/ROPE.png": "d4d3aa6e58c216bacb583cfd7aca6e0a72f53e73651bd716e55d084247f487df",
+    "icons/SEAM.png": "681081d7d10799ba7b4399474fc7d1445442fc69491437c1795fdb3c734ed8ab",
+    "icons/SPOT.png": "0e555b6b21fd4a04edeb5ee260726ea732cf18c2ad41bdb4698b915231f10c50",
+    "icons/STICK.png": "5a86fc7f03fab9d7750c990da52cc96c83cb0134e95e50da6b5cf1401861f703",
+    "icons/TIG.png": "b91f4307b284d7465b763f07766643b8f6263a1a9da1d5197e0d55d1b6f6ff86",
+    "icons/ZIGZAG.png": "0d678cd250a9c0cd119b639c957b9a2410bc0d5a4b34da9664832787c257a03b",
+    "interaction.py": "8b10dae5fc6dc861f706454e5a1f5f680c3769bd817fbda1451e319316f90c80",
+    "materials.py": "1bf7799b5e3dc77ecba0815d33f699d92e530b481cd4a68f2b93cf70a02f27c6",
+    "operators.py": "e5f8f698082239969ab4136f5e637a5df5664ead8862d1b23d9c20bc6ee83688",
+    "overlays.py": "d990fd5f9e83169adc1b42281cc86d36bb80ddec9bfd84e39a590244fdb3b1bc",
+    "pathing.py": "b3240f7a411f02591c48b103d8227920048d6607b3e43bf5d7a6842a4cd9a461",
+    "previews.py": "8bb49cd65aebb24937784b8888c0e8fe5462649394eb67295a6675c595441d7f",
+    "properties.py": "3ab21b52c4ed485ec92a01f73d6ae3318f9ffaba486e540e1deee98d9deb70eb",
+    "runtime.py": "eef8542e24943306f818ac1d6f624d595d5319328b66b2a028195f5f0038062b",
+    "surface.py": "6da804dd03f35ddb40334e6847452ed4f89795949dff3a8ebc633c6add29dcb9",
+    "ui.py": "e6e620b2414108c76747a283c9a905f7ec1ec5e4be22ad7ee2b1801e7526047d"
+  }
+}

@@ -1,0 +1,468 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+"""Clean procedural weld surfaces, built without changing source objects.
+
+The six continuous styles use one connected skin.  The two discrete styles
+use closed beads with a single vertex at each pole.  Path extraction and
+length trimming deliberately live outside this module.
+"""
+
+import math
+import random
+
+import bpy
+import bmesh
+from mathutils import Quaternion, Vector
+
+
+_EPS = 1.0e-10
+_MAX_VERTICES = 180000
+_CONTINUOUS = {"MIG", "TIG", "SEAM", "STICK", "ROPE", "ZIGZAG"}
+
+
+def _clamp(value, minimum, maximum):
+    return max(minimum, min(maximum, value))
+
+
+def _smoothstep(value):
+    value = _clamp(value, 0.0, 1.0)
+    return value * value * (3.0 - 2.0 * value)
+
+
+def _safe_unit(vector, fallback):
+    if vector.length_squared > _EPS * _EPS:
+        return vector.normalized()
+    return fallback.copy()
+
+
+def _path_data(path):
+    """Copy, validate and remove consecutive duplicate input samples."""
+    source_points = list(path.points)
+    source_normals = list(getattr(path, "normals", []) or [])
+    if source_normals and len(source_normals) != len(source_points):
+        raise ValueError("Jumlah normal jalur tidak sesuai dengan jumlah titik.")
+    points, normals = [], []
+    for index, point in enumerate(source_points):
+        point = Vector(point)
+        if not all(math.isfinite(component) for component in point):
+            raise ValueError("Jalur las memiliki koordinat yang tidak valid.")
+        if points and (point - points[-1]).length_squared < _EPS * _EPS:
+            continue
+        points.append(point.copy())
+        if source_normals:
+            normal = Vector(source_normals[index])
+            if not all(math.isfinite(component) for component in normal):
+                raise ValueError("Jalur las memiliki normal yang tidak valid.")
+            normals.append(normal.copy())
+    closed = bool(getattr(path, "closed", False))
+    if closed and len(points) > 2 and (points[0] - points[-1]).length < _EPS:
+        points.pop()
+        if normals:
+            normals.pop()
+    if len(points) < (3 if closed else 2):
+        raise ValueError("Jalur las membutuhkan sedikitnya dua titik berbeda.")
+    distance = [0.0]
+    stop = len(points) if closed else len(points) - 1
+    for index in range(stop):
+        distance.append(distance[-1] + (points[(index + 1) % len(points)] - points[index]).length)
+    if distance[-1] < 1.0e-8:
+        raise ValueError("Jalur las terlalu pendek untuk dibuat.")
+    return points, normals, closed, distance
+
+
+def _sample_data(points, normals, closed, distance, fractions):
+    """Resample at supplied arclength fractions; never trim the path here."""
+    result, result_normals = [], []
+    segment = 0
+    for fraction in fractions:
+        position = _clamp(fraction, 0.0, 1.0) * distance[-1]
+        while segment < len(distance) - 2 and distance[segment + 1] < position:
+            segment += 1
+        following = (segment + 1) % len(points)
+        span = distance[segment + 1] - distance[segment]
+        blend = (position - distance[segment]) / span if span > _EPS else 0.0
+        result.append(points[segment].lerp(points[following], blend))
+        if normals:
+            interpolated = normals[segment].lerp(normals[following], blend)
+            result_normals.append(_safe_unit(interpolated, normals[segment]))
+    return result, result_normals
+
+
+def _tangents(points, closed):
+    result = []
+    for index, point in enumerate(points):
+        previous = points[(index - 1) % len(points)] if index > 0 or closed else point
+        following = points[(index + 1) % len(points)] if index < len(points) - 1 or closed else point
+        backward = point - previous
+        forward = following - point
+        if backward.length_squared > _EPS * _EPS:
+            backward.normalize()
+        if forward.length_squared > _EPS * _EPS:
+            forward.normalize()
+        tangent = backward + forward
+        if tangent.length_squared < _EPS * _EPS:
+            tangent = forward if forward.length_squared > _EPS * _EPS else backward
+        result.append(_safe_unit(tangent, Vector((1.0, 0.0, 0.0))))
+    return result
+
+
+def _project_normal(normal, tangent):
+    return normal - tangent * normal.dot(tangent)
+
+
+def _frames(points, supplied_normals, closed, props, tangent_hints=None):
+    """Surface-aligned frames with transport fallback and closed-loop correction."""
+    tangents = tangent_hints if tangent_hints is not None else _tangents(points, closed)
+    mode = getattr(props, "normal_mode", "SURFACE")
+    reference = {
+        "X": Vector((1.0, 0.0, 0.0)),
+        "Y": Vector((0.0, 1.0, 0.0)),
+        "Z": Vector((0.0, 0.0, 1.0)),
+    }.get(mode, Vector((0.0, 0.0, 1.0)))
+    surface = mode == "SURFACE" and len(supplied_normals) == len(points)
+    initial = supplied_normals[0] if surface else reference
+    initial = _project_normal(initial, tangents[0])
+    if initial.length_squared < 1.0e-12:
+        fallback = min(
+            (Vector((1, 0, 0)), Vector((0, 1, 0)), Vector((0, 0, 1))),
+            key=lambda axis: abs(axis.dot(tangents[0])),
+        )
+        initial = _project_normal(fallback, tangents[0])
+    normals = [initial.normalized()]
+    for index in range(1, len(points)):
+        rotation = tangents[index - 1].rotation_difference(tangents[index])
+        transported = _project_normal(rotation @ normals[-1], tangents[index])
+        transported = _safe_unit(transported, normals[-1])
+        if surface:
+            candidate = _project_normal(supplied_normals[index], tangents[index])
+        elif mode != "SURFACE":
+            candidate = _project_normal(reference, tangents[index])
+        else:
+            candidate = transported
+        if candidate.length_squared < 1.0e-10:
+            candidate = transported
+        else:
+            candidate.normalize()
+            # Normal averaging at hard edges can switch sign.  Keep the frame
+            # continuous; Flip Normal remains an explicit artist control.
+            if candidate.dot(transported) < -0.2:
+                candidate.negate()
+        normals.append(candidate)
+
+    # Parallel transport may accumulate twist on a non-planar closed curve.
+    # Spread the closing correction around the loop instead of leaving a seam.
+    if closed and not surface and mode == "SURFACE" and len(points) > 2:
+        closing = tangents[-1].rotation_difference(tangents[0]) @ normals[-1]
+        closing = _safe_unit(_project_normal(closing, tangents[0]), normals[0])
+        correction = math.atan2(
+            tangents[0].dot(closing.cross(normals[0])),
+            _clamp(closing.dot(normals[0]), -1.0, 1.0),
+        )
+        for index in range(1, len(normals)):
+            normals[index] = Quaternion(tangents[index], correction * index / len(normals)) @ normals[index]
+
+    roll = float(getattr(props, "roll", 0.0))
+    if getattr(props, "flip_normal", False):
+        roll += math.pi
+    binormals = []
+    for index, tangent in enumerate(tangents):
+        normal = Quaternion(tangent, roll) @ normals[index] if roll else normals[index]
+        binormal = tangent.cross(normal).normalized()
+        normal = binormal.cross(tangent).normalized()
+        normals[index] = normal
+        binormals.append(binormal)
+    return tangents, normals, binormals
+
+
+class _Builder:
+    def __init__(self):
+        self.vertices = []
+        self.faces = []
+        self.uvs = []
+        self.heat_uvs = []
+        self.smooth = []
+
+    def vertex(self, coordinate):
+        self.vertices.append(tuple(coordinate))
+        return len(self.vertices) - 1
+
+    def face(self, vertices, uvs, heat_uvs, smooth=True):
+        self.faces.append(tuple(vertices))
+        self.uvs.append(tuple(uvs))
+        self.heat_uvs.append(tuple(heat_uvs))
+        self.smooth.append(smooth)
+
+    def mesh(self, name, smooth):
+        mesh = bpy.data.meshes.new(name)
+        try:
+            mesh.from_pydata(self.vertices, [], self.faces)
+            mesh.update(calc_edges=True)
+            regular = mesh.uv_layers.new(name="UVMap")
+            heat = mesh.uv_layers.new(name="PWS_Heat")
+            for polygon, uvs, heat_uvs, face_smooth in zip(mesh.polygons, self.uvs, self.heat_uvs, self.smooth):
+                polygon.use_smooth = bool(smooth and face_smooth)
+                for loop_index, uv, heat_uv in zip(polygon.loop_indices, uvs, heat_uvs):
+                    regular.data[loop_index].uv = uv
+                    heat.data[loop_index].uv = heat_uv
+            mesh.uv_layers.active = regular
+            regular.active_render = True
+            # Recalculate from the closed surface rather than relying on a
+            # version-specific auto-smooth property.
+            bm = bmesh.new()
+            try:
+                bm.from_mesh(mesh)
+                bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+                bm.to_mesh(mesh)
+            finally:
+                bm.free()
+            mesh.update()
+            return mesh
+        except Exception:
+            bpy.data.meshes.remove(mesh)
+            raise
+
+
+class _Noise:
+    """Seeded, smoothly interpolated variation that also wraps on loops."""
+    def __init__(self, seed, count, closed):
+        rng = random.Random(seed)
+        self.values = [rng.uniform(-1.0, 1.0) for _ in range(max(4, count) + 1)]
+        if closed:
+            self.values[-1] = self.values[0]
+
+    def __call__(self, fraction):
+        value = _clamp(fraction, 0.0, 1.0) * (len(self.values) - 1)
+        index = min(len(self.values) - 2, int(value))
+        blend = _smoothstep(value - index)
+        return self.values[index] * (1.0 - blend) + self.values[index + 1] * blend
+
+
+def _taper(fraction, props, closed):
+    if closed:
+        return 1.0
+    start = _clamp(float(getattr(props, "taper_start", 0.04)), 0.0, 0.45)
+    end = _clamp(float(getattr(props, "taper_end", 0.04)), 0.0, 0.45)
+    scale = 1.0
+    if start > 0.0:
+        scale *= 0.18 + 0.82 * _smoothstep(fraction / start)
+    if end > 0.0:
+        scale *= 0.18 + 0.82 * _smoothstep((1.0 - fraction) / end)
+    return scale
+
+
+def _quality(props, cycles):
+    quality = getattr(props, "resolution", "BALANCED")
+    radial = int(_clamp(int(getattr(props, "radial_segments", 16)), 8, 48))
+    if quality == "DRAFT":
+        radial = min(radial, 12)
+        longitudinal = max(32, cycles * 6)
+    elif quality == "HIGH":
+        radial = min(48, max(24, radial + radial // 2))
+        longitudinal = max(128, cycles * 20)
+    else:
+        longitudinal = max(64, cycles * 12)
+    longitudinal = min(int(longitudinal), max(32, _MAX_VERTICES // radial - 2))
+    return radial, longitudinal
+
+
+def _continuous(builder, data, props, style, cycles):
+    source_points, source_normals, closed, distance = data
+    radial, longitudinal = _quality(props, cycles)
+    # Preserve bends that are more detailed than the pattern itself.
+    longitudinal = min(_MAX_VERTICES // radial - 2, max(longitudinal, len(source_points)))
+    ring_count = longitudinal if closed else longitudinal + 1
+    fractions = [index / longitudinal for index in range(ring_count)]
+    points, hints = _sample_data(source_points, source_normals, closed, distance, fractions)
+    tangents, normals, binormals = _frames(points, hints, closed, props)
+    width = max(1.0e-6, float(props.width))
+    height = max(1.0e-6, float(props.thickness))
+    half_width = width * 0.5
+    offset = float(getattr(props, "normal_offset", 0.0))
+    variation = _clamp(float(getattr(props, "randomness", 0.12)), 0.0, 1.0)
+    profile = _clamp(float(getattr(props, "bead_profile", 0.65)), 0.0, 1.0)
+    seed = int(getattr(props, "seed", 42))
+    noise_width = _Noise(seed + 17, cycles, closed)
+    noise_height = _Noise(seed + 37, cycles, closed)
+    noise_center = _Noise(seed + 71, cycles, closed)
+    rings, centers = [], []
+    for index, fraction in enumerate(fractions):
+        tangent, normal, binormal = tangents[index], normals[index], binormals[index]
+        n_width, n_height, n_center = noise_width(fraction), noise_height(fraction), noise_center(fraction)
+        center = points[index] + normal * offset
+        phase = fraction * cycles
+        taper = _taper(fraction, props, closed)
+        if style == "ZIGZAG":
+            center += binormal * (math.sin(phase * math.tau) * half_width * 0.60)
+        elif style == "STICK":
+            center += binormal * (n_center * half_width * variation * 0.30)
+        centers.append(center)
+        ring = []
+        for side in range(radial):
+            angle = math.tau * side / radial
+            lateral, vertical = math.cos(angle), math.sin(angle)
+            top = max(0.0, vertical)
+            w_scale = 1.0 + n_width * variation * 0.08
+            h_scale = 1.0 + n_height * variation * 0.10
+            if style in {"TIG", "MIG"}:
+                # The ripple phase bends across the crown, so a top view shows
+                # actual crescent-shaped scales rather than straight rings.
+                bend = (0.12 + profile * 0.31) if style == "TIG" else (0.10 + profile * 0.23)
+                local_phase = phase - bend * lateral * lateral
+                if style == "MIG":
+                    local_phase += n_center * variation * 0.10
+                wave = (0.5 + 0.5 * math.cos(math.tau * local_phase))
+                ridge = wave ** (2.8 if style == "TIG" else 1.7)
+                amplitude = (0.19 + 0.23 * profile) if style == "TIG" else (0.17 + 0.20 * profile)
+                h_scale *= 1.0 - amplitude + amplitude * ridge
+                w_scale *= 0.94 + 0.06 * ridge
+            elif style == "STICK":
+                wave = math.cos(math.tau * phase + n_center * 0.6)
+                h_scale *= 0.91 + 0.12 * wave + n_height * variation * 0.26
+                w_scale *= 0.96 + n_width * variation * 0.20
+            elif style == "ROPE":
+                spiral = math.cos(2.0 * angle - math.tau * phase)
+                h_scale *= 0.90 + (0.13 + 0.13 * profile) * spiral
+                w_scale *= 0.94 + (0.10 + 0.10 * profile) * spiral
+            elif style == "ZIGZAG":
+                h_scale *= 0.90 + 0.10 * math.cos(phase * math.tau) ** 2
+            else:
+                h_scale *= 0.98 + 0.02 * math.cos(phase * math.tau)
+            # A broad crown and a shallow underside make the seam sit into
+            # the contact area. The skin remains a closed ellipse-like tube.
+            crown = top ** 0.85 if vertical >= 0.0 else vertical * 0.24
+            local_y = lateral * half_width * max(0.2, w_scale) * taper
+            local_z = crown * height * max(0.2, h_scale) * taper
+            ring.append(builder.vertex(center + binormal * local_y + normal * local_z))
+        rings.append(ring)
+
+    for index in range(longitudinal):
+        following = (index + 1) % ring_count
+        u0, u1 = index / longitudinal, (index + 1) / longitudinal
+        for side in range(radial):
+            sn = (side + 1) % radial
+            v0, v1 = side / radial, (side + 1) / radial
+            h0 = 0.5 + 0.5 * math.cos(math.tau * v0)
+            h1 = 0.5 + 0.5 * math.cos(math.tau * v1)
+            builder.face(
+                (rings[index][side], rings[following][side], rings[following][sn], rings[index][sn]),
+                ((u0, v0), (u1, v0), (u1, v1), (u0, v1)),
+                ((u0, h0), (u1, h0), (u1, h1), (u0, h1)),
+            )
+    if not closed:
+        for endpoint in (0, -1):
+            cap_center = builder.vertex(centers[endpoint])
+            u = 0.0 if endpoint == 0 else 1.0
+            for side in range(radial):
+                sn = (side + 1) % radial
+                v0, v1 = side / radial, (side + 1) / radial
+                a0, a1 = math.tau * v0, math.tau * v1
+                vertices = (cap_center, rings[endpoint][side], rings[endpoint][sn])
+                uvs = ((0.5, 0.5), (0.5 + 0.5 * math.cos(a0), 0.5 + 0.5 * math.sin(a0)), (0.5 + 0.5 * math.cos(a1), 0.5 + 0.5 * math.sin(a1)))
+                heat_uvs = ((u, 0.5), (u, 0.5 + 0.5 * math.cos(a0)), (u, 0.5 + 0.5 * math.cos(a1)))
+                if endpoint == -1:
+                    vertices, uvs, heat_uvs = tuple(reversed(vertices)), tuple(reversed(uvs)), tuple(reversed(heat_uvs))
+                builder.face(vertices, uvs, heat_uvs, smooth=False)
+
+
+def _bead(builder, center, tangent, normal, binormal, rx, ry, rz, radial, latitude, fraction, path_length, bend, dimple):
+    """A closed bead with one vertex at each pole and no collapsed quad rings."""
+    upper = builder.vertex(center + normal * (rz * (1.0 - dimple)))
+    lower = builder.vertex(center - normal * (rz * 0.30))
+    rings = []
+    heat_values = {}
+    for level in range(1, latitude):
+        phi = math.pi * level / latitude
+        sin_phi, cos_phi = math.sin(phi), math.cos(phi)
+        ring = []
+        for side in range(radial):
+            angle = math.tau * side / radial
+            forward = math.cos(angle) * sin_phi
+            lateral = math.sin(angle) * sin_phi
+            z = cos_phi * rz
+            if cos_phi >= 0.0:
+                z -= dimple * rz * max(0.0, cos_phi) ** 8
+            else:
+                z *= 0.30
+            shift = -bend * rx * lateral * lateral
+            vertex = builder.vertex(center + tangent * (forward * rx + shift) + binormal * (lateral * ry) + normal * z)
+            ring.append(vertex)
+            heat_values[vertex] = (fraction + (forward * rx + shift) / path_length, 0.5 + 0.5 * lateral)
+        rings.append(ring)
+    heat_values[upper] = heat_values[lower] = (fraction, 0.5)
+    for side in range(radial):
+        sn = (side + 1) % radial
+        v0, v1 = side / radial, (side + 1) / radial
+        face = (upper, rings[0][side], rings[0][sn])
+        builder.face(face, (((v0 + v1) * 0.5, 0), (v0, 1 / latitude), (v1, 1 / latitude)), [heat_values[v] for v in face])
+        for level in range(len(rings) - 1):
+            p0, p1 = (level + 1) / latitude, (level + 2) / latitude
+            face = (rings[level][side], rings[level + 1][side], rings[level + 1][sn], rings[level][sn])
+            builder.face(face, ((v0, p0), (v0, p1), (v1, p1), (v1, p0)), [heat_values[v] for v in face])
+        face = (lower, rings[-1][sn], rings[-1][side])
+        builder.face(face, (((v0 + v1) * 0.5, 1), (v1, 1 - 1 / latitude), (v0, 1 - 1 / latitude)), [heat_values[v] for v in face])
+
+
+def _discrete(builder, data, props, style, cycles):
+    source_points, source_normals, closed, distance = data
+    radial, _longitudinal = _quality(props, cycles)
+    latitude = max(6, radial // 2)
+    while cycles * (radial * (latitude - 1) + 2) > _MAX_VERTICES and radial > 8:
+        radial -= 2
+        latitude = max(6, radial // 2)
+    width = max(1.0e-6, float(props.width))
+    height = max(1.0e-6, float(props.thickness))
+    rx = width * (0.52 if style == "SPOT" else 0.44)
+    ry = width * 0.50
+    rz = height * (0.58 if style == "SPOT" else 0.90)
+    margin = min(0.40, rx / distance[-1]) if not closed else 0.0
+    if closed:
+        fractions = [index / cycles for index in range(cycles)]
+    elif cycles == 1:
+        fractions = [0.5]
+    else:
+        fractions = [margin + (1.0 - margin * 2.0) * index / max(1, cycles - 1) for index in range(cycles)]
+    points, hints = _sample_data(source_points, source_normals, closed, distance, fractions)
+    # Derive tangents from the actual source path, not chords between beads.
+    # This also gives a single spot the correct orientation at the midpoint.
+    _unused, tangent_hints = _sample_data(source_points, _tangents(source_points, closed), closed, distance, fractions)
+    tangents, normals, binormals = _frames(points, hints, closed, props, tangent_hints)
+    rng = random.Random(int(getattr(props, "seed", 42)))
+    variation = _clamp(float(getattr(props, "randomness", 0.12)), 0.0, 1.0)
+    profile = _clamp(float(getattr(props, "bead_profile", 0.65)), 0.0, 1.0)
+    offset = float(getattr(props, "normal_offset", 0.0))
+    for index, fraction in enumerate(fractions):
+        jitter = rng.uniform(-1.0, 1.0) * variation
+        scale = _taper(fraction, props, closed)
+        center = points[index] + normals[index] * offset
+        _bead(
+            builder, center, tangents[index], normals[index], binormals[index],
+            rx * (1.0 + jitter * 0.12) * scale,
+            ry * (1.0 + jitter * 0.10) * scale,
+            rz * (1.0 + jitter * 0.15) * scale,
+            radial, latitude, fraction, distance[-1],
+            (0.20 + profile * 0.55) if style == "BEAD" else 0.0,
+            (0.12 + profile * 0.25) if style == "SPOT" else 0.0,
+        )
+
+
+def generate_weld_mesh(path, props, mesh_name="ProWeld_Mesh"):
+    """Return an independent weld mesh for an already-trimmed local-space path.
+
+    Pattern Count is divided by Spacing to produce the number of repeats.
+    A hard vertex budget keeps unusually dense input usable in the viewport.
+    Normal Offset, Roll and Flip Normal all operate in the path's frame.
+    """
+    style = getattr(props, "weld_style", "TIG")
+    if style not in _CONTINUOUS and style not in {"SPOT", "BEAD"}:
+        raise ValueError("Gaya las tidak dikenal: {}".format(style))
+    data = _path_data(path)
+    count = max(1, int(getattr(props, "pattern_count", 36)))
+    spacing = max(0.10, float(getattr(props, "spacing", 0.75)))
+    cycles = int(_clamp(round(count / spacing), 1, 400))
+    if data[2]:
+        cycles = max(3, cycles)
+    builder = _Builder()
+    if style in _CONTINUOUS:
+        _continuous(builder, data, props, style, cycles)
+    else:
+        _discrete(builder, data, props, style, cycles)
+    return builder.mesh(mesh_name, bool(getattr(props, "use_smooth", True)))

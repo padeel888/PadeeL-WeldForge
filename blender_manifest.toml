@@ -1,0 +1,18 @@
+schema_version = "1.0.0"
+
+id = "padeel_weldforge"
+version = "1.0.1"
+name = "PadeeL-WeldForge"
+tagline = "Draw procedural welds on mesh surfaces"
+maintainer = "PadeeL"
+type = "add-on"
+tags = ["Modeling", "Add Mesh", "Material"]
+
+# The Extension package uses Blender's extension system introduced in 4.2.
+# The separately built legacy add-on package supports earlier Blender versions.
+blender_version_min = "4.2.0"
+
+license = ["SPDX:GPL-3.0-or-later"]
+
+# Original-project attribution and modification history are in CREDITS.md.
+# This package needs no network, clipboard, or external-file permissions.

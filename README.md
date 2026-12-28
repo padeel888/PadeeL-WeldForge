@@ -1,293 +1,148 @@
-# PadeeL Weld
+# PadeeL-WeldForge
 
 **Draw. Weld. Create.**
 
-![Version](https://img.shields.io/badge/Version-1.1.0-blue?style=flat-square)
-![Blender](https://img.shields.io/badge/Blender-3.6.x-orange?style=flat-square&logo=blender)
-![Python](https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white)
-![License](https://img.shields.io/badge/License-GPL--3.0-green?style=flat-square)
-![Open Source](https://img.shields.io/badge/Open%20Source-Yes-brightgreen?style=flat-square)
+![Versi](https://img.shields.io/badge/versi-1.0.1-2d9d78)
+![Target Blender](https://img.shields.io/badge/Blender-2.82%E2%80%935.3.1-e87d0d?logo=blender&logoColor=white)
+![Lisensi](https://img.shields.io/badge/lisensi-GPL--3.0--or--later-blue)
 
-## 📖 About
+**PadeeL-WeldForge** membantu kamu membuat detail las di Blender tanpa menyusun tonjolannya satu per satu. Gambar jalurnya langsung di permukaan model, ikuti curve atau edge yang sudah ada, atau ambil sambungan dari dua mesh. Setelah itu, atur bentuk, ukuran, dan materialnya sampai cocok dengan asetmu.
 
-**PadeeL Weld** adalah add-on Blender yang dirancang untuk mempermudah pembuatan detail las 3D secara prosedural, tanpa harus modeling setiap bagian secara manual.
+Dikembangkan dan dikelola oleh **PadeeL**. Cocok untuk rangka besi, pipa, mesin, prop industrial, dan detail hard-surface.
 
-Mulai dari sambungan pipa, rangka besi, mesin, hingga berbagai aset industrial, kamu bisa membuat detail las dengan lebih cepat dan tetap punya kontrol penuh terhadap hasilnya.
+## Fitur utama
 
-Cukup pilih objek atau gambar jalur las langsung di permukaan mesh, sesuaikan pengaturannya, dan buat detail sesuai kebutuhanmu.
-
-Dibuat untuk membantu workflow hard-surface artist, 3D modeler, environment artist, dan game developer.
-
-**Less manual modeling. More creative freedom.**
-
----
-## 💬 Contact & Community
-
-Punya pertanyaan, menemukan bug, atau punya ide fitur baru
-untuk PadeeL Weld? Jangan ragu untuk menghubungi saya
-atau bergabung dengan komunitas Discord.
-
-[![Discord Profile](https://img.shields.io/badge/Contact-PadeeL-5865F2?style=for-the-badge&logo=discord&logoColor=white)](https://discord.com/users/1153742490659205220)
-[![Discord Server](https://img.shields.io/badge/Join-Discord%20Server-5865F2?style=for-the-badge&logo=discord&logoColor=white)](https://discord.gg/FUQxM5mER6)
-
-Terbuka untuk feedback, saran fitur, diskusi,
-dan berbagai peluang kolaborasi.
-
-Let's build something awesome together!
-
----
-
-## ✨ Key Features
-
-| Fitur | Deskripsi |
+| Fitur | Yang bisa kamu lakukan |
 |---|---|
-| Draw Weld | Gambar jalur las langsung di permukaan objek menggunakan mouse. |
-| Auto Weld | Deteksi sambungan antara dua objek secara otomatis. |
-| 8 Welding Styles | Pilihan gaya las dengan karakteristik yang berbeda. |
-| Interactive Controls | Atur ukuran dan rotasi langsung di viewport. |
-| Live Update | Lihat perubahan hasil las secara langsung. |
-| Customizable Geometry | Atur lebar, ketebalan, panjang, dan jarak pola las. |
-| Procedural Materials | Material logam dengan efek heat tint yang bisa disesuaikan. |
-| Surface Alignment | Orientasi las mengikuti permukaan objek. |
-| Refresh Source | Perbarui jalur las setelah objek sumber mengalami perubahan. |
-| Non-Destructive Workflow | Edit hasil las tanpa merusak objek aslinya. |
-| Quality Settings | Sesuaikan tingkat detail geometri dengan kebutuhan proyek. |
-| Apply Weld | Ubah hasil las prosedural menjadi mesh biasa. |
+| **Draw Weld** | Gambar jalur las di permukaan mesh dengan klik kiri dan drag. |
+| **Generate** | Buat las dari dua mesh yang berpotongan atau cukup berdekatan. |
+| **Curve & Selected Edges** | Tentukan jalur sendiri untuk sambungan yang perlu lebih presisi. |
+| **8 gaya las** | Pilih MIG, TIG, Stick, Spot, Seam, Rope, Zigzag, atau Bead. |
+| **Auto Adjust** | Sesudah membuat las, langsung atur Size lalu Roll menggunakan mouse. |
+| **Live Update** | Ubah pengaturan di panel dan lihat hasil setelah jeda singkat. |
+| **Pola yang bisa diatur** | Sesuaikan lebar, tinggi, panjang, kerapatan ripple, spacing, variasi, dan taper. |
+| **Material prosedural** | Atur warna logam, roughness, heat tint, detail mikro, dan glow. |
+| **Refresh Source** | Baca ulang sumber atau proyeksikan kembali jalur Draw setelah sumber diedit. |
+| **Hasil terpisah** | Edit las secara mandiri, ekspor jalurnya ke Curve, atau Apply menjadi mesh statis. |
 
----
+## Pilih file unduhan
 
-## 🔥 Welding Styles
+Buka **[Releases](https://github.com/padeel888/PadeeL-WeldForge/releases)** dan pilih paket sesuai versi Blender:
 
-PadeeL Weld menyediakan 8 gaya las yang bisa kamu sesuaikan dengan kebutuhan modeling.
-
-| Style | Karakteristik |
+| Blender | Paket instalasi |
 |---|---|
-| MIG | Pola las berulang dengan tampilan industrial. |
-| TIG | Pola las halus, rapi, dan berlapis. |
-| Stick | Pola las kasar dengan variasi bentuk organik. |
-| Spot | Titik-titik las pada permukaan objek. |
-| Seam | Sambungan las memanjang dan menyatu. |
-| Rope | Pola las menyerupai lilitan tali. |
-| Zigzag | Pola las dengan gerakan menyamping. |
-| Bead | Butiran las yang tersusun berulang. |
+| **2.82–4.1** | `PadeeL-WeldForge_v1.0.1.zip` — format add-on klasik. |
+| **4.2–5.3.1** | `PadeeL-WeldForge_v1.0.1_Extension.zip` — format Extension. |
 
-Setiap gaya memiliki pengaturan yang bisa disesuaikan, jadi kamu tidak terbatas pada satu bentuk preset saja.
+ZIP **GitHub Source** ditujukan untuk membaca, mengembangkan, atau membangun ulang proyek. Untuk memasang add-on, gunakan salah satu ZIP instalasi di atas. **ZIP instalasi tidak perlu diekstrak.**
 
----
+Rentang target ini mengacu pada rilis stabil yang tersedia pada **29 Desember 2026**. Versi yang benar-benar dijalankan, jenis pemeriksaan, dan batas pengujiannya dicatat di [laporan kompatibilitas](docs/COMPATIBILITY_ID.md).
 
-## 📦 Installation
+## Instalasi
 
-1. Buka halaman **Releases** pada repository ini.
-2. Download file ZIP versi terbaru.
-3. Buka Blender.
-4. Masuk ke **Edit → Preferences → Add-ons**.
-5. Klik **Install**.
-6. Pilih file ZIP yang sudah di-download.
-7. Aktifkan add-on melalui checkbox.
-8. Kembali ke 3D Viewport dan tekan **N** untuk membuka sidebar.
-9. Buka tab **PRO WELD STUDIO**.
+### Blender 2.82–4.1
 
-> Tidak perlu mengekstrak file ZIP sebelum instalasi.
+1. Buka **Edit → Preferences → Add-ons**.
+2. Klik **Install…**, lalu pilih ZIP add-on klasik.
+3. Aktifkan **PadeeL-WeldForge**.
+4. Kembali ke 3D Viewport, tekan **N**, lalu buka tab **PadeeL-WeldForge**.
 
-Jika sebelumnya sudah menggunakan versi lama, nonaktifkan versi tersebut sebelum memasang versi terbaru.
+### Blender 4.2 ke atas
 
----
+1. Buka **Edit → Preferences → Get Extensions**.
+2. Buka menu di kanan atas, lalu pilih **Install from Disk…**.
+3. Pilih ZIP Extension dan pastikan add-on aktif.
+4. Tekan **N** di 3D Viewport, lalu buka **PadeeL-WeldForge**.
 
-## 🚀 Getting Started
+Untuk upgrade, nonaktifkan versi sebelumnya terlebih dahulu, termasuk PRO WELD STUDIO jika masih aktif. Install paket baru, lalu restart Blender. Gunakan satu format instalasi saja dalam satu Blender agar operator dan properti tidak terdaftar dua kali.
 
-### Method 01 — Automatic Weld
+## Mulai dari Draw Weld
 
-Cara cepat untuk membuat las di antara dua objek.
+1. Pilih objek Mesh dalam **Object Mode**.
+2. Pilih gaya las, misalnya **TIG**.
+3. Klik **Draw Weld** dan pindahkan pointer ke area model.
+4. Tahan klik kiri untuk menggambar di permukaan. Lepaskan untuk mengakhiri satu stroke; kamu boleh menggambar beberapa stroke.
+5. Tekan **Enter** untuk membuat hasil.
+6. Jika **Auto Adjust** aktif, geser mouse mendatar untuk mengatur ukuran, klik untuk masuk **Roll**, lalu klik lagi untuk selesai.
 
-1. Pilih dua objek mesh yang memiliki area sambungan.
-2. Buka panel add-on.
-3. Pilih welding style yang diinginkan.
-4. Klik **Generate**.
-5. Gerakkan mouse untuk mengatur ukuran.
-6. Klik kiri untuk lanjut mengatur rotasi.
-7. Klik kiri sekali lagi untuk menyelesaikan.
-
-### Method 02 — Draw Weld
-
-Buat jalur las secara bebas langsung di permukaan objek.
-
-1. Pilih objek mesh dalam Object Mode.
-2. Klik **Draw Weld**.
-3. Tahan klik kiri dan gambar jalur las pada permukaan objek.
-4. Lepaskan mouse setelah selesai menggambar.
-5. Tekan **Enter** untuk menghasilkan las.
-6. Sesuaikan ukuran dan rotasinya.
-
-### Method 03 — Selected Edges
-
-Cocok untuk membuat las dengan jalur yang lebih presisi.
-
-1. Pilih objek mesh.
-2. Masuk ke Edit Mode.
-3. Pilih edge yang ingin dijadikan jalur las.
-4. Gunakan source mode **Selected Edges**.
-5. Klik **Generate**.
-
-### Method 04 — Curve
-
-Gunakan objek curve sebagai jalur las untuk mendapatkan bentuk yang lebih fleksibel.
-
-1. Buat atau pilih objek curve.
-2. Gunakan source mode **Curve**.
-3. Pilih welding style.
-4. Klik **Generate**.
-
----
-
-## ⌨️ Controls
+Setiap stroke mengikuti objek tempat goresan dimulai. Kalau pointer keluar dari permukaan atau masuk ke objek lain, lepaskan klik dan mulai stroke baru. Saat satu stroke tidak valid, sesi tetap terbuka agar kamu bisa memperbaikinya.
 
 | Kontrol | Fungsi |
 |---|---|
-| Left Mouse | Menggambar jalur las atau konfirmasi pengaturan. |
-| Mouse Movement | Mengatur ukuran dan rotasi saat mode adjustment aktif. |
-| Enter | Konfirmasi jalur atau pengaturan. |
-| Esc | Membatalkan proses. |
-| Right Mouse | Membatalkan proses. |
-| Backspace | Menghapus stroke terakhir saat menggambar. |
-| C | Mengaktifkan atau menonaktifkan closed loop saat menggambar. |
-| Middle Mouse | Navigasi viewport. |
-| Scroll Wheel | Zoom viewport. |
+| Klik kiri + drag | Menggambar satu stroke pada mesh. |
+| Enter | Membuat las dari stroke, atau mengonfirmasi tahap penyesuaian. |
+| Backspace | Menghapus stroke aktif atau stroke terakhir. |
+| C | Mengubah stroke aktif/terakhir menjadi loop tertutup atau jalur terbuka. |
+| MMB / roda mouse | Memutar, menggeser, atau memperbesar tampilan sesuai keymap Blender. |
+| Esc / klik kanan | Membatalkan sesi. Batch baru dihapus; penyesuaian las yang sudah ada dikembalikan ke kondisi awal. |
 
----
+## Cara membuat jalur lainnya
 
-## 🎨 Material & Customization
+**Dua mesh:** pilih dua objek yang berpotongan atau memiliki area sambungan dekat, pilih **Auto Detect** atau **Two Objects**, lalu klik **Generate**. Gunakan **Joint Distance** yang kecil dibanding ukuran model. Untuk kontak yang tidak menghasilkan jalur jelas, gunakan Draw, Curve, atau Selected Edges.
 
-PadeeL Weld tidak hanya menghasilkan geometri las, tetapi juga menyediakan material prosedural yang bisa disesuaikan.
+**Curve:** pilih satu objek Curve lalu Generate. Setiap spline bisa menjadi jalur las sendiri, baik terbuka maupun tertutup.
 
-**Geometry Settings**
+**Selected Edges:** pilih satu mesh, masuk Edit Mode, seleksi rangkaian edge, lalu Generate. Jalur bercabang perlu dipisahkan menjadi rangkaian sederhana.
 
-- Width
-- Thickness
-- Length
-- Spacing
-- Surface Offset
-- Rotation
-- Randomness
-- Pattern Density
+Panduan lebih rinci tersedia di [PANDUAN_ID.md](padeel_weldforge/PANDUAN_ID.md).
 
-**Material Presets**
+## Hal yang perlu diketahui
 
-- Raw Metal
-- Stainless Steel
-- Dark Steel
-- Burnt Metal
-- Industrial Weld
+- **Update** mengubah bentuk las pada jalur yang tersimpan. **Refresh Source** membaca ulang bentuk sumber.
+- Perubahan sumber yang jauh dari jalur Draw semula dapat memerlukan goresan baru.
+- Jika lebar las terlalu besar untuk tikungan yang sempit, mesh las bisa saling menembus. Kurangi Width/Height atau rapikan jalurnya.
+- **Apply as Static Mesh** membekukan hasil prosedural; objek sumber tetap terpisah.
+- Tampilan material dapat berbeda mengikuti renderer, pencahayaan, dan color management Blender. Gunakan Material Preview atau Rendered untuk memeriksa material.
 
-**Material Settings**
+## Untuk pengembang
 
-- Base Color
-- Metallic
-- Roughness
-- Heat Tint
-- Emission
+Source add-on ada di `padeel_weldforge/`. Tidak ada dependensi Python pihak ketiga yang perlu dipasang oleh pengguna add-on.
 
-Kamu bisa membuat tampilan las yang bersih, mengilap, kasar, gelap, atau memiliki efek perubahan warna akibat panas.
+Untuk membangun paket dari root repository:
 
----
+```bash
+python tools/build_release.py --output-dir dist
+```
 
-## 🛠️ Use Cases
+Perintah tersebut membuat ZIP add-on klasik, ZIP Extension, dan ZIP source. Jalankan pengujian menggunakan executable Blender, bukan Python sistem, karena kode membutuhkan `bpy`.
 
-PadeeL Weld cocok digunakan untuk berbagai kebutuhan, seperti:
+```bash
+blender --background --factory-startup --threads 3 --python-exit-code 1 --python tests/test_cross_version.py
+```
 
-- Hard-surface modeling
-- Industrial environments
-- Mechanical assets
-- Pipes and metal structures
-- Automotive modeling
-- Game assets
-- Props and machinery
-- 3D visualization
+Petunjuk upload repository dan Releases ada di [panduan publikasi](docs/PUBLISHING_ID.md). Riwayat perubahan tersedia di [CHANGELOG.md](CHANGELOG.md).
 
----
+## Rencana pengembangan
 
-## 💻 Compatibility
+Beberapa ide dari roadmap proyek untuk pengembangan berikutnya:
 
-| Information | Details |
-|---|---|
-| Blender Version | 3.6.x |
-| Add-on Version | 2.1.0 |
-| Language | Python |
-| External Dependencies | Tidak diperlukan |
-| License | GPL-3.0-or-later |
-
-Versi ini telah diuji secara otomatis menggunakan Blender 3.6.23. Kompatibilitas dengan Blender versi lain belum dijamin.
-
-Pengujian manual seluruh interaksi viewport masih perlu dilakukan. Untuk sambungan objek yang kompleks, gunakan Draw Weld, Selected Edges, atau Curve agar hasilnya lebih terkontrol.
-
----
-
-## 📌 Roadmap
-
-Beberapa ide pengembangan untuk versi berikutnya:
-
-- [ ] Dukungan resmi Blender 4.x dan versi terbaru.
-- [ ] Lebih banyak welding styles.
-- [ ] Custom weld presets.
-- [ ] Preset import dan export.
+- [ ] Tambahan gaya las.
+- [ ] Preset las buatan pengguna.
+- [ ] Impor dan ekspor preset.
 - [ ] Peningkatan performa untuk mesh kompleks.
 - [ ] Peningkatan deteksi sambungan otomatis.
-- [ ] Penyempurnaan UI dan UX.
-- [ ] Dokumentasi dan video tutorial.
+- [ ] Penyempurnaan tampilan panel dan alur penggunaan.
+- [ ] Dokumentasi lanjutan dan video tutorial.
 
-Roadmap ini bisa berubah seiring perkembangan add-on dan masukan dari pengguna.
+Prioritasnya dapat berubah mengikuti perkembangan add-on dan masukan pengguna.
 
----
+## Feedback & kontribusi
 
-## 🐛 Feedback & Bug Reports
+Menemukan masalah? Buka **Issues** dan sertakan versi Blender, versi add-on, langkah untuk memunculkan masalah, serta pesan error atau screenshot yang membantu. Perbaikan bug, dokumentasi, dan pull request dipersilakan.
 
-Menemukan bug, punya saran, atau ingin mengusulkan fitur baru?
+## Discord
 
-Silakan buka **Issues** pada repository ini.
+Punya ide fitur, ingin bertanya, atau sekadar berbagi hasil? Hubungi PadeeL atau bergabung lewat link berikut:
 
-Saat melaporkan bug, sertakan versi Blender, versi add-on, langkah untuk memunculkan masalah, dan screenshot jika diperlukan.
+- [Profil Discord PadeeL](https://discord.com/users/1153742490659205220)
+- [Server Discord](https://discord.gg/FUQxM5mER6)
 
-Setiap masukan sangat membantu pengembangan PadeeL Weld agar menjadi lebih baik.
+## Kredit & lisensi
 
----
+**Pengembang dan pengelola PadeeL-WeldForge: PadeeL.**
 
-## 🤝 Contributing
+[Portfolio PadeeL](https://padeelstudio.padeelstudio.workers.dev/).
 
-PadeeL Weld merupakan proyek open-source.
+Proyek ini melanjutkan kode PRO WELD STUDIO yang diberikan sebagai dasar pengembangan. Catatan atribusi dari sumber tersebut disimpan dalam [CREDITS.md](CREDITS.md), bersama penjelasan perubahan proyek.
 
-Kontribusi berupa perbaikan bug, optimasi kode, dokumentasi, ide fitur, maupun peningkatan workflow sangat terbuka.
-
-Kamu bisa melakukan fork repository ini dan mengirimkan pull request.
-
----
-
-## 📄 License
-
-PadeeL Weld didistribusikan menggunakan lisensi **GNU General Public License v3.0 or later (GPL-3.0-or-later)**.
-
-Kamu bebas menggunakan, mempelajari, memodifikasi, dan mendistribusikan add-on ini selama mengikuti ketentuan lisensi yang berlaku.
-
-Lihat file LICENSE untuk informasi selengkapnya.
-
----
-
-## 👤 Credits
-
-**PadeeL**
-
-Project development & maintenance.
-
-Portfolio: https://padeelstudio.padeelstudio.workers.dev/
-
-Dikembangkan dari proyek PRO WELD STUDIO dengan tetap menghormati lisensi dan atribusi pengembang asli.
-
----
-
-## ⭐ Support the Project
-
-Kalau add-on ini membantu workflow kamu, jangan lupa berikan star pada repository ini.
-
-Dukungan, feedback, dan kontribusi kamu sangat berarti untuk perkembangan PadeeL Weld.
-
-**Made for artists, by an artist.**
-
-**PadeeL Weld — Draw. Weld. Create.**
+Didistribusikan dengan **GPL-3.0-or-later**. Teks lengkap ada di [LICENSE](LICENSE). Versi 1.0.1 meneruskan fitur basis 2.1.0 dengan penamaan rilis publik PadeeL-WeldForge.

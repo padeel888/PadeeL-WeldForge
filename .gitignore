@@ -1,0 +1,29 @@
+# Python caches and local environments
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+venv/
+
+# Downloaded Blender runtimes, generated packages, and test output
+/vendor/
+/dist/
+/deliverables/
+/output/
+/outputs/
+/logs/
+/install_test/
+/install-tests/
+/install-temp/
+/test-results/
+/test_outputs/
+*.log
+/matrix_*.json
+/packaging_build.json
+/build_receipts*.json
+
+# Blender backup files and interrupted local writes
+*.blend[1-9]
+*.tmp
